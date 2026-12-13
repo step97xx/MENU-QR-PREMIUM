@@ -231,3 +231,34 @@ footer{color:#b8b2a7}
 .menu-list-subcategory{margin:14px 0 8px 14px;padding-left:13px;border-left:2px solid #c9a85d}
 .menu-list-subcategory h4{margin:0 0 9px;color:#e5c783;font-size:.98rem}
 .menu-list-category .item{margin:7px 0}
+
+/* Allineamento completo della lista "Il tuo menu" raggruppata */
+.menu-by-category .item{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 105px 92px 76px;
+  align-items:center;
+  gap:12px;
+  width:100%;
+}
+.menu-by-category .item>div:first-child{min-width:0}
+.menu-by-category .item>div:first-child strong,
+.menu-by-category .item>div:first-child p{overflow-wrap:anywhere}
+.menu-by-category .item>b{
+  display:block;
+  width:100%;
+  text-align:right;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.menu-by-category .item>button{justify-self:end;white-space:nowrap}
+.menu-by-category .menu-list-subcategory .item{padding-left:0}
+@media(max-width:680px){
+  .menu-by-category .item{
+    grid-template-columns:minmax(0,1fr) 82px;
+    gap:8px 10px;
+  }
+  .menu-by-category .item>b{grid-column:2;grid-row:1;text-align:right}
+  .menu-by-category .item>button{grid-row:2}
+  .menu-by-category .item>button.ghost{grid-column:1;justify-self:start}
+  .menu-by-category .item>button.delete{grid-column:2;justify-self:end}
+}
