@@ -33,7 +33,7 @@ export async function POST(request: Request) {
       `${supabaseUrl}/rest/v1/subscriptions?user_id=eq.${encodeURIComponent(user.id)}&select=status&limit=1`,
       {
         headers: {
-          apikey: supabaseServiceKey,
+          apikey: supabaseAnonKey,
           Authorization: `Bearer ${supabaseServiceKey}`,
         },
         cache: "no-store",
