@@ -177,3 +177,22 @@ footer{color:#b8b2a7}
 .premium-footer p{font:400 16px Georgia,serif;letter-spacing:3px;margin:10px 0;color:#e5c783}
 .premium-footer small{font-size:9px;letter-spacing:2px;color:#928b7f}
 @media(max-width:620px){.premium-public{padding-bottom:28px}.premium-hero{padding:42px 18px 32px}.premium-category{padding:28px 16px 22px}.premium-dishes{grid-template-columns:1fr;gap:13px}.premium-dish.has-photo{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch}.premium-dish.has-photo .premium-dish-photo{height:100%;min-height:112px;aspect-ratio:auto}.premium-dish-info{padding:13px}.premium-dish-title h4{font-size:16px}.premium-section-heading h2{font-size:25px}.premium-category-nav{padding:12px 14px}}
+
+
+/* Sfondo fotografico caldo per il menu pubblico */
+.premium-public{
+  background-color:#17130f;
+  background-image:
+    linear-gradient(180deg,rgba(18,15,11,.70) 0%,rgba(18,15,11,.78) 38%,rgba(18,15,11,.88) 100%),
+    url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=85");
+  background-position:center top;
+  background-size:cover;
+  background-attachment:fixed;
+}
+.premium-brand{background:rgba(18,15,11,.58);backdrop-filter:blur(5px)}
+.premium-hero{background:linear-gradient(180deg,rgba(25,20,14,.48),rgba(25,20,14,.72))}
+.premium-category-nav{background:rgba(23,21,17,.90);backdrop-filter:blur(10px)}
+.premium-category{background:rgba(19,17,14,.32)}
+.premium-dish{background:rgba(30,27,22,.88);backdrop-filter:blur(4px)}
+.premium-footer{background:rgba(18,15,11,.58)}
+@media(max-width:620px){.premium-public{background-attachment:scroll}}
