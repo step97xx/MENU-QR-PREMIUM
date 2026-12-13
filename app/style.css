@@ -134,3 +134,9 @@ footer{color:#b8b2a7}
 
 /* Gold crown emblem beside the MENU QR PREMIUM brand */
 .mark::before,.topnav-brand::before{content:"♛";display:inline-block;color:#e5c783;font-size:1.35em;line-height:1;vertical-align:-.08em;margin-right:10px;text-shadow:0 2px 8px #b58a4540}
+
+
+/* Elegant nested category headings in preview and public menu */
+.preview-subcategory{font:600 14px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#d8b56b;margin:14px 0 4px;padding:8px 2px;border-bottom:1px solid #55442b}
+.public-subcategory{margin:14px 0 8px;padding:8px 0 0;border-top:1px solid #55442b}
+.public-subcategory h3{font:600 14px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#e5c783;margin:4px 0 8px}
