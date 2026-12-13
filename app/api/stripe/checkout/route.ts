@@ -40,7 +40,12 @@ export async function POST(request: Request) {
       }
     );
     if (!subResponse.ok) {
-      return NextResponse.json({ error: "Impossibile verificare l'abbonamento." }, { status: 500 });
+      const detail = await subResponse.text();
+      console.error("Supabase subscription lookup failed:", subResponse.status, detail);
+      return NextResponse.json({
+        error: "Impossibile verificare l'abbonamento.",
+        diagnostic: "SUPABASE_SUBSCRIPTIONS_HTTP_" + subResponse.status
+      }, { status: 500 });
     }
     const subscriptions = await subResponse.json();
     if (subscriptions[0]?.status === "active") {
