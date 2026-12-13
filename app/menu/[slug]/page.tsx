@@ -15,6 +15,7 @@ type Restaurant = {
 type Category = {
   id: string;
   name: string;
+  parent_id: string | null;
   sort_order: number;
 };
 
@@ -62,7 +63,7 @@ export default function PublicMenu() {
 
       const [c, i] = await Promise.all([
         supabase.from("categories")
-          .select("id,name,sort_order")
+          .select("id,name,parent_id,sort_order")
           .eq("restaurant_id", rest.id)
           .eq("is_active", true)
           .order("sort_order"),
@@ -103,15 +104,23 @@ export default function PublicMenu() {
             {r.description && <p>{r.description}</p>}
           </section>
 
-          {cats.map(c => (
+          {cats.filter(c => !c.parent_id).map(c => (
             <section className="publiccat" key={c.id}>
               <h2>{c.name}</h2>
+              {cats.filter(sub => sub.parent_id === c.id).map(sub => (
+                <div className="public-subcategory" key={sub.id}>
+                  <h3>{sub.name}</h3>
+                  {items.filter(i => i.category_id === sub.id).map(i => (
+                    <article className="publicitem" key={i.id}>
+                      <div><strong>{i.name}</strong>{i.description && <p>{i.description}</p>}</div>
+                      <b>€ {Number(i.price).toFixed(2)}</b>
+                    </article>
+                  ))}
+                </div>
+              ))}
               {items.filter(i => i.category_id === c.id).map(i => (
                 <article className="publicitem" key={i.id}>
-                  <div>
-                    <strong>{i.name}</strong>
-                    {i.description && <p>{i.description}</p>}
-                  </div>
+                  <div><strong>{i.name}</strong>{i.description && <p>{i.description}</p>}</div>
                   <b>€ {Number(i.price).toFixed(2)}</b>
                 </article>
               ))}
