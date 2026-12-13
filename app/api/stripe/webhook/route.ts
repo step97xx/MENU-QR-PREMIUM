@@ -39,11 +39,10 @@ async function updateSubscription(userId: string, values: Record<string, unknown
       method: "PATCH",
       headers: {
         apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
         "Content-Type": "application/json",
         Prefer: "return=minimal",
       },
-      body: JSON.stringify({ ...values, updated_at: new Date().toISOString() }),
+      body: JSON.stringify(values),
       cache: "no-store",
     }
   );
@@ -93,14 +92,7 @@ export async function POST(request: Request) {
 
       const subscription = await getStripeSubscription(subscriptionId);
       if (subscription.status === "active" || subscription.status === "trialing") {
-        await updateSubscription(userId, {
-          status: "active",
-          stripe_customer_id: typeof session.customer === "string" ? session.customer : session.customer?.id,
-          stripe_subscription_id: subscriptionId,
-          current_period_end: subscription.current_period_end
-            ? new Date(subscription.current_period_end * 1000).toISOString()
-            : null,
-        });
+        await updateSubscription(userId, { status: "active" });
       }
     }
 
@@ -114,16 +106,7 @@ export async function POST(request: Request) {
             ? "active"
             : "expired";
 
-        await updateSubscription(userId, {
-          status,
-          stripe_customer_id: typeof subscription.customer === "string"
-            ? subscription.customer
-            : subscription.customer?.id,
-          stripe_subscription_id: subscription.id,
-          current_period_end: subscription.current_period_end
-            ? new Date(subscription.current_period_end * 1000).toISOString()
-            : null,
-        });
+        await updateSubscription(userId, { status });
       }
     }
 
