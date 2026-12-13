@@ -262,3 +262,21 @@ footer{color:#b8b2a7}
   .menu-by-category .item>button.ghost{grid-column:1;justify-self:start}
   .menu-by-category .item>button.delete{grid-column:2;justify-self:end}
 }
+
+
+/* Spazio interno di circa 1 cm tra il bordo dei riquadri e i contenuti del Manager */
+.dashboard-main .card {
+  padding: 38px;
+}
+
+@media (max-width: 760px) {
+  .dashboard-main .card {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-main .card {
+    padding: 22px;
+  }
+}
