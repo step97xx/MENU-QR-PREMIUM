@@ -125,3 +125,8 @@ body{background:#11110f;color:#f6f2e9}
 .dashboard-main .card:not(.subscription-card):not(.preview-card) h2{color:#8b672f}
 footer{color:#b8b2a7}
 @media(max-width:680px){.wrap{background:#11110f}}
+
+
+/* Brand title in gold */
+.mark,.topnav-brand{color:#e5c783}
+.mark span,.topnav-brand span{color:#e5c783}
