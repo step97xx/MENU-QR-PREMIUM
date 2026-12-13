@@ -224,3 +224,10 @@ footer{color:#b8b2a7}
 @media(max-width:680px){
   .items .item{grid-template-columns:minmax(0,1fr) 88px 62px;column-gap:9px}
 }
+
+/* Elenco manager: piatti raggruppati per categoria */
+.menu-list-category{margin-top:22px;padding-top:16px;border-top:1px solid rgba(229,199,131,.28)}
+.menu-list-category>h3{margin:0 0 12px;color:#c9a85d;font-size:1.12rem;letter-spacing:.06em;text-transform:uppercase}
+.menu-list-subcategory{margin:14px 0 8px 14px;padding-left:13px;border-left:2px solid #c9a85d}
+.menu-list-subcategory h4{margin:0 0 9px;color:#e5c783;font-size:.98rem}
+.menu-list-category .item{margin:7px 0}
