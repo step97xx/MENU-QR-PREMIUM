@@ -43,13 +43,14 @@ setSubscription(sub as Subscription|null);
   try{
    const safeName=backgroundFile.name.toLowerCase().replace(/[^a-z0-9.-]/g,'-');
    const path=restaurant.id+'/'+Date.now()+'-'+safeName;
-   const upload=await Promise.race([supabase.storage.from('menu-backgrounds').upload(path,backgroundFile,{upsert:false,contentType:backgroundFile.type}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Il server non risponde. Controlla la connessione e riprova.')),30000))]) as any;
+   const upload=await Promise.race([supabase.storage.from('menu-backgrounds').upload(path,backgroundFile,{upsert:false,contentType:backgroundFile.type}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Il caricamento supera 30 secondi. Controlla bucket e permessi Supabase.')),30000))]) as any;
    if(upload.error)throw upload.error;
    setMessage('Immagine caricata. Salvataggio del menu…');
    const publicUrl=supabase.storage.from('menu-backgrounds').getPublicUrl(path).data.publicUrl;
-   const {error}=await supabase.from('restaurants').update({background_url:publicUrl}).eq('id',restaurant.id);
-   if(error)throw error;
-   setBackgroundFile(null);setMessage('Sfondo aggiornato correttamente.');await load();
+   const saved=await Promise.race([supabase.from('restaurants').update({background_url:publicUrl}).eq('id',restaurant.id),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Il salvataggio del collegamento supera 20 secondi.')),20000))]) as any;
+   if(saved.error)throw saved.error;
+   setRestaurant({...restaurant,background_url:publicUrl});
+   setBackgroundFile(null);setMessage('Sfondo aggiornato correttamente.');
   }catch(err){const detail=err instanceof Error?err.message:String(err);setMessage('Non è stato possibile salvare lo sfondo: '+detail);}
   finally{setBackgroundBusy(false);}
  }
