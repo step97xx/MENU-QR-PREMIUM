@@ -112,3 +112,16 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b58a451b
 .dashboard-main .qr{display:flex;flex-direction:column;align-items:center}
 @media(max-width:760px){.topnav{align-items:flex-start;flex-direction:column;padding:17px 18px;gap:12px}.topnav-links{width:100%;gap:5px}.topnav-link{padding:9px 10px}.dashboard-main{padding:18px}.dashboard-main .grid{grid-template-columns:1fr}}
 @media(max-width:480px){.topnav-links{display:grid;grid-template-columns:1fr 1fr}.topnav-link{text-align:center}.dashboard-main{padding:12px}}
+
+
+/* Black page background, preserving ivory cards and gold accents */
+body{background:#11110f;color:#f6f2e9}
+.wrap{background:radial-gradient(ellipse at 50% 0,#29251d 0,#11110f 62%);color:#f6f2e9}
+.dash{background:#171713;border-color:#55442b}
+.dashboard-main{background:#171713;color:#f6f2e9}
+.dashboard-main .topline h1{color:#e5c783}
+.dashboard-main .topline .muted{color:#b8b2a7}
+.dashboard-main .card:not(.subscription-card):not(.preview-card){background:#f6f2e9;color:#211f19;border-color:#6e572f}
+.dashboard-main .card:not(.subscription-card):not(.preview-card) h2{color:#8b672f}
+footer{color:#b8b2a7}
+@media(max-width:680px){.wrap{background:#11110f}}
