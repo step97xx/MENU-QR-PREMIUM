@@ -10,7 +10,7 @@ export default function Home(){
  const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [mode,setMode]=useState<'login'|'signup'>('login');
  const [message,setMessage]=useState(''); const [busy,setBusy]=useState(false); const [user,setUser]=useState('');
  const [restaurant,setRestaurant]=useState<Restaurant|null>(null); const [items,setItems]=useState<Item[]>([]); const [categories,setCategories]=useState<Category[]>([]);
- const [subscription,setSubscription]=useState<Subscription|null>(null);
+ const [subscription,setSubscription]=useState<Subscription|null>(null); const [checkoutBusy,setCheckoutBusy]=useState(false);
  const [showPreview,setShowPreview]=useState(false); const [rName,setRName]=useState(''); const [newCat,setNewCat]=useState(''); const [name,setName]=useState(''); const [desc,setDesc]=useState(''); const [price,setPrice]=useState(''); const [catId,setCatId]=useState(''); const [qr,setQr]=useState('');
  async function load(uid?:string){ if(!supabase)return; const {data:u}=await supabase.auth.getUser(); const id=uid||u.user?.id; if(!id)return; setUser(u.user?.email||'');
  const {data:sub}=await supabase.from('subscriptions').select('status,trial_ends_at,price_cents,currency').eq('user_id',id).maybeSingle();
@@ -29,6 +29,7 @@ setSubscription(sub as Subscription|null);
  async function removeItem(id:string){if(!supabase||!confirm('Eliminare questo piatto?'))return;const {error}=await supabase.from('menu_items').delete().eq('id',id);if(error){setMessage(error.message);return;}await load();}
  async function saveRestaurant(){if(!supabase||!restaurant)return;const {error}=await supabase.from('restaurants').update({name:rName.trim()}).eq('id',restaurant.id);if(error){setMessage(error.message);return;}setMessage('Nome ristorante salvato.');await load();}
  async function togglePublish(){if(!supabase||!restaurant)return;const next=!restaurant.is_published;const {error}=await supabase.from('restaurants').update({is_published:next}).eq('id',restaurant.id);if(error){setMessage(error.message);return;}await load();setMessage(next?'Menu pubblicato.':'Menu non pubblicato.');}
+ async function startCheckout(){if(!supabase)return;setCheckoutBusy(true);setMessage('');try{const {data,error}=await supabase.auth.getSession();if(error||!data.session){setMessage('Sessione non valida: esci e accedi di nuovo.');return;}const response=await fetch('/api/stripe/checkout',{method:'POST',headers:{Authorization:'Bearer '+data.session.access_token}});const result=await response.json();if(!response.ok||!result.url){setMessage(result.error||'Non riesco ad avviare il pagamento.');return;}window.location.href=result.url;}catch{setMessage('Errore di collegamento con il pagamento. Riprova.');}finally{setCheckoutBusy(false);}}
  async function logout(){await supabase?.auth.signOut();setRestaurant(null);setUser('');setItems([]);setCategories([]);setMessage('Hai effettuato la disconnessione.');}
  if(!supabase)return <main className="wrap"><section className="panel"><h1>Configurazione necessaria</h1><p>Controlla il file .env.local e riavvia il server con npm run dev.</p></section></main>;
  return <main className="wrap"><header><div className="mark">MENU <span>QR</span> PREMIUM</div><p>IL TUO MENU DIGITALE, SEMPRE AGGIORNATO</p></header>
@@ -36,7 +37,9 @@ setSubscription(sub as Subscription|null);
 <div className="card">
   <span className="eyebrow">IL MIO ABBONAMENTO</span>
   <h2>MENU QR PREMIUM</h2>
-  <p>Prezzo: 20,00 € al mese, IVA inclusa</p>
+  <p>Prezzo: 20,00 € al mese.</p>
+  {subscription?.status !== 'active' && <button className="gold" disabled={checkoutBusy} onClick={startCheckout}>{checkoutBusy?'APERTURA PAGAMENTO…':'ABBONATI – 20 €/MESE'}</button>}
+  {subscription?.status === 'active' && <p>Il tuo abbonamento risulta attivo.</p>}
   {subscription ? <>
     <p>Stato: <strong>{subscription.status === 'trialing' ? 'PROVA GRATUITA' : subscription.status.toUpperCase()}</strong></p>
     <p>Giorni rimanenti: <strong>{Math.max(0, Math.ceil((new Date(subscription.trial_ends_at).getTime() - Date.now()) / 86400000))}</strong></p>
