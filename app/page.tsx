@@ -36,15 +36,22 @@ setSubscription(sub as Subscription|null);
  async function removeItem(id:string){if(!supabase||!confirm('Eliminare questo piatto?'))return;const {error}=await supabase.from('menu_items').delete().eq('id',id);if(error){setMessage(error.message);return;}await load();}
  async function saveMenuBackground(){
   if(!supabase||!restaurant||!backgroundFile)return;
-  setBackgroundBusy(true);setMessage('Caricamento sfondo…');
-  const safeName=backgroundFile.name.toLowerCase().replace(/[^a-z0-9.-]/g,'-');
-  const path=restaurant.id+'/'+Date.now()+'-'+safeName;
-  const {error:uploadError}=await supabase.storage.from('menu-backgrounds').upload(path,backgroundFile,{upsert:false,contentType:backgroundFile.type});
-  if(uploadError){setMessage('Caricamento non riuscito: '+uploadError.message);setBackgroundBusy(false);return;}
-  const {data}=supabase.storage.from('menu-backgrounds').getPublicUrl(path);
-  const {error}=await supabase.from('restaurants').update({background_url:data.publicUrl}).eq('id',restaurant.id);
-  if(error){setMessage('Foto caricata ma non salvata nel ristorante: '+error.message);setBackgroundBusy(false);return;}
-  setBackgroundFile(null);setBackgroundBusy(false);setMessage('Sfondo aggiornato correttamente.');await load();
+  const allowedTypes=['image/jpeg','image/png','image/webp'];
+  if(!allowedTypes.includes(backgroundFile.type)){setMessage('Formato non valido. Usa JPG, PNG o WEBP.');return;}
+  if(backgroundFile.size>5*1024*1024){setMessage('Immagine troppo grande: il limite è 5 MB.');return;}
+  setBackgroundBusy(true);setMessage('Caricamento immagine in corso…');
+  try{
+   const safeName=backgroundFile.name.toLowerCase().replace(/[^a-z0-9.-]/g,'-');
+   const path=restaurant.id+'/'+Date.now()+'-'+safeName;
+   const upload=await Promise.race([supabase.storage.from('menu-backgrounds').upload(path,backgroundFile,{upsert:false,contentType:backgroundFile.type}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Il server non risponde. Controlla la connessione e riprova.')),30000))]) as any;
+   if(upload.error)throw upload.error;
+   setMessage('Immagine caricata. Salvataggio del menu…');
+   const publicUrl=supabase.storage.from('menu-backgrounds').getPublicUrl(path).data.publicUrl;
+   const {error}=await supabase.from('restaurants').update({background_url:publicUrl}).eq('id',restaurant.id);
+   if(error)throw error;
+   setBackgroundFile(null);setMessage('Sfondo aggiornato correttamente.');await load();
+  }catch(err){const detail=err instanceof Error?err.message:String(err);setMessage('Non è stato possibile salvare lo sfondo: '+detail);}
+  finally{setBackgroundBusy(false);}
  }
  async function restoreMenuBackground(){
   if(!supabase||!restaurant)return;setBackgroundBusy(true);
