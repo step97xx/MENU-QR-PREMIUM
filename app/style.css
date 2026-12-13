@@ -196,3 +196,10 @@ footer{color:#b8b2a7}
 .premium-dish{background:rgba(30,27,22,.88);backdrop-filter:blur(4px)}
 .premium-footer{background:rgba(18,15,11,.58)}
 @media(max-width:620px){.premium-public{background-attachment:scroll}}
+
+
+/* Language selector for the public menu */
+.premium-brand{position:relative}
+.premium-language{position:absolute;top:14px;right:16px;display:flex;gap:6px;z-index:5}
+.premium-language button{border:1px solid rgba(229,199,131,.55);background:rgba(15,13,10,.72);color:#e5c783;border-radius:20px;padding:6px 11px;font-size:12px;letter-spacing:.08em;cursor:pointer}
+.premium-language button.active{background:#e5c783;color:#17130f}
