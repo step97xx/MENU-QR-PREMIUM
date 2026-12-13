@@ -57,7 +57,7 @@ export default function PublicMenu() {
         <section className="premium-hero">
           <span className="eyebrow">{language === "en" ? "WELCOME" : "BENVENUTI"}</span>
           <h1>{language === "en" && r.name_en ? r.name_en : r.name}</h1>
-          {(language === "en" ? (r.description_en || r.description) : r.description) && <p>{language === "en" ? (r.description_en || r.description) : r.description}</p>}}
+          {(language === "en" ? (r.description_en || r.description) : r.description) && <p>{language === "en" ? (r.description_en || r.description) : r.description}</p>}
           <div className="premium-hero-rule"><span>✦</span></div>
           <div className="premium-hero-caption">{language === "en" ? "A SELECTION MADE FOR YOU" : "UNA SELEZIONE PENSATA PER VOI"}</div>
         </section>
