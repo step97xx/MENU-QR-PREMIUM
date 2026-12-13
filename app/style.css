@@ -280,3 +280,31 @@ footer{color:#b8b2a7}
     padding: 22px;
   }
 }
+
+
+/* Colori personalizzati per il singolo ristorante */
+.premium-public { background: var(--restaurant-secondary, #171713); }
+.premium-public .premium-brand-name,
+.premium-public .premium-crown,
+.premium-public .premium-hero h1,
+.premium-public .premium-hero-rule,
+.premium-public .premium-section-heading h2,
+.premium-public .premium-subcategory h3,
+.premium-public .premium-dish-title b,
+.premium-public .premium-footer span {
+  color: var(--restaurant-primary, #C9A45C);
+}
+.premium-public .premium-brand-line,
+.premium-public .premium-section-heading span,
+.premium-public .premium-hero-rule::before,
+.premium-public .premium-hero-rule::after {
+  background: var(--restaurant-primary, #C9A45C);
+}
+.premium-public .premium-category-nav a {
+  border-color: var(--restaurant-primary, #C9A45C);
+}
+.premium-public .premium-category-nav a:hover,
+.premium-public .premium-language button.active {
+  background: var(--restaurant-primary, #C9A45C);
+  color: var(--restaurant-secondary, #171713);
+}
