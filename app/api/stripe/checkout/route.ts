@@ -44,7 +44,8 @@ export async function POST(request: Request) {
       console.error("Supabase subscription lookup failed:", subResponse.status, detail);
       return NextResponse.json({
         error: "Impossibile verificare l'abbonamento.",
-        diagnostic: "SUPABASE_SUBSCRIPTIONS_HTTP_" + subResponse.status
+        diagnostic: "SUPABASE_SUBSCRIPTIONS_HTTP_" + subResponse.status,
+        detail: detail.slice(0, 500)
       }, { status: 500 });
     }
     const subscriptions = await subResponse.json();
