@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { supabase } from "../../../lib/supabase";
 
-type Restaurant = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; is_published: boolean; primary_color?: string; secondary_color?: string; logo_url?: string | null };
+type Restaurant = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; is_published: boolean };
 type Category = { id: string; name: string; name_en: string | null; parent_id: string | null; sort_order: number; language: 'it'|'en' };
 type Item = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; price: number; category_id: string | null; is_available: boolean; sort_order: number; image_url?: string | null; language: 'it'|'en' };
 
@@ -20,7 +20,7 @@ export default function PublicMenu() {
   useEffect(() => {
     async function run() {
       if (!supabase) return;
-      const { data: rest, error: e } = await supabase.from("restaurants").select("id,name,name_en,description,description_en,is_published,primary_color,secondary_color,logo_url").eq("slug", params.slug).maybeSingle();
+      const { data: rest, error: e } = await supabase.from("restaurants").select("id,name,name_en,description,description_en,is_published").eq("slug", params.slug).maybeSingle();
       if (e || !rest || !rest.is_published) { setError("Questo menu non è disponibile."); return; }
       const { data: allowed, error: accessError } = await supabase.rpc("can_show_menu", { p_restaurant_id: rest.id });
       if (accessError || allowed !== true) { setError("La prova gratuita è terminata. Contatta il ristorante."); return; }
@@ -53,9 +53,9 @@ export default function PublicMenu() {
   }
 
   return (
-    <main className="public premium-public" style={{"--restaurant-primary":r?.primary_color||"#C9A45C","--restaurant-secondary":r?.secondary_color||"#211F19"} as React.CSSProperties}>
+    <main className="public premium-public">
       {!r ? <p className="message">{error}</p> : <>
-        <header className="premium-brand"><div className="premium-language"><button type="button" className={language === "it" ? "active" : ""} onClick={() => setLanguage("it")}>IT</button><button type="button" className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")}>EN</button></div>{r.logo_url ? <img src={r.logo_url} alt={r.name+" logo"} style={{maxWidth:180,maxHeight:90,objectFit:"contain",margin:"12px auto"}} /> : <div className="premium-crown">♛</div>}<div className="premium-brand-name">{r.name}</div><div className="premium-brand-line"></div></header>
+        <header className="premium-brand"><div className="premium-language"><button type="button" className={language === "it" ? "active" : ""} onClick={() => setLanguage("it")}>IT</button><button type="button" className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")}>EN</button></div><div className="premium-crown">♛</div><div className="premium-brand-name">{r.name}</div><div className="premium-brand-line"></div></header>
         <section className="premium-hero">
           <span className="eyebrow">{language === "en" ? "WELCOME" : "BENVENUTI"}</span>
           {(language === "it" ? r.name : r.name_en) && <h1>{language === "en" ? r.name_en : r.name}</h1>}
