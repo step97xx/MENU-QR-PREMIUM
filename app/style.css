@@ -203,3 +203,24 @@ footer{color:#b8b2a7}
 .premium-language{position:absolute;top:14px;right:16px;display:flex;gap:6px;z-index:5}
 .premium-language button{border:1px solid rgba(229,199,131,.55);background:rgba(15,13,10,.72);color:#e5c783;border-radius:20px;padding:6px 11px;font-size:12px;letter-spacing:.08em;cursor:pointer}
 .premium-language button.active{background:#e5c783;color:#17130f}
+
+
+/* Allineamento prezzi nella sezione "Il tuo menu" */
+.items .item{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 100px 72px;
+  align-items:center;
+  column-gap:16px;
+}
+.items .item>div:first-child{min-width:0}
+.items .item>b{
+  display:block;
+  width:100%;
+  text-align:right;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.items .item .delete{justify-self:end;white-space:nowrap}
+@media(max-width:680px){
+  .items .item{grid-template-columns:minmax(0,1fr) 88px 62px;column-gap:9px}
+}
