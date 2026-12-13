@@ -35,16 +35,18 @@ export default function PublicMenu() {
     run();
   }, [params.slug]);
 
-  const mainCats = cats.filter(c => !c.parent_id);
-  const uncategorized = items.filter(i => !i.category_id || !cats.some(c => c.id === i.category_id));
+  const visibleCats = language === "en" ? cats.filter(c => !!c.name_en?.trim()) : cats;
+  const visibleItems = language === "en" ? items.filter(i => !!i.name_en?.trim()) : items;
+  const mainCats = visibleCats.filter(c => !c.parent_id);
+  const uncategorized = visibleItems.filter(i => !i.category_id || !visibleCats.some(c => c.id === i.category_id));
 
   function renderItems(list: Item[]) {
-    return <div className="premium-dishes">{list.map(i => (
+    return <div className="premium-dishes">{list.filter(i => language !== "en" || !!i.name_en?.trim()).map(i => (
       <article className={i.image_url ? "premium-dish has-photo" : "premium-dish"} key={i.id}>
         {i.image_url && <img className="premium-dish-photo" src={i.image_url} alt={i.name} loading="lazy" />}
         <div className="premium-dish-info">
-          <div className="premium-dish-title"><h4>{(language === "en" && i.name_en ? i.name_en : i.name)}</h4><b>€ {Number(i.price).toFixed(2)}</b></div>
-          {(language === "en" ? (i.description_en || i.description) : i.description) && <p>{language === "en" ? (i.description_en || i.description) : i.description}</p>}
+          <div className="premium-dish-title"><h4>{language === "en" ? i.name_en : i.name}</h4><b>€ {Number(i.price).toFixed(2)}</b></div>
+          {(language === "en" ? i.description_en : i.description) && <p>{language === "en" ? i.description_en : i.description}</p>}
         </div>
       </article>
     ))}</div>;
@@ -56,27 +58,27 @@ export default function PublicMenu() {
         <header className="premium-brand"><div className="premium-language"><button type="button" className={language === "it" ? "active" : ""} onClick={() => setLanguage("it")}>IT</button><button type="button" className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")}>EN</button></div><div className="premium-crown">♛</div><div className="premium-brand-name">MENU QR PREMIUM</div><div className="premium-brand-line"></div></header>
         <section className="premium-hero">
           <span className="eyebrow">{language === "en" ? "WELCOME" : "BENVENUTI"}</span>
-          <h1>{language === "en" && r.name_en ? r.name_en : r.name}</h1>
-          {(language === "en" ? (r.description_en || r.description) : r.description) && <p>{language === "en" ? (r.description_en || r.description) : r.description}</p>}
+          <h1>{language === "en" ? r.name_en : r.name}</h1>
+          {(language === "en" ? r.description_en : r.description) && <p>{language === "en" ? r.description_en : r.description}</p>}
           <div className="premium-hero-rule"><span>✦</span></div>
           <div className="premium-hero-caption">{language === "en" ? "A SELECTION MADE FOR YOU" : "UNA SELEZIONE PENSATA PER VOI"}</div>
         </section>
         {mainCats.length > 0 && <nav className="premium-category-nav" aria-label="Categorie del menu">
-          {mainCats.map(c => <a key={c.id} href={"#cat-" + c.id}>{language === "en" && c.name_en ? c.name_en : c.name}</a>)}
+          {mainCats.map(c => <a key={c.id} href={"#cat-" + c.id}>{language === "en" ? c.name_en : c.name}</a>)}
           {uncategorized.length > 0 && <a href="#cat-altri">Altri piatti</a>}
         </nav>}
         {mainCats.map(c => {
-          const subs = cats.filter(sub => sub.parent_id === c.id);
-          const parentItems = items.filter(i => i.category_id === c.id);
-          const hasContent = parentItems.length > 0 || subs.some(sub => items.some(i => i.category_id === sub.id));
+          const subs = visibleCats.filter(sub => sub.parent_id === c.id);
+          const parentItems = visibleItems.filter(i => i.category_id === c.id);
+          const hasContent = parentItems.length > 0 || subs.some(sub => visibleItems.some(i => i.category_id === sub.id));
           return <section className="premium-category" id={"cat-" + c.id} key={c.id}>
-            <div className="premium-section-heading"><span></span><h2>{language === "en" && c.name_en ? c.name_en : c.name}</h2><span></span></div>
+            <div className="premium-section-heading"><span></span><h2>{language === "en" ? c.name_en : c.name}</h2><span></span></div>
             {subs.map(sub => {
-              const subItems = items.filter(i => i.category_id === sub.id);
-              return subItems.length > 0 ? <div className="premium-subcategory" key={sub.id}><h3>{language === "en" && sub.name_en ? sub.name_en : sub.name}</h3>{renderItems(subItems)}</div> : null;
+              const subItems = visibleItems.filter(i => i.category_id === sub.id);
+              return subItems.length > 0 ? <div className="premium-subcategory" key={sub.id}><h3>{language === "en" ? sub.name_en : sub.name}</h3>{renderItems(subItems)}</div> : null;
             })}
             {parentItems.length > 0 && renderItems(parentItems)}
-            {!hasContent && <p className="premium-empty">I piatti saranno disponibili a breve.</p>}
+            {!hasContent && language === "it" && <p className="premium-empty">I piatti saranno disponibili a breve.</p>}
           </section>;
         })}
         {uncategorized.length > 0 && <section className="premium-category" id="cat-altri"><div className="premium-section-heading"><span></span><h2>{language === "en" ? "Other dishes" : "Altri piatti"}</h2><span></span></div>{renderItems(uncategorized)}</section>}
