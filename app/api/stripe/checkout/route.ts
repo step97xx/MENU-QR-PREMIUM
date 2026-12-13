@@ -8,9 +8,7 @@ export async function POST(request: Request) {
     const priceId = process.env.STRIPE_PRICE_ID;
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-    if (!stripeKey || !priceId || !supabaseUrl || !supabaseAnonKey || !supabaseServiceKey) {
+    if (!stripeKey || !priceId || !supabaseUrl || !supabaseAnonKey) {
       return NextResponse.json({ error: "Configurazione pagamenti incompleta." }, { status: 500 });
     }
 
@@ -34,7 +32,7 @@ export async function POST(request: Request) {
       {
         headers: {
           apikey: supabaseAnonKey,
-          Authorization: `Bearer ${supabaseServiceKey}`,
+          Authorization: `Bearer ${accessToken}`,
         },
         cache: "no-store",
       }
