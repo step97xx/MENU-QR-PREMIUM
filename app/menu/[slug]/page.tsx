@@ -6,8 +6,8 @@ import { useParams } from "next/navigation";
 import { supabase } from "../../../lib/supabase";
 
 type Restaurant = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; is_published: boolean };
-type Category = { id: string; name: string; name_en: string | null; parent_id: string | null; sort_order: number };
-type Item = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; price: number; category_id: string | null; is_available: boolean; sort_order: number; image_url?: string | null };
+type Category = { id: string; name: string; name_en: string | null; parent_id: string | null; sort_order: number; language: 'it'|'en' };
+type Item = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; price: number; category_id: string | null; is_available: boolean; sort_order: number; image_url?: string | null; language: 'it'|'en' };
 
 export default function PublicMenu() {
   const params = useParams<{ slug: string }>();
@@ -26,8 +26,8 @@ export default function PublicMenu() {
       if (accessError || allowed !== true) { setError("La prova gratuita è terminata. Contatta il ristorante."); return; }
       setR(rest as Restaurant);
       const [c, i] = await Promise.all([
-        supabase.from("categories").select("id,name,name_en,parent_id,sort_order").eq("restaurant_id", rest.id).eq("is_active", true).order("sort_order"),
-        supabase.from("menu_items").select("id,name,name_en,description,description_en,price,category_id,is_available,sort_order,image_url").eq("restaurant_id", rest.id).eq("is_available", true).order("sort_order")
+        supabase.from("categories").select("id,name,name_en,parent_id,sort_order,language").eq("restaurant_id", rest.id).eq("is_active", true).order("sort_order"),
+        supabase.from("menu_items").select("id,name,name_en,description,description_en,price,category_id,is_available,sort_order,image_url,language").eq("restaurant_id", rest.id).eq("is_available", true).order("sort_order")
       ]);
       if (c.error || i.error) { setR(null); setError("Impossibile caricare il menu."); return; }
       setCats(c.data || []); setItems(i.data || []); setError("");
@@ -35,18 +35,18 @@ export default function PublicMenu() {
     run();
   }, [params.slug]);
 
-  const visibleCats = language === "en" ? cats.filter(c => !!c.name_en?.trim()) : cats;
-  const visibleItems = language === "en" ? items.filter(i => !!i.name_en?.trim()) : items;
+  const visibleCats = language === "en" ? cats.filter(c => c.language === "en" || !!c.name_en?.trim()) : cats.filter(c => c.language === "it");
+  const visibleItems = language === "en" ? items.filter(i => (i.language === "en" || !!i.name_en?.trim()) && (!i.category_id || visibleCats.some(c => c.id === i.category_id))) : items.filter(i => i.language === "it");
   const mainCats = visibleCats.filter(c => !c.parent_id);
   const uncategorized = visibleItems.filter(i => !i.category_id || !visibleCats.some(c => c.id === i.category_id));
 
   function renderItems(list: Item[]) {
-    return <div className="premium-dishes">{list.filter(i => language !== "en" || !!i.name_en?.trim()).map(i => (
+    return <div className="premium-dishes">{list.map(i => (
       <article className={i.image_url ? "premium-dish has-photo" : "premium-dish"} key={i.id}>
-        {i.image_url && <img className="premium-dish-photo" src={i.image_url} alt={i.name} loading="lazy" />}
+        {i.image_url && <img className="premium-dish-photo" src={i.image_url} alt={language === "en" && i.language === "it" ? (i.name_en || "") : i.name} loading="lazy" />}
         <div className="premium-dish-info">
-          <div className="premium-dish-title"><h4>{language === "en" ? i.name_en : i.name}</h4><b>€ {Number(i.price).toFixed(2)}</b></div>
-          {(language === "en" ? i.description_en : i.description) && <p>{language === "en" ? i.description_en : i.description}</p>}
+          <div className="premium-dish-title"><h4>{language === "en" ? (i.language === "en" ? i.name : i.name_en) : i.name}</h4><b>€ {Number(i.price).toFixed(2)}</b></div>
+          {(language === "en" ? (i.language === "en" ? i.description : i.description_en) : i.description) && <p>{language === "en" ? (i.language === "en" ? i.description : i.description_en) : i.description}</p>}
         </div>
       </article>
     ))}</div>;
@@ -58,13 +58,13 @@ export default function PublicMenu() {
         <header className="premium-brand"><div className="premium-language"><button type="button" className={language === "it" ? "active" : ""} onClick={() => setLanguage("it")}>IT</button><button type="button" className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")}>EN</button></div><div className="premium-crown">♛</div><div className="premium-brand-name">MENU QR PREMIUM</div><div className="premium-brand-line"></div></header>
         <section className="premium-hero">
           <span className="eyebrow">{language === "en" ? "WELCOME" : "BENVENUTI"}</span>
-          <h1>{language === "en" ? r.name_en : r.name}</h1>
+          {(language === "it" ? r.name : r.name_en) && <h1>{language === "en" ? r.name_en : r.name}</h1>}
           {(language === "en" ? r.description_en : r.description) && <p>{language === "en" ? r.description_en : r.description}</p>}
           <div className="premium-hero-rule"><span>✦</span></div>
           <div className="premium-hero-caption">{language === "en" ? "A SELECTION MADE FOR YOU" : "UNA SELEZIONE PENSATA PER VOI"}</div>
         </section>
         {mainCats.length > 0 && <nav className="premium-category-nav" aria-label="Categorie del menu">
-          {mainCats.map(c => <a key={c.id} href={"#cat-" + c.id}>{language === "en" ? c.name_en : c.name}</a>)}
+          {mainCats.map(c => <a key={c.id} href={"#cat-" + c.id}>{language === "en" ? (c.language === "en" ? c.name : c.name_en) : c.name}</a>)}
           {uncategorized.length > 0 && <a href="#cat-altri">Altri piatti</a>}
         </nav>}
         {mainCats.map(c => {
@@ -75,7 +75,7 @@ export default function PublicMenu() {
             <div className="premium-section-heading"><span></span><h2>{language === "en" ? c.name_en : c.name}</h2><span></span></div>
             {subs.map(sub => {
               const subItems = visibleItems.filter(i => i.category_id === sub.id);
-              return subItems.length > 0 ? <div className="premium-subcategory" key={sub.id}><h3>{language === "en" ? sub.name_en : sub.name}</h3>{renderItems(subItems)}</div> : null;
+              return subItems.length > 0 ? <div className="premium-subcategory" key={sub.id}><h3>{language === "en" ? (sub.language === "en" ? sub.name : sub.name_en) : sub.name}</h3>{renderItems(subItems)}</div> : null;
             })}
             {parentItems.length > 0 && renderItems(parentItems)}
             {!hasContent && language === "it" && <p className="premium-empty">I piatti saranno disponibili a breve.</p>}
