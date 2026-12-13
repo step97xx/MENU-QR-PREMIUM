@@ -130,3 +130,7 @@ footer{color:#b8b2a7}
 /* Brand title in gold */
 .mark,.topnav-brand{color:#e5c783}
 .mark span,.topnav-brand span{color:#e5c783}
+
+
+/* Gold crown emblem beside the MENU QR PREMIUM brand */
+.mark::before,.topnav-brand::before{content:"♛";display:inline-block;color:#e5c783;font-size:1.35em;line-height:1;vertical-align:-.08em;margin-right:10px;text-shadow:0 2px 8px #b58a4540}
