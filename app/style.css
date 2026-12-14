@@ -282,19 +282,3 @@ footer{color:#b8b2a7}
 }
 
 
-
-/* Personalizzazione font, testo e riquadri dei prodotti */
-.style-customizer .color-control{display:flex;align-items:center;gap:12px;min-height:48px}
-.style-customizer .color-control input[type="color"]{width:58px;height:42px;padding:3px;cursor:pointer}
-.style-customizer .color-control span{font-size:13px;font-weight:700;color:#575349}
-.premium-public{font-family:inherit}
-.premium-public .premium-brand-name,
-.premium-public .premium-hero h1,
-.premium-public .premium-hero p,
-.premium-public .premium-category-nav a,
-.premium-public .premium-section-heading h2,
-.premium-public .premium-subcategory h3,
-.premium-public .premium-dish-title h4,
-.premium-public .premium-dish-info p,
-.premium-public .premium-footer p{font-family:inherit;color:var(--menu-text-color,#f6f2e9)}
-.premium-public .premium-dish{background:var(--menu-card-color,#211f1a)}
