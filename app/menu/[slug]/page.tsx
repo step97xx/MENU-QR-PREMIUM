@@ -52,8 +52,12 @@ export default function PublicMenu() {
     ))}</div>;
   }
 
+  const activeLayout = r?.menu_layout || "luxury";
+  const visualLayout = activeLayout === "luxury_custom" ? "luxury" : activeLayout;
+  const activeBackground = activeLayout === "luxury" ? null : (r?.menu_backgrounds?.[activeLayout] || (activeLayout !== "luxury_custom" ? r?.background_url : null));
+
   return (
-    <main className={`public premium-public layout-${r?.menu_layout || "luxury"}`} style={r?.background_url ? {backgroundImage:`linear-gradient(180deg,rgba(18,15,11,.70) 0%,rgba(18,15,11,.78) 38%,rgba(18,15,11,.88) 100%),url("${r.background_url}")`} : undefined}>
+    <main className={`public premium-public layout-${visualLayout}`} style={activeBackground ? {backgroundImage:`linear-gradient(180deg,rgba(18,15,11,.70) 0%,rgba(18,15,11,.78) 38%,rgba(18,15,11,.88) 100%),url("${activeBackground}")`} : undefined}>
       {!r ? <p className="message">{error}</p> : <>
         <header className="premium-brand"><div className="premium-language"><button type="button" className={language === "it" ? "active" : ""} onClick={() => setLanguage("it")}>IT</button><button type="button" className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")}>EN</button></div><div className="premium-crown">♛</div><div className="premium-brand-name">{r.name}</div><div className="premium-brand-line"></div></header>
         <section className="premium-hero">
