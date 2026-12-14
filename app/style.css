@@ -179,10 +179,10 @@ footer{color:#b8b2a7}
 @media(max-width:620px){.premium-public{padding-bottom:28px}.premium-hero{padding:42px 18px 32px}.premium-category{padding:28px 16px 22px}.premium-dishes{grid-template-columns:1fr;gap:13px}.premium-dish.has-photo{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch}.premium-dish.has-photo .premium-dish-photo{height:100%;min-height:112px;aspect-ratio:auto}.premium-dish-info{padding:13px}.premium-dish-title h4{font-size:16px}.premium-section-heading h2{font-size:25px}.premium-category-nav{padding:12px 14px}}
 
 
-/* Il menu originale non mostra immagini di sfondo. */
+/* Sfondo fotografico del menu pubblico: immagine originale o caricata dal ristorante. */
 .premium-public{
   background-color:#171713;
-  background-image:none;
+  background-image:var(--menu-bg-image) !important;
   background-position:center top;
   background-size:cover;
   background-attachment:fixed;
