@@ -66,6 +66,7 @@ export default function PublicMenu() {
           {uncategorized.length > 0 && <a href="#cat-altri">{language === "en" ? "Other dishes" : "Altri piatti"}</a>}
         </nav>}
         <section className="premium-hero">
+          {r.background_url && <img className="premium-cover-image" src={r.background_url} alt={"Copertina " + r.name} />}
           <span className="eyebrow">{language === "en" ? "WELCOME" : "BENVENUTI"}</span>
           {(language === "it" ? r.name : r.name_en) && <h1>{language === "en" ? r.name_en : r.name}</h1>}
           {(language === "en" ? r.description_en : r.description) && <p>{language === "en" ? r.description_en : r.description}</p>}
