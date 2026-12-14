@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { supabase } from "../../../lib/supabase";
 
-type Restaurant = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; is_published: boolean; background_url: string | null; menu_font: string | null; menu_text_color: string | null; menu_background_color: string | null; menu_title: string | null; logo_url: string | null };
+type Restaurant = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; is_published: boolean; background_url: string | null; menu_font: string | null; menu_text_color: string | null; menu_background_color: string | null; logo_url: string | null };
 type Category = { id: string; name: string; name_en: string | null; parent_id: string | null; sort_order: number; language: 'it'|'en' };
 type Item = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; price: number; category_id: string | null; is_available: boolean; sort_order: number; image_url?: string | null; language: 'it'|'en' };
 
@@ -20,7 +20,7 @@ export default function PublicMenu() {
   useEffect(() => {
     async function run() {
       if (!supabase) return;
-      const { data: rest, error: e } = await supabase.from("restaurants").select("id,name,name_en,description,description_en,is_published,background_url,menu_font,menu_text_color,menu_background_color,menu_title,logo_url").eq("slug", params.slug).maybeSingle();
+      const { data: rest, error: e } = await supabase.from("restaurants").select("id,name,name_en,description,description_en,is_published,background_url,menu_font,menu_text_color,menu_background_color,logo_url").eq("slug", params.slug).maybeSingle();
       if (e || !rest || !rest.is_published) { setError("Questo menu non è disponibile."); return; }
       const { data: allowed, error: accessError } = await supabase.rpc("can_show_menu", { p_restaurant_id: rest.id });
       if (accessError || allowed !== true) { setError("La prova gratuita è terminata. Contatta il ristorante."); return; }
@@ -55,10 +55,10 @@ export default function PublicMenu() {
   return (
     <main className="public premium-public customer-customized" style={r ? ({backgroundColor:r.menu_background_color||"#171713",color:r.menu_text_color||"#f6f2e9",fontFamily:r.menu_font||"Georgia",backgroundImage:r.background_url?`linear-gradient(180deg,rgba(18,15,11,.48) 0%,rgba(18,15,11,.62) 38%,rgba(18,15,11,.76) 100%),url("${r.background_url}")`:"none"} as React.CSSProperties) : undefined}>
       {!r ? <p className="message">{error}</p> : <>
-        <header className="premium-brand"><div className="premium-language"><button type="button" className={language === "it" ? "active" : ""} onClick={() => setLanguage("it")}>IT</button><button type="button" className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")}>EN</button></div>{r.logo_url ? <img className="premium-restaurant-logo" src={r.logo_url} alt={r.name+" logo"}/> : <div className="premium-crown">♛</div>}<div className="premium-brand-name">{r.menu_title || r.name}</div><div className="premium-brand-line"></div></header>
+        <header className="premium-brand"><div className="premium-language"><button type="button" className={language === "it" ? "active" : ""} onClick={() => setLanguage("it")}>IT</button><button type="button" className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")}>EN</button></div>{r.logo_url ? <img className="premium-restaurant-logo" src={r.logo_url} alt={r.name+" logo"}/> : <div className="premium-crown">♛</div>}<div className="premium-brand-name">{r.name}</div><div className="premium-brand-line"></div></header>
         <section className="premium-hero">
           <span className="eyebrow">{language === "en" ? "WELCOME" : "BENVENUTI"}</span>
-          {(r.menu_title || (language === "en" ? r.name_en : r.name)) && <h1>{r.menu_title || (language === "en" ? r.name_en : r.name)}</h1>}
+          {(language === "en" ? r.name_en : r.name) && <h1>{language === "en" ? r.name_en : r.name}</h1>}
           {(language === "en" ? r.description_en : r.description) && <p>{language === "en" ? r.description_en : r.description}</p>}
           <div className="premium-hero-rule"><span>✦</span></div>
           <div className="premium-hero-caption">{language === "en" ? "A SELECTION MADE FOR YOU" : "UNA SELEZIONE PENSATA PER VOI"}</div>
