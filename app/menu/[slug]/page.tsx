@@ -54,7 +54,7 @@ export default function PublicMenu() {
 
   const activeLayout = r?.menu_layout || "luxury";
   const visualLayout = activeLayout === "luxury_custom" ? "luxury" : activeLayout;
-  const activeBackground = activeLayout === "luxury" ? null : (r?.menu_backgrounds?.[activeLayout] || (activeLayout !== "luxury_custom" ? r?.background_url : null));
+  const activeBackground = activeLayout === "luxury" ? null : (r?.menu_backgrounds?.[activeLayout] || null);
 
   return (
     <main className={`public premium-public layout-${visualLayout}`} style={activeBackground ? {backgroundImage:`linear-gradient(180deg,rgba(18,15,11,.70) 0%,rgba(18,15,11,.78) 38%,rgba(18,15,11,.88) 100%),url("${activeBackground}")`} : undefined}>
