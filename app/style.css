@@ -293,3 +293,21 @@ footer{color:#b8b2a7}
 .customer-customized .premium-hero h1,.customer-customized .premium-hero p,.customer-customized .premium-brand-name,.customer-customized .premium-section-heading h2,.customer-customized .premium-subcategory h3,.customer-customized .premium-dish-title h4,.customer-customized .premium-dish-info p,.customer-customized .premium-footer p{font-family:inherit}
 .customer-customized .premium-hero h1,.customer-customized .premium-brand-name,.customer-customized .premium-section-heading h2,.customer-customized .premium-subcategory h3,.customer-customized .premium-dish-title h4,.customer-customized .premium-footer p{color:inherit}
 .customer-customized .premium-hero p,.customer-customized .premium-dish-info p{color:inherit;opacity:.82}
+
+
+/* Il colore scelto dal Manager colora le finestre interne del menu,
+   lasciando invariato lo sfondo generale della pagina. */
+.premium-brand,
+.premium-hero,
+.premium-category-nav,
+.premium-category,
+.premium-dish,
+.premium-footer {
+  background: var(--menu-panel, #211f1a);
+}
+.premium-category-nav {
+  background: var(--menu-panel, #211f1a);
+}
+.premium-dish {
+  border-color: color-mix(in srgb, var(--menu-panel, #211f1a), white 22%);
+}
