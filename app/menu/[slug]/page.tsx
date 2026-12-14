@@ -53,7 +53,7 @@ export default function PublicMenu() {
   }
 
   return (
-    <main className="public premium-public customer-customized" style={r ? ({color:r.menu_text_color||"#f6f2e9","--menu-panel":r.menu_background_color||"#211f1a",fontFamily:r.menu_font||"Georgia",backgroundImage:r.background_url?`linear-gradient(180deg,rgba(18,15,11,.48) 0%,rgba(18,15,11,.62) 38%,rgba(18,15,11,.76) 100%),url("${r.background_url}")`:"none"} as React.CSSProperties) : undefined}>
+    <main className="public premium-public customer-customized" style={r ? ({color:r.menu_text_color||"#f6f2e9","--menu-panel":r.menu_background_color||"#211f1a",fontFamily:r.menu_font||"Georgia",backgroundImage:r.background_url?`linear-gradient(180deg,rgba(18,15,11,.48) 0%,rgba(18,15,11,.62) 38%,rgba(18,15,11,.76) 100%),url("${r.background_url}")`:`linear-gradient(180deg,rgba(18,15,11,.70) 0%,rgba(18,15,11,.78) 38%,rgba(18,15,11,.88) 100%),url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=85")`} as React.CSSProperties) : undefined}>
       {!r ? <p className="message">{error}</p> : <>
         <header className="premium-brand"><div className="premium-language"><button type="button" className={language === "it" ? "active" : ""} onClick={() => setLanguage("it")}>IT</button><button type="button" className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")}>EN</button></div>{r.logo_url ? <img className="premium-restaurant-logo" src={r.logo_url} alt={r.name+" logo"}/> : <div className="premium-crown">♛</div>}<div className="premium-brand-name">{r.name}</div><div className="premium-brand-line"></div></header>
         <section className="premium-hero">
