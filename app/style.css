@@ -474,5 +474,4 @@ footer{color:#b8b2a7}
 .layout-bar .premium-footer{margin-top:20px;background:#080808;color:#ddd;border-top:1px solid #555}
 .layout-bar .premium-footer p{color:#f0f0f0}
 @media(max-width:620px){.layout-bar .premium-category{margin:12px 9px;padding:18px 13px}.layout-bar .premium-dishes{grid-template-columns:1fr}.layout-bar .premium-dish-photo{height:190px}}
-.layout-bar .premium-dishes{grid-template-columns:1fr}}
 
