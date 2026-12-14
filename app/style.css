@@ -282,3 +282,66 @@ footer{color:#b8b2a7}
 }
 
 
+
+/* Selettore dei cinque layout grafici */
+.layout-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0}
+.layout-option{min-width:0;text-align:left;padding:10px;border:1px solid #d8cdbb;border-radius:13px;background:#fffdf8;color:#29251d;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color .18s,transform .18s,box-shadow .18s}
+.layout-option:hover{transform:translateY(-2px);border-color:#b58a45}
+.layout-option.selected{border:2px solid #b58a45;box-shadow:0 0 0 3px #b58a451c}
+.layout-option strong{font-size:12px;letter-spacing:.7px}
+.layout-option small{font-size:11px;line-height:1.35;color:#777}
+.layout-choice{font-size:9px;font-weight:800;letter-spacing:.5px;color:#98733b;margin-top:auto}
+.layout-swatch{height:92px;border-radius:8px;padding:12px 8px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.layout-swatch i{display:block;height:10px;border-radius:4px}
+.layout-swatch i:first-child{width:55%;height:15px;align-self:center}
+.layout-swatch i:nth-child(2){width:100%}
+.layout-swatch i:nth-child(3){width:72%}
+.layout-swatch-luxury{background:#171713;border:1px solid #b58a45}.layout-swatch-luxury i{background:#b58a45}
+.layout-swatch-minimal{background:#f5f0e5;border:1px solid #d9cdb7}.layout-swatch-minimal i{background:#c9bda7}
+.layout-swatch-trattoria{background:#6b4930;border:1px solid #a87b4c}.layout-swatch-trattoria i{background:#e5c69b}
+.layout-swatch-modern{background:#e8f0ed;border:1px solid #3c8b80}.layout-swatch-modern i{background:#3c8b80}
+.layout-swatch-gallery{background:#202020;border:1px solid #c5a36b}.layout-swatch-gallery i{background:#c5a36b}
+@media(max-width:900px){.layout-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.layout-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Layout 1: Luxury - mantiene l'aspetto nero e oro attuale */
+.layout-luxury .premium-hero{background:radial-gradient(ellipse at 50% 0,#3a3020 0,#211d16 48%,#171713 100%)}
+.layout-luxury .premium-dish{border-radius:12px;background:rgba(30,27,22,.88)}
+/* Layout 2: Minimal - fondo chiaro, tipografia pulita */
+.layout-minimal{background-color:#f4efe5!important;color:#29251f!important}
+.layout-minimal .premium-brand,.layout-minimal .premium-hero,.layout-minimal .premium-category,.layout-minimal .premium-footer{background:rgba(250,247,239,.91);color:#29251f}
+.layout-minimal .premium-brand-name,.layout-minimal .premium-hero h1,.layout-minimal .premium-section-heading h2,.layout-minimal .premium-footer p{color:#766044}
+.layout-minimal .premium-hero p,.layout-minimal .premium-hero-caption,.layout-minimal .premium-dish-info p{color:#71695e}
+.layout-minimal .premium-category-nav{background:rgba(244,239,229,.96);border-color:#d8cbb8}
+.layout-minimal .premium-category-nav a{color:#6e5639;border-color:#bda987}
+.layout-minimal .premium-dish{background:#fffdf8;border:1px solid #ded4c3;border-radius:8px}
+.layout-minimal .premium-dish-title h4{color:#29251f}
+.layout-minimal .premium-dish-title b{color:#8a693b}
+/* Layout 3: Trattoria - legno e carta calda */
+.layout-trattoria{background-color:#4b3324!important;color:#f8ecd9}
+.layout-trattoria .premium-brand,.layout-trattoria .premium-hero,.layout-trattoria .premium-category,.layout-trattoria .premium-footer{background:rgba(74,48,31,.82)}
+.layout-trattoria .premium-hero{background:linear-gradient(135deg,rgba(102,68,43,.9),rgba(47,31,22,.92))}
+.layout-trattoria .premium-category-nav{background:rgba(58,38,26,.96)}
+.layout-trattoria .premium-dish{background:rgba(237,218,188,.94);border:1px solid #b58a58;border-radius:5px}
+.layout-trattoria .premium-dish-title h4{color:#3d2b1e}
+.layout-trattoria .premium-dish-title b{color:#895c2e}
+.layout-trattoria .premium-dish-info p{color:#6d5845}
+/* Layout 4: Modern - verde petrolio e card contemporanee */
+.layout-modern{background-color:#eaf1ed!important;color:#20312e}
+.layout-modern .premium-brand,.layout-modern .premium-hero,.layout-modern .premium-category,.layout-modern .premium-footer{background:rgba(234,241,237,.94)}
+.layout-modern .premium-brand-name,.layout-modern .premium-hero h1,.layout-modern .premium-section-heading h2,.layout-modern .premium-footer p{color:#24665d}
+.layout-modern .premium-hero p,.layout-modern .premium-hero-caption,.layout-modern .premium-dish-info p{color:#536761}
+.layout-modern .premium-category-nav{background:rgba(28,66,61,.96)}
+.layout-modern .premium-category-nav a{color:#fff;border-color:#8fc4b7}
+.layout-modern .premium-dish{background:#fff;border:1px solid #b9d1c9;border-radius:16px;box-shadow:0 8px 22px #183d3215}
+.layout-modern .premium-dish-title h4{color:#20312e}
+.layout-modern .premium-dish-title b{color:#24786b}
+/* Layout 5: Food Gallery - fotografie in primo piano e impaginazione editoriale */
+.layout-gallery .premium-hero{padding-top:72px;padding-bottom:58px}
+.layout-gallery .premium-section-heading h2{font-size:32px;letter-spacing:.04em}
+.layout-gallery .premium-dishes{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.layout-gallery .premium-dish{background:rgba(20,19,17,.94);border:1px solid #a98b59;border-radius:3px}
+.layout-gallery .premium-dish-photo{aspect-ratio:4/3}
+.layout-gallery .premium-dish-info{padding:18px}
+.layout-gallery .premium-dish-title h4{font-size:19px}
+.layout-gallery .premium-dish:not(.has-photo){border-style:dashed}
+@media(max-width:620px){.layout-gallery .premium-dishes{grid-template-columns:1fr}}
