@@ -508,3 +508,13 @@ footer{color:#b8b2a7}
 .premium-crown:has(.premium-brand-logo){margin:0 auto 6px;display:flex;justify-content:center;align-items:center}
 .layout-bar .premium-brand-logo{max-width:96px;max-height:44px;margin-bottom:3px}
 @media(max-width:620px){.premium-brand-logo{max-width:96px;max-height:48px}.layout-bar .premium-brand-logo{max-width:82px;max-height:38px}}
+
+
+/* Copertina personalizzata caricata dal ristoratore */
+.restaurant-cover-tools{margin-top:22px;padding-top:18px;border-top:1px solid #e4dac8;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.restaurant-cover-preview{display:block;width:min(100%,520px);max-height:180px;object-fit:cover;border-radius:10px;border:1px solid #c9ad85}
+.premium-cover-image{display:block;width:min(100%,900px);height:clamp(170px,32vw,340px);object-fit:cover;border-radius:12px;margin:0 auto 24px;border:1px solid #b58a58;box-shadow:0 12px 32px #0005}
+.layout-minimal .premium-cover-image{border:0;border-radius:6px;box-shadow:none}
+.layout-modern .premium-cover-image{width:100%;border:0;border-radius:18px;margin-bottom:20px}
+.layout-bar .premium-cover-image{width:min(100%,980px);height:clamp(130px,24vw,240px);border-radius:8px;margin-bottom:14px}
+@media(max-width:620px){.premium-cover-image{height:190px;margin-bottom:18px}}
