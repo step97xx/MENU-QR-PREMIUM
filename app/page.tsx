@@ -81,12 +81,32 @@ setSubscription(sub as Subscription|null);
   finally{setBackgroundBusy(false);}
  }
  async function restorePublicMenuStyle(){
-  if(!supabase||!restaurant)return;
+  if(!supabase||!restaurant){setMessage('Apri il Manager e accedi nuovamente al tuo ristorante.');return;}
   setBackgroundBusy(true);
-  const {error}=await supabase.from('restaurants').update({menu_font:null,menu_text_color:null,menu_background_color:null,menu_title:null,logo_url:null,background_url:null}).eq('id',restaurant.id);
-  setBackgroundBusy(false);
-  if(error){setMessage('Ripristino non riuscito: '+error.message);return;}
-  setLogoFile(null);setBackgroundFile(null);setMessage('Grafica originale del menu clienti ripristinata.');await load();
+  setMessage('Ripristino della grafica originale in corso…');
+  try{
+   const {data,error}=await supabase.from('restaurants').update({
+    menu_font:null,
+    menu_text_color:null,
+    menu_background_color:null,
+    menu_title:null,
+    logo_url:null,
+    background_url:null
+   }).eq('id',restaurant.id).select('id').maybeSingle();
+   if(error)throw error;
+   if(!data){throw new Error('Nessuna modifica salvata. Verifica i permessi del ristorante in Supabase.');}
+   setMenuFont('Georgia');
+   setMenuTextColor('#f6f2e9');
+   setMenuBackgroundColor('#171713');
+   setLogoFile(null);
+   setBackgroundFile(null);
+   await load();
+   setMessage('Grafica originale ripristinata. Ricarica il menu pubblico per vedere il risultato.');
+  }catch(err){
+   setMessage('Ripristino non riuscito: '+(err instanceof Error?err.message:String(err)));
+  }finally{
+   setBackgroundBusy(false);
+  }
  }
  async function restoreMenuBackground(){
   if(!supabase||!restaurant)return;setBackgroundBusy(true);
