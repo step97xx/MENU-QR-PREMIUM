@@ -61,6 +61,10 @@ export default function PublicMenu() {
     <main className={`public premium-public layout-${visualLayout}`} style={activeBackground ? {backgroundImage:`linear-gradient(180deg,rgba(18,15,11,.70) 0%,rgba(18,15,11,.78) 38%,rgba(18,15,11,.88) 100%),url("${activeBackground}")`} : undefined}>
       {!r ? <p className="message">{error}</p> : <>
         <header className="premium-brand"><div className="premium-language"><button type="button" className={language === "it" ? "active" : ""} onClick={() => setLanguage("it")}>IT</button><button type="button" className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")}>EN</button></div><div className="premium-crown">♛</div><div className="premium-brand-name">{r.name}</div><div className="premium-brand-line"></div></header>
+        {visualLayout === "bar" && mainCats.length > 0 && <nav className="premium-category-nav premium-bar-category-nav" aria-label="Categorie del menu">
+          {mainCats.map(c => <a key={c.id} href={"#cat-" + c.id}>{language === "en" ? (c.language === "en" ? c.name : c.name_en) : c.name}</a>)}
+          {uncategorized.length > 0 && <a href="#cat-altri">{language === "en" ? "Other dishes" : "Altri piatti"}</a>}
+        </nav>}
         <section className="premium-hero">
           <span className="eyebrow">{language === "en" ? "WELCOME" : "BENVENUTI"}</span>
           {(language === "it" ? r.name : r.name_en) && <h1>{language === "en" ? r.name_en : r.name}</h1>}
@@ -68,7 +72,7 @@ export default function PublicMenu() {
           <div className="premium-hero-rule"><span>✦</span></div>
           <div className="premium-hero-caption">{language === "en" ? "A SELECTION MADE FOR YOU" : "UNA SELEZIONE PENSATA PER VOI"}</div>
         </section>
-        {mainCats.length > 0 && <nav className="premium-category-nav" aria-label="Categorie del menu">
+        {visualLayout !== "bar" && mainCats.length > 0 && <nav className="premium-category-nav" aria-label="Categorie del menu">
           {mainCats.map(c => <a key={c.id} href={"#cat-" + c.id}>{language === "en" ? (c.language === "en" ? c.name : c.name_en) : c.name}</a>)}
           {uncategorized.length > 0 && <a href="#cat-altri">Altri piatti</a>}
         </nav>}
