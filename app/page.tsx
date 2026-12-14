@@ -65,6 +65,7 @@ setSubscription(sub as Subscription|null);
  async function saveMenuBackground(){
   if(!supabase||!restaurant||!backgroundFile)return;
   if(menuLayout==='luxury'){setMessage('Il Luxury Default è protetto e non può essere modificato.');return;}
+  if(menuLayout==='luxury'){setMessage('Il Luxury Default è protetto e non può essere modificato.');return;}
   const allowedTypes=['image/jpeg','image/png','image/webp'];
   if(!allowedTypes.includes(backgroundFile.type)){setMessage('Formato non valido. Usa JPG, PNG o WEBP.');return;}
   if(backgroundFile.size>5*1024*1024){setMessage('Immagine troppo grande: il limite è 5 MB.');return;}
