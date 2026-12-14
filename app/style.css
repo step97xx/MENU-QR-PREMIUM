@@ -442,35 +442,37 @@ footer{color:#b8b2a7}
 .item-photo-tools button:disabled{opacity:.5;cursor:wait}
 
 
-/* BAR: identita' grafica dedicata in grigio antracite e nero */
+/* BAR: layout dedicato a schede, categorie in alto e palette grigio/nero */
 .layout-bar{background:#111!important;color:#ededed!important}
 .layout-bar .premium-public{background:#111!important;background-image:none!important;color:#ededed!important}
-.layout-bar .premium-brand{background:#090909!important;border-bottom:1px solid #555;padding:22px}
+.layout-bar .premium-brand{background:#090909!important;border-bottom:1px solid #555;padding:18px}
 .layout-bar .premium-crown{color:#d2d2d2}
 .layout-bar .premium-brand-name{color:#f0f0f0;letter-spacing:3px}
 .layout-bar .premium-brand-line{background:#777}
-.layout-bar .premium-hero{background:linear-gradient(135deg,#292929,#101010)!important;padding:48px 22px 40px;border-bottom:1px solid #666}
+.layout-bar .premium-hero{background:linear-gradient(135deg,#292929,#101010)!important;padding:25px 20px 22px;border-bottom:1px solid #666}
 .layout-bar .premium-hero .eyebrow{color:#bdbdbd}
-.layout-bar .premium-hero h1{font:700 clamp(34px,6vw,52px) Georgia,serif;color:#fff}
+.layout-bar .premium-hero h1{font:700 clamp(28px,5vw,42px) Georgia,serif;color:#fff;margin:8px 0}
 .layout-bar .premium-hero p{color:#c9c9c9}
 .layout-bar .premium-hero-rule{color:#c8c8c8}
 .layout-bar .premium-hero-rule:before,.layout-bar .premium-hero-rule:after{background:#777}
-.layout-bar .premium-hero-caption{color:#aaa}
-.layout-bar .premium-category-nav{background:#080808ed;border-color:#555}
-.layout-bar .premium-category-nav a{color:#eee;border-color:#666;border-radius:7px}
-.layout-bar .premium-category-nav a:hover{background:#333}
-.layout-bar .premium-category{margin:18px 16px;padding:24px clamp(16px,4vw,36px);background:#202020!important;color:#eee;border:1px solid #505050;border-radius:10px;box-shadow:0 8px 24px #0008}
-.layout-bar .premium-section-heading h2{font:700 23px Georgia,serif;color:#f1f1f1;text-transform:uppercase;letter-spacing:1px}
+.layout-bar .premium-hero-caption{color:#aaa;font-size:10px}
+.layout-bar .premium-category-nav{position:sticky;top:0;z-index:5;display:flex;gap:9px;overflow-x:auto;white-space:nowrap;background:#080808f5;border:0;border-bottom:1px solid #555;border-radius:0;padding:13px 14px;scrollbar-width:none}
+.layout-bar .premium-category-nav::-webkit-scrollbar{display:none}
+.layout-bar .premium-category-nav a{flex:0 0 auto;color:#eee;border:1px solid #666;border-radius:999px;padding:10px 16px;text-decoration:none;background:#242424;font-size:13px}
+.layout-bar .premium-category-nav a:hover{background:#444}
+.layout-bar .premium-category{margin:16px auto;padding:22px clamp(14px,3vw,28px);max-width:980px;background:#202020!important;color:#eee;border:1px solid #505050;border-radius:12px;box-shadow:0 8px 24px #0008}
+.layout-bar .premium-section-heading h2{font:700 22px Georgia,serif;color:#f1f1f1;text-transform:uppercase;letter-spacing:1px}
 .layout-bar .premium-section-heading span{background:#666}
 .layout-bar .premium-subcategory h3{color:#c8c8c8;border-color:#555}
-.layout-bar .premium-dishes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.layout-bar .premium-dish{display:flex;flex-direction:column;background:#111;border:1px solid #444;border-radius:8px;overflow:hidden}
-.layout-bar .premium-dish-photo{aspect-ratio:16/10}
+.layout-bar .premium-dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.layout-bar .premium-dish{display:flex;flex-direction:column;background:#111;border:1px solid #444;border-radius:10px;overflow:hidden;min-width:0}
+.layout-bar .premium-dish-photo{display:block;width:100%;height:160px;aspect-ratio:16/10;object-fit:cover}
 .layout-bar .premium-dish-info{padding:13px 14px}
 .layout-bar .premium-dish-title h4{font:700 16px Georgia,serif;color:#f5f5f5}
-.layout-bar .premium-dish-title b{color:#d0d0d0}
+.layout-bar .premium-dish-title b{color:#d0d0d0;white-space:nowrap}
 .layout-bar .premium-dish-info p{color:#aaa}
 .layout-bar .premium-footer{margin-top:20px;background:#080808;color:#ddd;border-top:1px solid #555}
 .layout-bar .premium-footer p{color:#f0f0f0}
-@media(max-width:620px){.layout-bar .premium-category{margin:12px 9px;padding:18px 13px}.layout-bar .premium-dishes{grid-template-columns:1fr}}
+@media(max-width:620px){.layout-bar .premium-category{margin:12px 9px;padding:18px 13px}.layout-bar .premium-dishes{grid-template-columns:1fr}.layout-bar .premium-dish-photo{height:190px}}
+.layout-bar .premium-dishes{grid-template-columns:1fr}}
 
