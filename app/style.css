@@ -181,10 +181,11 @@ footer{color:#b8b2a7}
 
 /* Sfondo fotografico del menu pubblico: immagine originale o caricata dal ristorante. */
 .premium-public{
-  background-color:#171713;
+  background-color:transparent !important;
   background-image:var(--menu-bg-image) !important;
   background-position:center top;
   background-size:cover;
+  background-repeat:no-repeat;
   background-attachment:fixed;
 }
 .premium-brand{background:rgba(18,15,11,.58);backdrop-filter:blur(5px)}
