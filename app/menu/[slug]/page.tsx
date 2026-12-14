@@ -52,8 +52,9 @@ export default function PublicMenu() {
     ))}</div>;
   }
 
-  const activeLayout = r?.menu_layout || "luxury";
-  const visualLayout = activeLayout === "luxury_custom" ? "luxury" : activeLayout;
+  const storedLayout = r?.menu_layout || "luxury";
+  const activeLayout = storedLayout === "luxury_custom" ? "luxury" : storedLayout;
+  const visualLayout = activeLayout;
   const activeBackground = activeLayout === "luxury" ? null : (r?.menu_backgrounds?.[activeLayout] || null);
 
   return (
