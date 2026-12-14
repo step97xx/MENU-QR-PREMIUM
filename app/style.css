@@ -345,3 +345,90 @@ footer{color:#b8b2a7}
 .layout-gallery .premium-dish-title h4{font-size:19px}
 .layout-gallery .premium-dish:not(.has-photo){border-style:dashed}
 @media(max-width:620px){.layout-gallery .premium-dishes{grid-template-columns:1fr}}
+
+
+/* Impaginazioni realmente differenti dei cinque menu pubblici */
+.layout-luxury .premium-category{padding-top:38px;padding-bottom:32px}
+.layout-luxury .premium-dishes{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.layout-luxury .premium-dish{display:flex;flex-direction:column}
+
+/* MINIMAL: elenco editoriale a colonna singola, senza card */
+.layout-minimal .premium-brand{padding-top:22px;border-bottom:0}
+.layout-minimal .premium-hero{text-align:left;padding:30px clamp(22px,7vw,72px) 34px;border-bottom:1px solid #d8cbb8}
+.layout-minimal .premium-hero p{margin:0;max-width:620px}
+.layout-minimal .premium-hero-rule,.layout-minimal .premium-hero-caption,.layout-minimal .premium-crown{display:none}
+.layout-minimal .premium-category-nav{position:static;justify-content:center;flex-wrap:wrap}
+.layout-minimal .premium-category{padding:25px clamp(22px,7vw,72px);border-bottom:1px solid #ded4c3}
+.layout-minimal .premium-section-heading{margin-bottom:10px}
+.layout-minimal .premium-section-heading span{display:none}
+.layout-minimal .premium-section-heading h2{font:700 13px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.layout-minimal .premium-dishes{display:flex;flex-direction:column;gap:0}
+.layout-minimal .premium-dish{display:flex;align-items:center;gap:16px;background:transparent;border:0;border-bottom:1px solid #e4dccf;border-radius:0;overflow:visible}
+.layout-minimal .premium-dish-photo{width:76px;height:76px;flex:0 0 76px;aspect-ratio:1;border-radius:6px}
+.layout-minimal .premium-dish-info{flex:1;padding:13px 0}
+.layout-minimal .premium-dish-title h4{font:600 16px Arial,sans-serif}
+.layout-minimal .premium-footer{border-top:1px solid #ded4c3}
+
+/* TRATTORIA: carta rustica, intestazioni marcate e piatti in righe */
+.layout-trattoria{background-image:none!important}
+.layout-trattoria .premium-brand{border-bottom:3px double #c49a68;padding:24px 18px}
+.layout-trattoria .premium-crown{display:none}
+.layout-trattoria .premium-brand-name{font:700 13px Georgia,serif;letter-spacing:3px;color:#f0d7b2}
+.layout-trattoria .premium-hero{margin:18px 18px 0;border:1px solid #b58a58;outline:1px solid #b58a5844;outline-offset:4px;padding:38px 20px}
+.layout-trattoria .premium-hero h1{font:700 clamp(32px,6vw,48px) Georgia,serif;color:#f5dfbd}
+.layout-trattoria .premium-hero-rule{display:none}
+.layout-trattoria .premium-category-nav{position:static;justify-content:center;flex-wrap:wrap;border-top:1px solid #9a7049;border-bottom:1px solid #9a7049}
+.layout-trattoria .premium-category{margin:20px 18px;padding:24px 22px;background:#f1e4ce!important;color:#493321;border:4px double #b58a58}
+.layout-trattoria .premium-section-heading{justify-content:center}
+.layout-trattoria .premium-section-heading span{background:#a77b4c}
+.layout-trattoria .premium-section-heading h2{font:700 24px Georgia,serif;color:#69452b;text-transform:uppercase}
+.layout-trattoria .premium-dishes{display:flex;flex-direction:column;gap:0}
+.layout-trattoria .premium-dish{display:flex;align-items:center;gap:14px;background:transparent;border:0;border-bottom:1px dashed #bda17d;border-radius:0;box-shadow:none}
+.layout-trattoria .premium-dish-photo{width:88px;height:78px;flex:0 0 88px;aspect-ratio:1;border:2px solid #c9ad85}
+.layout-trattoria .premium-dish-info{flex:1;padding:13px 8px}
+.layout-trattoria .premium-dish-title h4{font:700 17px Georgia,serif}
+.layout-trattoria .premium-footer{margin-top:22px;border-top:3px double #b58a58}
+
+/* MODERN: griglia modulare, hero compatto e categorie a schede */
+.layout-modern{background-image:none!important}
+.layout-modern .premium-brand{display:flex;justify-content:center;align-items:center;min-height:64px;padding:14px 20px}
+.layout-modern .premium-crown,.layout-modern .premium-brand-line{display:none}
+.layout-modern .premium-brand-name{font-size:11px;letter-spacing:3px}
+.layout-modern .premium-hero{text-align:left;padding:35px clamp(20px,5vw,48px);border-radius:0 0 24px 24px}
+.layout-modern .premium-hero h1{font:800 clamp(30px,5vw,44px) Arial,sans-serif}
+.layout-modern .premium-hero-rule{display:none}
+.layout-modern .premium-hero-caption{display:none}
+.layout-modern .premium-category-nav{position:sticky;justify-content:flex-start;padding:15px 22px}
+.layout-modern .premium-category{margin:18px;padding:24px;background:#f7faf8!important;border:1px solid #c9ddd5;border-radius:20px;box-shadow:0 8px 26px #183d3210}
+.layout-modern .premium-section-heading span{display:none}
+.layout-modern .premium-section-heading h2{font:800 21px Arial,sans-serif}
+.layout-modern .premium-dishes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.layout-modern .premium-dish{display:flex;flex-direction:column;overflow:hidden}
+.layout-modern .premium-dish-photo{aspect-ratio:5/4}
+.layout-modern .premium-dish-info{padding:14px}
+.layout-modern .premium-dish-title h4{font:700 15px Arial,sans-serif}
+.layout-modern .premium-footer{border-radius:20px;margin:18px;padding:28px}
+@media(min-width:760px){.layout-modern .premium-dishes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* FOOD GALLERY: immagini protagoniste in griglia fotografica */
+.layout-gallery{background:#171512!important}
+.layout-gallery .premium-brand{background:#171512!important;border:0;padding:24px}
+.layout-gallery .premium-hero{background:linear-gradient(180deg,#292219,#171512)!important}
+.layout-gallery .premium-hero h1{font:400 clamp(38px,7vw,62px) Georgia,serif}
+.layout-gallery .premium-category-nav{position:sticky;justify-content:center}
+.layout-gallery .premium-category{padding:42px clamp(16px,4vw,38px);background:rgba(20,18,15,.88)!important}
+.layout-gallery .premium-section-heading{justify-content:center}
+.layout-gallery .premium-section-heading span{max-width:55px}
+.layout-gallery .premium-dishes{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.layout-gallery .premium-dish{display:flex;flex-direction:column;overflow:hidden}
+.layout-gallery .premium-dish.has-photo .premium-dish-photo{width:100%;aspect-ratio:4/3;min-height:0}
+.layout-gallery .premium-dish:not(.has-photo){background:#292219;border-style:solid}
+.layout-gallery .premium-dish-info{padding:16px}
+.layout-gallery .premium-dish-title h4{font:400 20px Georgia,serif}
+.layout-gallery .premium-dish-info p{font-size:13px}
+@media(max-width:620px){
+ .layout-luxury .premium-dishes,.layout-modern .premium-dishes,.layout-gallery .premium-dishes{grid-template-columns:1fr}
+ .layout-trattoria .premium-category{margin:14px 10px;padding:18px 14px}
+ .layout-modern .premium-category{margin:12px;padding:18px}
+ .layout-gallery .premium-category{padding:28px 14px}
+}
