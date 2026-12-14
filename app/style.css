@@ -294,19 +294,20 @@ footer{color:#b8b2a7}
 .customer-customized .premium-hero p,.customer-customized .premium-dish-info p{color:inherit;opacity:.82}
 
 
-/* Il colore scelto dal Manager colora le finestre interne del menu,
-   lasciando invariato lo sfondo generale della pagina. */
+/* Finestre trasparenti: la fotografia resta visibile dietro il menu.
+   Il colore scelto nel Manager viene mantenuto come tinta traslucida. */
 .premium-brand,
 .premium-hero,
-.premium-category-nav,
 .premium-category,
-.premium-dish,
 .premium-footer {
-  background: var(--menu-panel, #211f1a);
+  background: color-mix(in srgb, var(--menu-panel, #211f1a) 42%, transparent);
 }
 .premium-category-nav {
-  background: var(--menu-panel, #211f1a);
+  background: color-mix(in srgb, var(--menu-panel, #211f1a) 72%, transparent);
+  backdrop-filter: blur(8px);
 }
 .premium-dish {
+  background: color-mix(in srgb, var(--menu-panel, #211f1a) 62%, transparent);
   border-color: color-mix(in srgb, var(--menu-panel, #211f1a), white 22%);
+  backdrop-filter: blur(4px);
 }
