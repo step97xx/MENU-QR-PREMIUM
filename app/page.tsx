@@ -55,13 +55,23 @@ setSubscription(sub as Subscription|null);
   finally{setBackgroundBusy(false);}
  }
  async function savePublicMenuStyle(){
-  if(!supabase||!restaurant)return;
+  if(!supabase||!restaurant){setMessage('Apri il Manager e accedi nuovamente al tuo ristorante.');return;}
   setBackgroundBusy(true);
-  const {error}=await supabase.from('restaurants').update({menu_font:menuFont,menu_text_color:menuTextColor,menu_background_color:menuBackgroundColor}).eq('id',restaurant.id);
-  setBackgroundBusy(false);
-  if(error){setMessage('Salvataggio personalizzazione non riuscito: '+error.message);return;}
-  setRestaurant({...restaurant,menu_font:menuFont,menu_text_color:menuTextColor,menu_background_color:menuBackgroundColor});
-  setMessage('Stile del menu clienti salvato.');
+  setMessage('Salvataggio dello stile in corso…');
+  try{
+   const {data,error}=await supabase.from('restaurants').update({menu_font:menuFont,menu_text_color:menuTextColor,menu_background_color:menuBackgroundColor}).eq('id',restaurant.id).select('id').maybeSingle();
+   if(error)throw error;
+   if(!data)throw new Error('Nessuna modifica salvata. Verifica i permessi del ristorante in Supabase.');
+   setRestaurant({...restaurant,menu_font:menuFont,menu_text_color:menuTextColor,menu_background_color:menuBackgroundColor});
+   setMessage('CONFERMATO: lo stile del menu clienti è stato salvato correttamente.');
+   window.alert('STILE SALVATO\\n\\nLa personalizzazione del menu clienti è stata salvata correttamente.');
+  }catch(err){
+   const msg='Salvataggio non riuscito: '+(err instanceof Error?err.message:String(err));
+   setMessage(msg);
+   window.alert('SALVATAGGIO NON RIUSCITO\\n\\n'+(err instanceof Error?err.message:String(err)));
+  }finally{
+   setBackgroundBusy(false);
+  }
  }
  async function uploadPublicMenuLogo(){
   if(!supabase||!restaurant||!logoFile)return;
@@ -101,7 +111,8 @@ setSubscription(sub as Subscription|null);
    setLogoFile(null);
    setBackgroundFile(null);
    await load();
-   setMessage('Grafica originale ripristinata. Ricarica il menu pubblico per vedere il risultato.');
+   setMessage('CONFERMATO: grafica originale ripristinata correttamente. Ricarica il menu pubblico per vedere il risultato.');
+   window.alert('RIPRISTINO COMPLETATO\\n\\nLa grafica originale del ristorante è stata ripristinata correttamente.');
   }catch(err){
    setMessage('Ripristino non riuscito: '+(err instanceof Error?err.message:String(err)));
   }finally{
