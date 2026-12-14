@@ -142,7 +142,7 @@ footer{color:#b8b2a7}
 .public-subcategory h3{font:600 14px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#e5c783;margin:4px 0 8px}
 
 /* Layout pubblico: ristorante premium, editoriale e fotografico */
-.premium-public{width:100%;max-width:900px;margin:0 auto;min-height:100vh;padding:0 0 42px;background:#171713;color:#f6f2e9;box-shadow:0 0 70px #0005}
+.premium-public{width:100%;max-width:900px;margin:0 auto;min-height:100vh;padding:0 0 42px;background-color:#171713;color:#f6f2e9;box-shadow:0 0 70px #0005}
 .premium-brand{text-align:center;padding:30px 18px 18px;margin:0;border-bottom:1px solid #55442b}
 .premium-crown{font-size:30px;line-height:1;color:#e5c783;text-shadow:0 2px 12px #b58a4555}
 .premium-brand-name{font-size:12px;letter-spacing:4px;font-weight:700;color:#e5c783;margin-top:8px}
