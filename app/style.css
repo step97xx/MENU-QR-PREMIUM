@@ -502,3 +502,9 @@ footer{color:#b8b2a7}
   .layout-bar .premium-dish-title b{font-size:13px}
   .layout-bar .premium-dish-info p{font-size:12px;margin-top:5px}
 }
+
+/* Logo ristorante nel menu pubblico */
+.premium-brand-logo{display:block;width:auto;max-width:118px;height:auto;max-height:58px;object-fit:contain;margin:0 auto 8px}
+.premium-crown:has(.premium-brand-logo){margin:0 auto 6px;display:flex;justify-content:center;align-items:center}
+.layout-bar .premium-brand-logo{max-width:96px;max-height:44px;margin-bottom:3px}
+@media(max-width:620px){.premium-brand-logo{max-width:96px;max-height:48px}.layout-bar .premium-brand-logo{max-width:82px;max-height:38px}}
