@@ -282,3 +282,10 @@ footer{color:#b8b2a7}
 }
 
 
+
+/* Personalizzazione del solo menu pubblico del ristorante */
+.customer-customized{color:var(--menu-text,inherit)}
+.customer-customized .premium-hero h1,.customer-customized .premium-brand-name,.customer-customized .premium-section-heading h2,.customer-customized .premium-subcategory h3,.customer-customized .premium-footer p{color:var(--menu-text,#f0d79d)}
+.customer-customized .premium-hero p,.customer-customized .premium-dish-info p{color:var(--menu-text,#c7c0b3);opacity:.86}
+.customer-customized .premium-dish-title h4{color:var(--menu-text,#f5eddd)}
+.premium-restaurant-logo{display:block;max-width:132px;max-height:92px;object-fit:contain;margin:0 auto 10px;border-radius:8px}
