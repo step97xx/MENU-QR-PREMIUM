@@ -344,7 +344,7 @@ footer{color:#b8b2a7}
 .layout-bar .premium-dish-info{padding:18px}
 .layout-bar .premium-dish-title h4{font-size:19px}
 .layout-bar .premium-dish:not(.has-photo){border-style:dashed}
-@media(max-width:620px){.layout-bar .premium-dishes{grid-template-columns:1fr}}
+@media(max-width:620px){.
 
 
 /* Impaginazioni realmente differenti dei cinque menu pubblici */
