@@ -476,6 +476,8 @@ footer{color:#b8b2a7}
 
 
 /* DASHBOARD BAR: struttura gestionale dedicata, distinta dagli altri layout */
+.bar-dashboard-heading{display:none}
+.bar-dashboard .bar-dashboard-heading{display:flex}
 .bar-dashboard{background:#edf1e9;border:1px solid #c7d4c7;box-shadow:0 24px 70px #071d1725}
 .bar-dashboard .topnav{align-items:stretch;flex-direction:column;gap:18px;padding:22px 28px;background:#123b30;border-bottom:4px solid #bd965b}
 .bar-dashboard .bar-dashboard-heading{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;color:#f5ead2}
