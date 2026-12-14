@@ -335,18 +335,7 @@ footer{color:#b8b2a7}
 .layout-modern .premium-dish{background:#fff;border:1px solid #b9d1c9;border-radius:16px;box-shadow:0 8px 22px #183d3215}
 .layout-modern .premium-dish-title h4{color:#20312e}
 .layout-modern .premium-dish-title b{color:#24786b}
-/* Layout 5: Food Gallery - fotografie in primo piano e impaginazione editoriale */
-.layout-bar .premium-hero{padding-top:72px;padding-bottom:58px}
-.layout-bar .premium-section-heading h2{font-size:32px;letter-spacing:.04em}
-.layout-bar .premium-dishes{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.layout-bar .premium-dish{background:rgba(20,19,17,.94);border:1px solid #a98b59;border-radius:3px}
-.layout-bar .premium-dish-photo{aspect-ratio:4/3}
-.layout-bar .premium-dish-info{padding:18px}
-.layout-bar .premium-dish-title h4{font-size:19px}
-.layout-bar .premium-dish:not(.has-photo){border-style:dashed}
-@media(max-width:620px){.
-
-
+/* Il layout BAR usa le regole dedicate in fondo al file. */
 /* Impaginazioni realmente differenti dei cinque menu pubblici */
 .layout-luxury .premium-category{padding-top:38px;padding-bottom:32px}
 .layout-luxury .premium-dishes{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
