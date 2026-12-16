@@ -177,7 +177,7 @@ export default function AdminPage() {
           {diagnostics && <div className="message" role="alert"><strong>Dettaglio tecnico:</strong><p>Ristoranti: {diagnostics.restaurants || "—"}</p><p>Abbonamenti: {diagnostics.subscriptions || "—"}</p></div>}
           {!loading && !error && <div className="admin-table-wrap">
             <table className="admin-table">
-              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Menu</th></tr></thead>
+              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Estendi abbonamento</th><th>Menu</th></tr></thead>
               <tbody>
                 {filtered.map((client) => <tr key={client.id}>
                   <td>{client.email}</td>
@@ -185,9 +185,15 @@ export default function AdminPage() {
                   <td>{dateLabel(client.registeredAt)}</td>
                   <td>{statusLabel(client.subscription?.status)}</td>
                   <td>{dateLabel(client.subscription?.trial_ends_at)}</td>
+                  <td className="admin-extend-cell">
+                    <select aria-label={"Giorni da aggiungere per " + client.email} value={extensionDays[client.id] || 1} onChange={(event) => setExtensionDays((current) => ({ ...current, [client.id]: Number(event.target.value) }))}>
+                      {Array.from({ length: 30 }, (_, index) => index + 1).map((days) => <option key={days} value={days}>{days} {days === 1 ? "giorno" : "giorni"}</option>)}
+                    </select>
+                    <button type="button" disabled={updatingClient === client.id} onClick={async () => { const { data } = await supabase!.auth.getSession(); if (!data.session) { setNeedsLogin(true); setError("Sessione scaduta. Accedi di nuovo."); return; } await extendSubscription(client.id, data.session.access_token); }}>{updatingClient === client.id ? "Aggiorno…" : "Aggiungi"}</button>
+                  </td>
                   <td>{client.restaurant ? <a href={"/menu/" + client.restaurant.slug} target="_blank" rel="noreferrer">Apri menu</a> : "—"}</td>
                 </tr>)}
-                {filtered.length === 0 && <tr><td colSpan={6}>Nessun cliente trovato.</td></tr>}
+                {filtered.length === 0 && <tr><td colSpan={7}>Nessun cliente trovato.</td></tr>}
               </tbody>
             </table>
           </div>}
