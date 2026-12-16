@@ -37,6 +37,9 @@ export default function AdminPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [signingIn, setSigningIn] = useState(false);
+  const [extensionDays, setExtensionDays] = useState<Record<string, number>>({});
+  const [updatingClient, setUpdatingClient] = useState<string | null>(null);
+  const [actionMessage, setActionMessage] = useState("");
 
   async function loadClients(accessToken: string) {
     setLoading(true);
@@ -96,6 +99,31 @@ export default function AdminPage() {
     setPassword("");
     await loadClients(data.session.access_token);
     setSigningIn(false);
+  }
+
+  async function extendSubscription(clientId: string, accessToken: string) {
+    const days = extensionDays[clientId] || 1;
+    if (!Number.isInteger(days) || days < 1 || days > 30) {
+      setActionMessage("Scegli un numero di giorni da 1 a 30.");
+      return;
+    }
+    setUpdatingClient(clientId);
+    setActionMessage("");
+    try {
+      const response = await fetch("/api/admin/extend-subscription", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + accessToken },
+        body: JSON.stringify({ userId: clientId, days }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Aggiornamento non riuscito.");
+      setActionMessage("Abbonamento aggiornato: nuova scadenza " + dateLabel(result.trial_ends_at) + ".");
+      await loadClients(accessToken);
+    } catch (err) {
+      setActionMessage(err instanceof Error ? err.message : "Errore durante l'aggiornamento.");
+    } finally {
+      setUpdatingClient(null);
+    }
   }
 
   const filtered = useMemo(() => {
@@ -163,7 +191,7 @@ export default function AdminPage() {
               </tbody>
             </table>
           </div>}
-          <p className="muted admin-note">Nota: il database attuale espone la data di fine prova (trial_ends_at), ma non una data di rinnovo/scadenza Stripe. Per mostrare anche le prossime scadenze degli abbonamenti paganti servirà salvare nel database la data di fine periodo Stripe.</p>
+          <p className="muted admin-note">Con “Aggiungi” i giorni selezionati vengono sommati alla scadenza attuale. Se la scadenza è già passata, il conteggio riparte da oggi. Questa funzione aggiorna la scadenza di accesso nel database, non addebita pagamenti Stripe.</p>
           <button type="button" className="ghost" onClick={async () => { await supabase?.auth.signOut(); setClients([]); setNeedsLogin(true); setError(""); }}>Esci da ADMIN</button>
         </>}
       </div>
