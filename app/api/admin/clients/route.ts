@@ -76,6 +76,7 @@ export async function GET(request: Request) {
     email: user.email || "",
     registeredAt: user.created_at || null,
     lastSignInAt: user.last_sign_in_at || null,
+    isBlocked: Boolean(user.banned_until && new Date(user.banned_until).getTime() > Date.now()),
     restaurant: restaurantByOwner.get(user.id) || null,
     subscription: subscriptionByUser.get(user.id) || null,
   }));
