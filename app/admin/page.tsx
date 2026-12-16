@@ -32,6 +32,7 @@ export default function AdminPage() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [diagnostics, setDiagnostics] = useState<{ restaurants?: string; subscriptions?: string } | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -45,7 +46,7 @@ export default function AdminPage() {
       });
       const result = await response.json();
       if (!alive) return;
-      if (!response.ok) setError(result.error || "Errore durante il caricamento.");
+      if (!response.ok) { setError(result.error || "Errore durante il caricamento."); setDiagnostics(result.diagnostics || null); }
       else setClients(result.clients || []);
       setLoading(false);
     }
@@ -90,6 +91,7 @@ export default function AdminPage() {
         <input id="client-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Email o nome attività..." />
         {loading && <p>Caricamento clienti…</p>}
         {error && <p className="message">{error}</p>}
+        {diagnostics && <div className="message" role="alert"><strong>Dettaglio tecnico:</strong><p>Ristoranti: {diagnostics.restaurants || "—"}</p><p>Abbonamenti: {diagnostics.subscriptions || "—"}</p></div>}
         {!loading && !error && <div className="admin-table-wrap">
           <table className="admin-table">
             <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Menu</th></tr></thead>
