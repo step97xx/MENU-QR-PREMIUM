@@ -146,13 +146,18 @@ setSubscription(sub as Subscription|null);
   setRestaurant({...restaurant,menu_backgrounds:backgrounds});setBackgroundFile(null);setMessage('Sfondo originale dello stile ripristinato.');
  }
  async function saveMenuLayout(){
-  if(!supabase||!restaurant)return;
+  if(!supabase||!restaurant||layoutBusy)return;
   setLayoutBusy(true);setMessage('Salvataggio dello stile menu in corso…');
-  const {data,error}=await supabase.from('restaurants').update({menu_layout:menuLayout}).eq('id',restaurant.id).select('id').maybeSingle();
-  setLayoutBusy(false);
-  if(error||!data){setMessage('Stile non salvato: '+(error?.message||'nessun ristorante aggiornato'));return;}
-  setRestaurant({...restaurant,menu_layout:menuLayout});
-  setMessage('Stile del menu salvato correttamente.');
+  let timeoutId:ReturnType<typeof setTimeout>|undefined;
+  try{
+   const request=supabase.from('restaurants').update({menu_layout:menuLayout}).eq('id',restaurant.id).select('id').maybeSingle();
+   const timeout=new Promise<never>((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('Supabase non risponde entro 15 secondi. Controlla la connessione e i permessi della tabella restaurants.')),15000);});
+   const {data,error}=await Promise.race([request,timeout]);
+   if(error||!data){setMessage('Stile non salvato: '+(error?.message||'nessun ristorante aggiornato. Verifica i permessi di UPDATE e SELECT su restaurants.'));return;}
+   setRestaurant({...restaurant,menu_layout:menuLayout});
+   setMessage('Stile del menu salvato correttamente. Apri il menu pubblico e aggiorna la pagina.');
+  }catch(err){setMessage('Salvataggio non riuscito: '+(err instanceof Error?err.message:String(err)));}
+  finally{if(timeoutId)clearTimeout(timeoutId);setLayoutBusy(false);}
  }
  async function saveRestaurant(){if(!supabase||!restaurant)return;const {error}=await supabase.from('restaurants').update({name:rName.trim()}).eq('id',restaurant.id);if(error){setMessage(error.message);return;}setMessage('Nome ristorante salvato.');await load();}
  async function togglePublish(){if(!supabase||!restaurant)return;const next=!restaurant.is_published;const {error}=await supabase.from('restaurants').update({is_published:next}).eq('id',restaurant.id);if(error){setMessage(error.message);return;}await load();setMessage(next?'Menu pubblicato.':'Menu non pubblicato.');}
