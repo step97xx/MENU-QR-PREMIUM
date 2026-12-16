@@ -174,7 +174,8 @@ setSubscription(sub as Subscription|null);
   {subscription?.status === 'active' && <p>Il tuo abbonamento risulta attivo.</p>}
   {subscription ? <>
     <p>Stato: <strong>{subscription.status === 'trialing' ? 'PROVA GRATUITA' : subscription.status.toUpperCase()}</strong></p>
-    <p>Giorni rimanenti: <strong>{Math.max(0, Math.ceil((new Date(subscription.trial_ends_at).getTime() - Date.now()) / 86400000))}</strong></p>
+    <p>Data di scadenza: <strong>{subscription.trial_ends_at ? new Date(subscription.trial_ends_at).toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' }) : 'Non disponibile'}</strong></p>
+    <p>Giorni rimanenti: <strong>{subscription.trial_ends_at ? Math.max(0, Math.ceil((new Date(subscription.trial_ends_at).getTime() - Date.now()) / 86400000)) : '—'}</strong></p>
   </> : <p>Informazioni abbonamento non disponibili.</p>}
 </div>
   {!restaurant?<div className="card"><h2>Crea il tuo ristorante</h2><p className="muted">Questo sarà lo spazio privato in cui gestirai il menu.</p><label>Nome del ristorante</label><input value={rName} onChange={e=>setRName(e.target.value)} placeholder="Es. Trattoria da Mario"/><button className="gold" disabled={busy||!rName.trim()} onClick={createRestaurant}>CREA RISTORANTE</button></div>:<>
