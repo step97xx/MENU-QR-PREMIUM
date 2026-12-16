@@ -1,0 +1,114 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { supabase } from "../../lib/supabase";
+
+type Client = {
+  id: string;
+  email: string;
+  registeredAt: string | null;
+  lastSignInAt: string | null;
+  restaurant: { id: string; name: string; slug: string; is_published: boolean } | null;
+  subscription: { status: string; trial_ends_at: string | null; price_cents: number | null; currency: string | null } | null;
+};
+
+function dateLabel(value: string | null | undefined) {
+  if (!value) return "—";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString("it-IT");
+}
+
+function statusLabel(status?: string) {
+  if (!status) return "Nessun abbonamento";
+  const labels: Record<string, string> = {
+    active: "Attivo", trialing: "In prova", expired: "Scaduto",
+    cancelled: "Annullato", past_due: "Pagamento in ritardo",
+  };
+  return labels[status] || status;
+}
+
+export default function AdminPage() {
+  const [clients, setClients] = useState<Client[]>([]);
+  const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let alive = true;
+    async function load() {
+      if (!supabase) { setError("Configurazione Supabase mancante."); setLoading(false); return; }
+      const { data } = await supabase.auth.getSession();
+      if (!data.session) { setError("Accedi prima al Manager con l'account amministratore, poi riapri questa pagina."); setLoading(false); return; }
+      const response = await fetch("/api/admin/clients", {
+        headers: { Authorization: "Bearer " + data.session.access_token },
+        cache: "no-store",
+      });
+      const result = await response.json();
+      if (!alive) return;
+      if (!response.ok) setError(result.error || "Errore durante il caricamento.");
+      else setClients(result.clients || []);
+      setLoading(false);
+    }
+    load();
+    return () => { alive = false; };
+  }, []);
+
+  const filtered = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    if (!term) return clients;
+    return clients.filter((client) =>
+      client.email.toLowerCase().includes(term) ||
+      (client.restaurant?.name || "").toLowerCase().includes(term)
+    );
+  }, [clients, search]);
+
+  const today = new Date();
+  const soon = clients.filter((client) => {
+    const end = client.subscription?.trial_ends_at;
+    if (!end || !["active", "trialing"].includes(client.subscription?.status || "")) return false;
+    const days = (new Date(end).getTime() - today.getTime()) / 86400000;
+    return days >= 0 && days <= 30;
+  }).length;
+  const active = clients.filter((c) => c.subscription?.status === "active").length;
+  const trials = clients.filter((c) => c.subscription?.status === "trialing").length;
+  const expired = clients.filter((c) => ["expired", "cancelled"].includes(c.subscription?.status || "")).length;
+
+  return <main className="wrap admin-wrap">
+    <section className="panel">
+      <div className="card">
+        <span className="eyebrow">MENU QR PREMIUM</span>
+        <h1>ADMIN · Gestione clienti</h1>
+        <p className="muted">Area riservata all'amministratore.</p>
+        <div className="admin-stats">
+          <div><small>Clienti registrati</small><strong>{clients.length}</strong></div>
+          <div><small>Abbonamenti attivi</small><strong>{active}</strong></div>
+          <div><small>In prova</small><strong>{trials}</strong></div>
+          <div><small>Scadenze prova entro 30 giorni</small><strong>{soon}</strong></div>
+          <div><small>Scaduti / annullati</small><strong>{expired}</strong></div>
+        </div>
+        <label htmlFor="client-search">Cerca cliente o ristorante</label>
+        <input id="client-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Email o nome attività..." />
+        {loading && <p>Caricamento clienti…</p>}
+        {error && <p className="message">{error}</p>}
+        {!loading && !error && <div className="admin-table-wrap">
+          <table className="admin-table">
+            <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Menu</th></tr></thead>
+            <tbody>
+              {filtered.map((client) => <tr key={client.id}>
+                <td>{client.email}</td>
+                <td>{client.restaurant?.name || "Non creato"}</td>
+                <td>{dateLabel(client.registeredAt)}</td>
+                <td>{statusLabel(client.subscription?.status)}</td>
+                <td>{dateLabel(client.subscription?.trial_ends_at)}</td>
+                <td>{client.restaurant ? <a href={"/menu/" + client.restaurant.slug} target="_blank" rel="noreferrer">Apri menu</a> : "—"}</td>
+              </tr>)}
+              {filtered.length === 0 && <tr><td colSpan={6}>Nessun cliente trovato.</td></tr>}
+            </tbody>
+          </table>
+        </div>}
+        <p className="muted admin-note">Nota: il database attuale espone la data di fine prova (trial_ends_at), ma non una data di rinnovo/scadenza Stripe. Per mostrare anche le prossime scadenze degli abbonamenti paganti servirà salvare nel database la data di fine periodo Stripe.</p>
+        <a className="ghost link" href="/">Torna al Manager</a>
+      </div>
+    </section>
+  </main>;
+}
