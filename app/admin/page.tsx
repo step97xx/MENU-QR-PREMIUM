@@ -251,7 +251,8 @@ export default function AdminPage() {
               </tbody>
             </table>
           </div>}
-          {actionMessage && <p className="message" role="status">{actionMessage}</p>}\n          <p className="muted admin-note">Aggiungi o riduci fino a 30 giorni dalla scadenza. Blocca impedisce nuovi accessi e rinnovi di sessione; non cancella i dati del cliente.</p>
+          {actionMessage && <p className="message" role="status">{actionMessage}</p>}
+          <p className="muted admin-note">Aggiungi o riduci fino a 30 giorni dalla scadenza. Blocca impedisce nuovi accessi e rinnovi di sessione; non cancella i dati del cliente.</p>
           <button type="button" className="ghost" onClick={async () => { await supabase?.auth.signOut(); setClients([]); setNeedsLogin(true); setError(""); }}>Esci da ADMIN</button>
         </>}
       </div>
