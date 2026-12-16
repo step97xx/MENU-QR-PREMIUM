@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { supabase } from "../../lib/supabase";
 
 type Client = {
@@ -33,26 +33,70 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [diagnostics, setDiagnostics] = useState<{ restaurants?: string; subscriptions?: string } | null>(null);
+  const [needsLogin, setNeedsLogin] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [signingIn, setSigningIn] = useState(false);
+
+  async function loadClients(accessToken: string) {
+    setLoading(true);
+    setError("");
+    setDiagnostics(null);
+    const response = await fetch("/api/admin/clients", {
+      headers: { Authorization: "Bearer " + accessToken },
+      cache: "no-store",
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      setError(result.error || "Errore durante il caricamento.");
+      setDiagnostics(result.diagnostics || null);
+      setClients([]);
+    } else {
+      setClients(result.clients || []);
+      setNeedsLogin(false);
+    }
+    setLoading(false);
+  }
 
   useEffect(() => {
     let alive = true;
-    async function load() {
-      if (!supabase) { setError("Configurazione Supabase mancante."); setLoading(false); return; }
+    async function checkSession() {
+      if (!supabase) {
+        setError("Configurazione Supabase mancante.");
+        setLoading(false);
+        return;
+      }
       const { data } = await supabase.auth.getSession();
-      if (!data.session) { setError("Accedi prima al Manager con l'account amministratore, poi riapri questa pagina."); setLoading(false); return; }
-      const response = await fetch("/api/admin/clients", {
-        headers: { Authorization: "Bearer " + data.session.access_token },
-        cache: "no-store",
-      });
-      const result = await response.json();
       if (!alive) return;
-      if (!response.ok) { setError(result.error || "Errore durante il caricamento."); setDiagnostics(result.diagnostics || null); }
-      else setClients(result.clients || []);
-      setLoading(false);
+      if (!data.session) {
+        setNeedsLogin(true);
+        setLoading(false);
+        return;
+      }
+      await loadClients(data.session.access_token);
     }
-    load();
+    checkSession();
     return () => { alive = false; };
   }, []);
+
+  async function handleLogin(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase) {
+      setError("Configurazione Supabase mancante.");
+      return;
+    }
+    setSigningIn(true);
+    setError("");
+    const { data, error: loginError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (loginError || !data.session) {
+      setError(loginError?.message || "Accesso non riuscito. Controlla email e password.");
+      setSigningIn(false);
+      return;
+    }
+    setPassword("");
+    await loadClients(data.session.access_token);
+    setSigningIn(false);
+  }
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -79,36 +123,49 @@ export default function AdminPage() {
       <div className="card">
         <span className="eyebrow">MENU QR PREMIUM</span>
         <h1>ADMIN · Gestione clienti</h1>
-        <p className="muted">Area riservata all'amministratore.</p>
-        <div className="admin-stats">
-          <div><small>Clienti registrati</small><strong>{clients.length}</strong></div>
-          <div><small>Abbonamenti attivi</small><strong>{active}</strong></div>
-          <div><small>In prova</small><strong>{trials}</strong></div>
-          <div><small>Scadenze prova entro 30 giorni</small><strong>{soon}</strong></div>
-          <div><small>Scaduti / annullati</small><strong>{expired}</strong></div>
-        </div>
-        <label htmlFor="client-search">Cerca cliente o ristorante</label>
-        <input id="client-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Email o nome attività..." />
-        {loading && <p>Caricamento clienti…</p>}
-        {error && <p className="message">{error}</p>}
-        {diagnostics && <div className="message" role="alert"><strong>Dettaglio tecnico:</strong><p>Ristoranti: {diagnostics.restaurants || "—"}</p><p>Abbonamenti: {diagnostics.subscriptions || "—"}</p></div>}
-        {!loading && !error && <div className="admin-table-wrap">
-          <table className="admin-table">
-            <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Menu</th></tr></thead>
-            <tbody>
-              {filtered.map((client) => <tr key={client.id}>
-                <td>{client.email}</td>
-                <td>{client.restaurant?.name || "Non creato"}</td>
-                <td>{dateLabel(client.registeredAt)}</td>
-                <td>{statusLabel(client.subscription?.status)}</td>
-                <td>{dateLabel(client.subscription?.trial_ends_at)}</td>
-                <td>{client.restaurant ? <a href={"/menu/" + client.restaurant.slug} target="_blank" rel="noreferrer">Apri menu</a> : "—"}</td>
-              </tr>)}
-              {filtered.length === 0 && <tr><td colSpan={6}>Nessun cliente trovato.</td></tr>}
-            </tbody>
-          </table>
-        </div>}
-        <p className="muted admin-note">Nota: il database attuale espone la data di fine prova (trial_ends_at), ma non una data di rinnovo/scadenza Stripe. Per mostrare anche le prossime scadenze degli abbonamenti paganti servirà salvare nel database la data di fine periodo Stripe.</p>
+        {needsLogin ? <>
+          <p className="muted">Accesso amministratore indipendente dal Manager.</p>
+          <form onSubmit={handleLogin}>
+            <label htmlFor="admin-email">Email amministratore</label>
+            <input id="admin-email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required />
+            <label htmlFor="admin-password">Password</label>
+            <input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+            <button type="submit" disabled={signingIn}>{signingIn ? "Accesso in corso…" : "Accedi ad ADMIN"}</button>
+          </form>
+          {error && <p className="message" role="alert">{error}</p>}
+        </> : <>
+          <p className="muted">Area riservata all'amministratore.</p>
+          <div className="admin-stats">
+            <div><small>Clienti registrati</small><strong>{clients.length}</strong></div>
+            <div><small>Abbonamenti attivi</small><strong>{active}</strong></div>
+            <div><small>In prova</small><strong>{trials}</strong></div>
+            <div><small>Scadenze prova entro 30 giorni</small><strong>{soon}</strong></div>
+            <div><small>Scaduti / annullati</small><strong>{expired}</strong></div>
+          </div>
+          <label htmlFor="client-search">Cerca cliente o ristorante</label>
+          <input id="client-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Email o nome attività..." />
+          {loading && <p>Caricamento clienti…</p>}
+          {error && <p className="message" role="alert">{error}</p>}
+          {diagnostics && <div className="message" role="alert"><strong>Dettaglio tecnico:</strong><p>Ristoranti: {diagnostics.restaurants || "—"}</p><p>Abbonamenti: {diagnostics.subscriptions || "—"}</p></div>}
+          {!loading && !error && <div className="admin-table-wrap">
+            <table className="admin-table">
+              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Menu</th></tr></thead>
+              <tbody>
+                {filtered.map((client) => <tr key={client.id}>
+                  <td>{client.email}</td>
+                  <td>{client.restaurant?.name || "Non creato"}</td>
+                  <td>{dateLabel(client.registeredAt)}</td>
+                  <td>{statusLabel(client.subscription?.status)}</td>
+                  <td>{dateLabel(client.subscription?.trial_ends_at)}</td>
+                  <td>{client.restaurant ? <a href={"/menu/" + client.restaurant.slug} target="_blank" rel="noreferrer">Apri menu</a> : "—"}</td>
+                </tr>)}
+                {filtered.length === 0 && <tr><td colSpan={6}>Nessun cliente trovato.</td></tr>}
+              </tbody>
+            </table>
+          </div>}
+          <p className="muted admin-note">Nota: il database attuale espone la data di fine prova (trial_ends_at), ma non una data di rinnovo/scadenza Stripe. Per mostrare anche le prossime scadenze degli abbonamenti paganti servirà salvare nel database la data di fine periodo Stripe.</p>
+          <button type="button" className="ghost" onClick={async () => { await supabase?.auth.signOut(); setClients([]); setNeedsLogin(true); setError(""); }}>Esci da ADMIN</button>
+        </>}
         <a className="ghost link" href="/">Torna al Manager</a>
       </div>
     </section>
