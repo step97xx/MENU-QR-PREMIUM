@@ -8,6 +8,7 @@ type Client = {
   email: string;
   registeredAt: string | null;
   lastSignInAt: string | null;
+  isBlocked: boolean;
   restaurant: { id: string; name: string; slug: string; is_published: boolean } | null;
   subscription: { status: string; trial_ends_at: string | null; price_cents: number | null; currency: string | null } | null;
 };
@@ -38,6 +39,7 @@ export default function AdminPage() {
   const [password, setPassword] = useState("");
   const [signingIn, setSigningIn] = useState(false);
   const [extensionDays, setExtensionDays] = useState<Record<string, number>>({});
+  const [reductionDays, setReductionDays] = useState<Record<string, number>>({});
   const [updatingClient, setUpdatingClient] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState("");
 
@@ -126,6 +128,51 @@ export default function AdminPage() {
     }
   }
 
+  async function changeClientAccess(clientId: string, block: boolean) {
+    const verb = block ? "BLOCCARE" : "SBLOCCARE";
+    if (!window.confirm("Confermi di " + verb + " questo cliente?")) return;
+    const { data } = await supabase!.auth.getSession();
+    if (!data.session) { setNeedsLogin(true); setError("Sessione scaduta. Accedi di nuovo."); return; }
+    setUpdatingClient(clientId);
+    setActionMessage("");
+    try {
+      const response = await fetch("/api/admin/client-access", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + data.session.access_token },
+        body: JSON.stringify({ userId: clientId, blocked: block }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Operazione non riuscita.");
+      setActionMessage(block ? "Cliente bloccato." : "Cliente sbloccato.");
+      await loadClients(data.session.access_token);
+    } catch (err) {
+      setActionMessage(err instanceof Error ? err.message : "Errore durante l'operazione.");
+    } finally { setUpdatingClient(null); }
+  }
+
+  async function reduceSubscription(clientId: string) {
+    const days = reductionDays[clientId] || 1;
+    if (!Number.isInteger(days) || days < 1 || days > 30) { setActionMessage("Scegli da 1 a 30 giorni da ridurre."); return; }
+    if (!window.confirm("Confermi di ridurre la scadenza di " + days + " giorni?")) return;
+    const { data } = await supabase!.auth.getSession();
+    if (!data.session) { setNeedsLogin(true); setError("Sessione scaduta. Accedi di nuovo."); return; }
+    setUpdatingClient(clientId);
+    setActionMessage("");
+    try {
+      const response = await fetch("/api/admin/reduce-subscription", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + data.session.access_token },
+        body: JSON.stringify({ userId: clientId, days }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Riduzione non riuscita.");
+      setActionMessage("Scadenza ridotta. Nuova data: " + dateLabel(result.trial_ends_at) + ".");
+      await loadClients(data.session.access_token);
+    } catch (err) {
+      setActionMessage(err instanceof Error ? err.message : "Errore durante la riduzione.");
+    } finally { setUpdatingClient(null); }
+  }
+
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
     if (!term) return clients;
@@ -177,27 +224,34 @@ export default function AdminPage() {
           {diagnostics && <div className="message" role="alert"><strong>Dettaglio tecnico:</strong><p>Ristoranti: {diagnostics.restaurants || "—"}</p><p>Abbonamenti: {diagnostics.subscriptions || "—"}</p></div>}
           {!loading && !error && <div className="admin-table-wrap">
             <table className="admin-table">
-              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Estendi abbonamento</th><th>Menu</th></tr></thead>
+              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Estendi</th><th>Riduci</th><th>Accesso cliente</th><th>Menu</th></tr></thead>
               <tbody>
                 {filtered.map((client) => <tr key={client.id}>
                   <td>{client.email}</td>
                   <td>{client.restaurant?.name || "Non creato"}</td>
                   <td>{dateLabel(client.registeredAt)}</td>
-                  <td>{statusLabel(client.subscription?.status)}</td>
+                  <td>{client.isBlocked ? "Bloccato" : statusLabel(client.subscription?.status)}</td>
                   <td>{dateLabel(client.subscription?.trial_ends_at)}</td>
                   <td className="admin-extend-cell">
                     <select aria-label={"Giorni da aggiungere per " + client.email} value={extensionDays[client.id] || 1} onChange={(event) => setExtensionDays((current) => ({ ...current, [client.id]: Number(event.target.value) }))}>
                       {Array.from({ length: 30 }, (_, index) => index + 1).map((days) => <option key={days} value={days}>{days} {days === 1 ? "giorno" : "giorni"}</option>)}
                     </select>
-                    <button type="button" disabled={updatingClient === client.id} onClick={async () => { const { data } = await supabase!.auth.getSession(); if (!data.session) { setNeedsLogin(true); setError("Sessione scaduta. Accedi di nuovo."); return; } await extendSubscription(client.id, data.session.access_token); }}>{updatingClient === client.id ? "Aggiorno…" : "Aggiungi"}</button>
+                    <button type="button" disabled={updatingClient === client.id} onClick={async () => { const { data } = await supabase!.auth.getSession(); if (!data.session) { setNeedsLogin(true); setError("Sessione scaduta. Accedi di nuovo."); return; } await extendSubscription(client.id, data.session.access_token); }}>Aggiungi</button>
                   </td>
+                  <td className="admin-extend-cell">
+                    <select aria-label={"Giorni da ridurre per " + client.email} value={reductionDays[client.id] || 1} onChange={(event) => setReductionDays((current) => ({ ...current, [client.id]: Number(event.target.value) }))}>
+                      {Array.from({ length: 30 }, (_, index) => index + 1).map((days) => <option key={days} value={days}>{days} {days === 1 ? "giorno" : "giorni"}</option>)}
+                    </select>
+                    <button type="button" className="ghost" disabled={updatingClient === client.id || !client.subscription?.trial_ends_at} onClick={() => reduceSubscription(client.id)}>Riduci</button>
+                  </td>
+                  <td><button type="button" className={client.isBlocked ? "ghost" : "danger"} disabled={updatingClient === client.id} onClick={() => changeClientAccess(client.id, !client.isBlocked)}>{client.isBlocked ? "Sblocca" : "Blocca"}</button></td>
                   <td>{client.restaurant ? <a href={"/menu/" + client.restaurant.slug} target="_blank" rel="noreferrer">Apri menu</a> : "—"}</td>
                 </tr>)}
-                {filtered.length === 0 && <tr><td colSpan={7}>Nessun cliente trovato.</td></tr>}
+                {filtered.length === 0 && <tr><td colSpan={9}>Nessun cliente trovato.</td></tr>}
               </tbody>
             </table>
           </div>}
-          <p className="muted admin-note">Con “Aggiungi” i giorni selezionati vengono sommati alla scadenza attuale. Se la scadenza è già passata, il conteggio riparte da oggi. Questa funzione aggiorna la scadenza di accesso nel database, non addebita pagamenti Stripe.</p>
+          {actionMessage && <p className="message" role="status">{actionMessage}</p>}\n          <p className="muted admin-note">Aggiungi o riduci fino a 30 giorni dalla scadenza. Blocca impedisce nuovi accessi e rinnovi di sessione; non cancella i dati del cliente.</p>
           <button type="button" className="ghost" onClick={async () => { await supabase?.auth.signOut(); setClients([]); setNeedsLogin(true); setError(""); }}>Esci da ADMIN</button>
         </>}
       </div>
