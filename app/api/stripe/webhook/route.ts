@@ -92,7 +92,7 @@ export async function POST(request: Request) {
 
       const subscription = await getStripeSubscription(subscriptionId);
       if (subscription.status === "active" || subscription.status === "trialing") {
-        await updateSubscription(userId, { status: "active" });
+        await updateSubscription(userId, { status: "active", stripe_customer_id: typeof session.customer === "string" ? session.customer : session.customer?.id || null });
       }
     }
 
