@@ -166,7 +166,6 @@ export default function AdminPage() {
           <p className="muted admin-note">Nota: il database attuale espone la data di fine prova (trial_ends_at), ma non una data di rinnovo/scadenza Stripe. Per mostrare anche le prossime scadenze degli abbonamenti paganti servirà salvare nel database la data di fine periodo Stripe.</p>
           <button type="button" className="ghost" onClick={async () => { await supabase?.auth.signOut(); setClients([]); setNeedsLogin(true); setError(""); }}>Esci da ADMIN</button>
         </>}
-        <a className="ghost link" href="/">Accedi ADMIN</a>
       </div>
     </section>
   </main>;
