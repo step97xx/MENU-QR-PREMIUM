@@ -47,7 +47,21 @@ export async function GET(request: Request) {
     fetch(`${supabaseUrl}/rest/v1/subscriptions?select=user_id,status,trial_ends_at,price_cents,currency`, { headers, cache: "no-store" }),
   ]);
   if (!restaurantsResponse.ok || !subscriptionsResponse.ok) {
-    return NextResponse.json({ error: "Non riesco a leggere ristoranti o abbonamenti. Verifica le tabelle Supabase." }, { status: 502 });
+    const [restaurantsError, subscriptionsError] = await Promise.all([
+      restaurantsResponse.ok ? Promise.resolve("") : restaurantsResponse.text(),
+      subscriptionsResponse.ok ? Promise.resolve("") : subscriptionsResponse.text(),
+    ]);
+    console.error("Admin Supabase query error", {
+      restaurants: restaurantsResponse.ok ? null : { status: restaurantsResponse.status, details: restaurantsError },
+      subscriptions: subscriptionsResponse.ok ? null : { status: subscriptionsResponse.status, details: subscriptionsError },
+    });
+    return NextResponse.json({
+      error: "Lettura Supabase non riuscita.",
+      diagnostics: {
+        restaurants: restaurantsResponse.ok ? "OK" : `Errore HTTP ${restaurantsResponse.status}: ${restaurantsError}`,
+        subscriptions: subscriptionsResponse.ok ? "OK" : `Errore HTTP ${subscriptionsResponse.status}: ${subscriptionsError}`,
+      },
+    }, { status: 502 });
   }
 
   const restaurants = await restaurantsResponse.json();
