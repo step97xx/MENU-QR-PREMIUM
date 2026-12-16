@@ -541,3 +541,15 @@ footer{color:#b8b2a7}
 .admin-wrap .admin-table a { color: #704b16; font-weight: 700; }
 .admin-wrap .admin-note { color: #5f5a50; }
 .admin-wrap .ghost { color: #68491d; }
+
+
+/* ADMIN: pannello più ampio e tabella comoda */
+.admin-wrap .panel{width:min(100%,1280px);max-width:1280px;padding:30px}
+.admin-wrap .card{width:100%;max-width:none;padding:34px}
+.admin-wrap .admin-table{min-width:1040px}
+.admin-wrap .admin-extend-control{display:flex;align-items:center;gap:8px;min-width:190px}
+.admin-wrap .admin-extend-control select{min-width:105px;padding:9px 10px;font-size:13px}
+.admin-wrap .admin-extend-button{border:0;border-radius:8px;padding:10px 13px;background:linear-gradient(100deg,#a77b35,#e4c783);color:#211a0d;font-weight:800;cursor:pointer;white-space:nowrap}
+.admin-wrap .admin-extend-button:disabled{opacity:.55;cursor:wait}
+.admin-wrap .admin-action-message{padding:12px 15px;border:1px solid #c9ad75;border-radius:10px;background:#f7f0df;color:#493718;font-weight:600}
+@media(max-width:700px){.admin-wrap .panel{padding:14px}.admin-wrap .card{padding:20px}}
