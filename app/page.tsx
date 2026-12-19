@@ -187,7 +187,12 @@ setSubscription(sub as Subscription|null);
     return true;
    })();
    const timeout=new Promise<never>((_,reject)=>{
-    timeoutId=window.setTimeout(()=>{controller.abort();reject(new Error('Operazione bloccata o troppo lenta. Il server non ha confermato l’eliminazione. Non riprovare: contatta l’assistenza.'));},30000);
+    timeoutId=window.setTimeout(()=>{
+     controller.abort();
+     setDeletingAccount(false);
+     setMessage('Timeout: il server non ha confermato l’eliminazione. Non riprovare ancora: verifica prima lo stato dell’account con l’assistenza.');
+     reject(new Error('Timeout durante l’eliminazione account.'));
+    },20000);
    });
    await Promise.race([operation,timeout]);
    setMessage('Account eliminato. Disconnessione…');
