@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import PasswordTools from "../../components/PasswordTools";
 
 type Client = {
   id: string;
@@ -78,6 +79,7 @@ export default function AdminPage() {
         setLoading(false);
         return;
       }
+      setEmail(data.session.user.email || "");
       await loadClients(data.session.access_token);
     }
     checkSession();
@@ -235,8 +237,10 @@ export default function AdminPage() {
             <button type="submit" disabled={signingIn}>{signingIn ? "Accesso in corso…" : "Accedi ad ADMIN"}</button>
           </form>
           {error && <p className="message" role="alert">{error}</p>}
+          <PasswordTools initialEmail={email} />
         </> : <>
           <p className="muted">Area riservata all'amministratore.</p>
+          <PasswordTools authenticated initialEmail={email} />
           <div className="admin-stats">
             <div><small>Clienti registrati</small><strong>{clients.length}</strong></div>
             <div><small>Abbonamenti attivi</small><strong>{active}</strong></div>
