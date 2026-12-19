@@ -169,25 +169,38 @@ setSubscription(sub as Subscription|null);
   if(!window.confirm('Vuoi eliminare definitivamente il tuo account MENU QR PREMIUM? Questa operazione non si può annullare.'))return;
   const confirmation=window.prompt('Per confermare, scrivi ELIMINA in maiuscolo.');
   if(confirmation!=='ELIMINA'){setMessage('Eliminazione annullata.');return;}
-  setDeletingAccount(true);setMessage('Connessione al server…');
+  setDeletingAccount(true);setMessage('Avvio eliminazione account…');
   const controller=new AbortController();
-  const timeoutId=window.setTimeout(()=>controller.abort(),65000);
+  let timeoutId:number|undefined;
   try{
-   const {data,error}=await supabase.auth.getSession();
-   if(error||!data.session)throw new Error('Sessione non valida. Accedi di nuovo.');
-   setMessage('Verifica abbonamento e dati del ristorante…');
-   const response=await fetch('/api/account/delete',{method:'POST',headers:{Authorization:'Bearer '+data.session.access_token},signal:controller.signal});
-   const raw=await response.text();
-   let result:any={};
-   try{result=raw?JSON.parse(raw):{};}catch{throw new Error('Il server ha risposto in modo non valido (HTTP '+response.status+'). Riprova più tardi.');}
-   if(!response.ok)throw new Error(result.error||'Eliminazione non riuscita (HTTP '+response.status+').');
+   const operation=(async()=>{
+    setMessage('Verifica della sessione…');
+    const sessionResult=await supabase.auth.getSession();
+    if(sessionResult.error||!sessionResult.data.session)throw new Error('Sessione non valida. Accedi di nuovo.');
+    setMessage('Connessione al server…');
+    const response=await fetch('/api/account/delete',{method:'POST',headers:{Authorization:'Bearer '+sessionResult.data.session.access_token},signal:controller.signal});
+    setMessage('Eliminazione dei dati e verifica abbonamento…');
+    const raw=await response.text();
+    let result:any={};
+    try{result=raw?JSON.parse(raw):{};}catch{throw new Error('Il server ha risposto in modo non valido (HTTP '+response.status+').');}
+    if(!response.ok)throw new Error(result.error||'Eliminazione non riuscita (HTTP '+response.status+').');
+    return true;
+   })();
+   const timeout=new Promise<never>((_,reject)=>{
+    timeoutId=window.setTimeout(()=>{controller.abort();reject(new Error('Operazione bloccata o troppo lenta. Il server non ha confermato l’eliminazione. Non riprovare: contatta l’assistenza.'));},30000);
+   });
+   await Promise.race([operation,timeout]);
    setMessage('Account eliminato. Disconnessione…');
    await supabase.auth.signOut({scope:'local'});
+   setRestaurant(null);setUser('');setItems([]);setCategories([]);setSubscription(null);
    window.location.replace('/');
   }catch(err){
-   const detail=err instanceof Error&&err.name==='AbortError'?'Il server ha impiegato troppo tempo (oltre 65 secondi). L’eliminazione non è stata confermata: non riprovare ancora e contatta l’assistenza.':err instanceof Error?err.message:'Errore durante l’eliminazione account.';
+   const detail=err instanceof Error&&err.name==='AbortError'?'Connessione interrotta per timeout. Il server non ha confermato l’eliminazione.':err instanceof Error?err.message:'Errore durante l’eliminazione account.';
    setMessage(detail);
-  }finally{window.clearTimeout(timeoutId);setDeletingAccount(false);}
+  }finally{
+   if(timeoutId)window.clearTimeout(timeoutId);
+   setDeletingAccount(false);
+  }
  }
  if(!supabase)return <main className="wrap"><section className="panel"><h1>Configurazione necessaria</h1><p>Controlla il file .env.local e riavvia il server con npm run dev.</p></section></main>;
  return <main className="wrap"><header><div className="mark">MENU <span>QR</span> PREMIUM</div><p>IL TUO MENU DIGITALE, SEMPRE AGGIORNATO</p></header>
