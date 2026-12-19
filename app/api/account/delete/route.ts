@@ -3,6 +3,7 @@ import { ADMIN_EMAIL, deleteUserAccount } from "../../../../lib/account-deletion
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export async function POST(request: Request) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
