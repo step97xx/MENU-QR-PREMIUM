@@ -23,13 +23,12 @@ export async function POST(request: Request) {
   if (!authResponse.ok) return NextResponse.json({ error: "Sessione non valida. Accedi di nuovo." }, { status: 401 });
   const user = await authResponse.json() as { id: string; email?: string };
 
-  if ((user.email || "").toLowerCase() === ADMIN_EMAIL) {
-    return NextResponse.json({ error: "L'account amministratore principale è protetto per evitare di perdere l'accesso all'area ADMIN." }, { status: 403 });
-  }
+  const isProtectedAdmin = (user.email || "").toLowerCase() === ADMIN_EMAIL;
 
   try {
-    await deleteUserAccount(user.id);
-    return NextResponse.json({ success: true });
+    // For the shared ADMIN identity, remove only Manager data and keep Supabase login intact.
+    await deleteUserAccount(user.id, { preserveAuthUser: isProtectedAdmin });
+    return NextResponse.json({ success: true, adminAccessPreserved: isProtectedAdmin });
   } catch (error) {
     console.error("Customer account deletion failed", error);
     return NextResponse.json({ error: error instanceof Error ? error.message : "Eliminazione account non riuscita." }, { status: 502 });

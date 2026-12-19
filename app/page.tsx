@@ -184,7 +184,7 @@ setSubscription(sub as Subscription|null);
     let result:any={};
     try{result=raw?JSON.parse(raw):{};}catch{throw new Error('Il server ha risposto in modo non valido (HTTP '+response.status+').');}
     if(!response.ok)throw new Error(result.error||'Eliminazione non riuscita (HTTP '+response.status+').');
-    return true;
+    return Boolean(result.adminAccessPreserved);
    })();
    const timeout=new Promise<never>((_,reject)=>{
     timeoutId=window.setTimeout(()=>{
@@ -194,10 +194,16 @@ setSubscription(sub as Subscription|null);
      reject(new Error('Timeout durante l’eliminazione account.'));
     },20000);
    });
-   await Promise.race([operation,timeout]);
+   const adminAccessPreserved=await Promise.race([operation,timeout]);
+   setRestaurant(null);setItems([]);setCategories([]);setSubscription(null);
+   if(adminAccessPreserved){
+    setMessage('Dati Manager eliminati. Accesso ADMIN mantenuto.');
+    window.location.replace('/admin');
+    return;
+   }
    setMessage('Account eliminato. Disconnessione…');
    await supabase.auth.signOut({scope:'local'});
-   setRestaurant(null);setUser('');setItems([]);setCategories([]);setSubscription(null);
+   setUser('');
    window.location.replace('/');
   }catch(err){
    const detail=err instanceof Error&&err.name==='AbortError'?'Connessione interrotta per timeout. Il server non ha confermato l’eliminazione.':err instanceof Error?err.message:'Errore durante l’eliminazione account.';
