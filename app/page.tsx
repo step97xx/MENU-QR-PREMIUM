@@ -192,7 +192,7 @@ setSubscription(sub as Subscription|null);
      setDeletingAccount(false);
      setMessage('Timeout: il server non ha confermato l’eliminazione. Non riprovare ancora: verifica prima lo stato dell’account con l’assistenza.');
      reject(new Error('Timeout durante l’eliminazione account.'));
-    },20000);
+    },55000);
    });
    const adminAccessPreserved=await Promise.race([operation,timeout]);
    setRestaurant(null);setItems([]);setCategories([]);setSubscription(null);
