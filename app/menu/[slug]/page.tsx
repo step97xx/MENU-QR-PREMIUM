@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { supabase } from "../../../lib/supabase";
 
-type Restaurant = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; is_published: boolean; background_url: string | null; logo_url?: string | null; menu_backgrounds?: Record<string,string>|null; menu_layout?: string | null };
+type Restaurant = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; is_published: boolean; background_url: string | null; logo_url?: string | null; brand_text?: string | null; menu_backgrounds?: Record<string,string>|null; menu_layout?: string | null };
 type Category = { id: string; name: string; name_en: string | null; parent_id: string | null; sort_order: number; language: 'it'|'en' };
 type Item = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; price: number; category_id: string | null; is_available: boolean; sort_order: number; image_url?: string | null; language: 'it'|'en' };
 
@@ -20,7 +20,7 @@ export default function PublicMenu() {
   useEffect(() => {
     async function run() {
       if (!supabase) return;
-      const { data: rest, error: e } = await supabase.from("restaurants").select("id,name,name_en,description,description_en,is_published,background_url,logo_url,menu_backgrounds,menu_layout").eq("slug", params.slug).maybeSingle();
+      const { data: rest, error: e } = await supabase.from("restaurants").select("id,name,name_en,description,description_en,is_published,background_url,logo_url,brand_text,menu_backgrounds,menu_layout").eq("slug", params.slug).maybeSingle();
       if (e || !rest || !rest.is_published) { setError("Questo menu non è disponibile."); return; }
       const { data: allowed, error: accessError } = await supabase.rpc("can_show_menu", { p_restaurant_id: rest.id });
       if (accessError || allowed !== true) { setError("La prova gratuita è terminata. Contatta il ristorante."); return; }
@@ -60,7 +60,7 @@ export default function PublicMenu() {
   return (
     <main className={`public premium-public layout-${visualLayout}`} style={activeBackground ? {backgroundImage:`linear-gradient(180deg,rgba(18,15,11,.70) 0%,rgba(18,15,11,.78) 38%,rgba(18,15,11,.88) 100%),url("${activeBackground}")`} : undefined}>
       {!r ? <p className="message">{error}</p> : <>
-        <header className="premium-brand"><div className="premium-language"><button type="button" className={language === "it" ? "active" : ""} onClick={() => setLanguage("it")}>IT</button><button type="button" className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")}>EN</button></div><div className="premium-crown">{r.logo_url ? <img src={r.logo_url} alt={"Logo " + r.name} className="premium-brand-logo" /> : "♛"}</div><div className="premium-brand-name">{r.name}</div><div className="premium-brand-line"></div></header>
+        <header className="premium-brand"><div className="premium-language"><button type="button" className={language === "it" ? "active" : ""} onClick={() => setLanguage("it")}>IT</button><button type="button" className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")}>EN</button></div><div className="premium-crown">{r.logo_url ? <img src={r.logo_url} alt={"Logo " + r.name} className="premium-brand-logo" /> : "♛"}</div><div className="premium-brand-name">{r.brand_text?.trim() || r.name}</div><div className="premium-brand-line"></div></header>
         {visualLayout === "bar" && mainCats.length > 0 && <nav className="premium-category-nav premium-bar-category-nav" aria-label="Categorie del menu">
           {mainCats.map(c => <a key={c.id} href={"#cat-" + c.id}>{language === "en" ? (c.language === "en" ? c.name : c.name_en) : c.name}</a>)}
           {uncategorized.length > 0 && <a href="#cat-altri">{language === "en" ? "Other dishes" : "Altri piatti"}</a>}
