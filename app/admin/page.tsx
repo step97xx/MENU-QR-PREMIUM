@@ -311,7 +311,7 @@ export default function AdminPage() {
               <p className="muted">Scansiona il codice per aprire il menu pubblico.</p>
               <div className="admin-qr-actions">
                 <a className="ghost link" href={qrPreview.dataUrl} download={"qr-" + qrPreview.slug + ".png"}>Scarica QR code</a>
-                <a className="ghost link" href={"/menu/" + qrPreview.slug} target="_blank" rel="noreferrer">Apri menu</a>
+                
               </div>
             </section>
           </div>}
