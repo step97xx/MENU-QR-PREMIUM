@@ -272,7 +272,8 @@ export default function AdminPage() {
                     <button type="button" className="ghost" disabled={updatingClient === client.id || !client.subscription?.trial_ends_at} onClick={() => reduceSubscription(client.id)}>Riduci</button>
                   </td>
                   <td><button type="button" className={client.isBlocked ? "ghost" : "danger"} disabled={updatingClient === client.id} onClick={() => changeClientAccess(client.id, !client.isBlocked)}>{client.isBlocked ? "Sblocca" : "Blocca"}</button></td>
-                  <td>{client.restaurant ? <a href={"/menu/" + client.restaurant.slug} target="_blank" rel="noreferrer">Apri menu</a> : "—"}</td>\n                  <td>{client.email.toLowerCase() === "step.xx@hotmail.com" ? "Protetto" : <button type="button" className="delete" disabled={updatingClient === client.id} onClick={() => deleteClient(client)}>Elimina account</button>}</td>
+                  <td>{client.restaurant ? <a href={"/menu/" + client.restaurant.slug} target="_blank" rel="noreferrer">Apri menu</a> : "—"}</td>
+                  <td>{client.email.toLowerCase() === "step.xx@hotmail.com" ? "Protetto" : <button type="button" className="delete" disabled={updatingClient === client.id} onClick={() => deleteClient(client)}>Elimina account</button>}</td>
                 </tr>)}
                 {filtered.length === 0 && <tr><td colSpan={10}>Nessun cliente trovato.</td></tr>}
               </tbody>
