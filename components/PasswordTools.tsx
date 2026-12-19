@@ -12,8 +12,18 @@ export default function PasswordTools({ authenticated = false, initialEmail = ""
   const [confirmPassword, setConfirmPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [open, setOpen] = useState(false);
 
   useEffect(() => { setEmail(initialEmail); }, [initialEmail]);
+
+  useEffect(() => {
+    if (!open) return;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape" && !busy) setOpen(false);
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open, busy]);
 
   async function sendReset() {
     if (!supabase || !email.trim()) {
@@ -70,27 +80,43 @@ export default function PasswordTools({ authenticated = false, initialEmail = ""
 
   if (!supabase) return null;
 
-  return <section className="card password-tools">
+  if (authenticated) return <>
+    <div className="password-tools-trigger">
+      <span className="eyebrow">SICUREZZA ACCOUNT</span>
+      <button type="button" className="ghost" onClick={() => { setMessage(""); setOpen(true); }}>
+        CAMBIA PASSWORD
+      </button>
+    </div>
+    {open && <div className="password-modal-backdrop" onMouseDown={(event) => {
+      if (event.target === event.currentTarget && !busy) setOpen(false);
+    }}>
+      <section className="password-modal" role="dialog" aria-modal="true" aria-labelledby="password-modal-title">
+        <button type="button" className="password-modal-close" aria-label="Chiudi" disabled={busy} onClick={() => setOpen(false)}>×</button>
+        <span className="eyebrow">SICUREZZA ACCOUNT</span>
+        <h2 id="password-modal-title">Cambia password</h2>
+        <p className="muted">La password è unica per Manager e ADMIN perché utilizzano lo stesso account.</p>
+        <label htmlFor="password-current">Password attuale</label>
+        <input id="password-current" type="password" autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} />
+        <label htmlFor="password-new">Nuova password</label>
+        <input id="password-new" type="password" autoComplete="new-password" minLength={8} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} />
+        <label htmlFor="password-confirm">Conferma nuova password</label>
+        <input id="password-confirm" type="password" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} />
+        <button type="button" className="gold" disabled={busy} onClick={changePassword}>{busy ? "ATTENDI…" : "SALVA NUOVA PASSWORD"}</button>
+        <div className="password-reset-secondary">
+          <button type="button" className="ghost" disabled={busy} onClick={sendReset}>INVIA LINK DI RESET VIA EMAIL</button>
+        </div>
+        {message && <p className="message" role="status">{message}</p>}
+      </section>
+    </div>}
+  </>;
+
+  return <section className="password-tools">
     <span className="eyebrow">SICUREZZA ACCOUNT</span>
-    <h2>{authenticated ? "Cambia password" : "Password dimenticata?"}</h2>
-    {authenticated ? <>
-      <p className="muted">La password è unica per Manager e ADMIN perché utilizzano lo stesso account.</p>
-      <label htmlFor="password-current">Password attuale</label>
-      <input id="password-current" type="password" autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} />
-      <label htmlFor="password-new">Nuova password</label>
-      <input id="password-new" type="password" autoComplete="new-password" minLength={8} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} />
-      <label htmlFor="password-confirm">Conferma nuova password</label>
-      <input id="password-confirm" type="password" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} />
-      <button type="button" className="gold" disabled={busy} onClick={changePassword}>{busy ? "ATTENDI…" : "CAMBIA PASSWORD"}</button>
-      <div className="password-reset-secondary">
-        <button type="button" className="ghost" disabled={busy} onClick={sendReset}>INVIA LINK DI RESET VIA EMAIL</button>
-      </div>
-    </> : <>
-      <p className="muted">Inserisci l'email del tuo account. Ti invieremo un link per creare una nuova password.</p>
-      <label htmlFor="password-reset-email">Email account</label>
-      <input id="password-reset-email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="nome@ristorante.it" />
-      <button type="button" className="ghost" disabled={busy} onClick={sendReset}>{busy ? "INVIO…" : "INVIA LINK DI RESET"}</button>
-    </>}
+    <h2>Password dimenticata?</h2>
+    <p className="muted">Inserisci l'email del tuo account. Ti invieremo un link per creare una nuova password.</p>
+    <label htmlFor="password-reset-email">Email account</label>
+    <input id="password-reset-email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="nome@ristorante.it" />
+    <button type="button" className="ghost" disabled={busy} onClick={sendReset}>{busy ? "INVIO…" : "INVIA LINK DI RESET"}</button>
     {message && <p className="message" role="status">{message}</p>}
   </section>;
 }
