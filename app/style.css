@@ -577,3 +577,15 @@ footer{color:#b8b2a7}
 .password-modal .password-reset-secondary{margin-top:12px;text-align:center}
 .password-modal .message{overflow-wrap:anywhere}
 @media(max-width:520px){.password-modal{padding:24px 18px}.password-tools-trigger{align-items:flex-start;flex-direction:column}}
+
+
+/* Anteprima QR code dei ristoranti nell'area ADMIN */
+.admin-qr-button{white-space:nowrap;font-size:12px;padding:9px 11px}
+.admin-qr-backdrop{position:fixed;inset:0;z-index:11000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,10,7,.76);overflow-y:auto}
+.admin-qr-modal{position:relative;width:min(100%,430px);padding:30px 24px;background:#fffdf8;color:#211f19;border:1px solid #c9ad75;border-radius:16px;text-align:center;box-shadow:0 24px 80px #0008}
+.admin-qr-modal h2{margin:8px 34px 18px;color:#8b672f}
+.admin-qr-modal img{display:block;width:min(100%,300px);height:auto;margin:0 auto 14px;image-rendering:pixelated}
+.admin-qr-modal .muted{color:#5f5a50}
+.admin-qr-close{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:#f1eadb;color:#493718;font-size:26px;line-height:1;cursor:pointer}
+.admin-qr-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:600px){.admin-qr-modal{padding:26px 16px}.admin-table-wrap{overflow-x:auto}}
