@@ -169,34 +169,20 @@ setSubscription(sub as Subscription|null);
   if(!window.confirm('Vuoi eliminare definitivamente il tuo account MENU QR PREMIUM? Questa operazione non si può annullare.'))return;
   const confirmation=window.prompt('Per confermare, scrivi ELIMINA in maiuscolo.');
   if(confirmation!=='ELIMINA'){setMessage('Eliminazione annullata.');return;}
-  setDeletingAccount(true);setMessage('Avvio eliminazione account…');
-  const controller=new AbortController();
-  let timeoutId:number|undefined;
+  setDeletingAccount(true);setMessage('Eliminazione in corso. Attendi la conferma del server…');
   try{
-   const operation=(async()=>{
-    setMessage('Verifica della sessione…');
-    const sessionResult=await supabase.auth.getSession();
-    if(sessionResult.error||!sessionResult.data.session)throw new Error('Sessione non valida. Accedi di nuovo.');
-    setMessage('Connessione al server…');
-    const response=await fetch('/api/account/delete',{method:'POST',headers:{Authorization:'Bearer '+sessionResult.data.session.access_token},signal:controller.signal});
-    setMessage('Eliminazione dei dati e verifica abbonamento…');
-    const raw=await response.text();
-    let result:any={};
-    try{result=raw?JSON.parse(raw):{};}catch{throw new Error('Il server ha risposto in modo non valido (HTTP '+response.status+').');}
-    if(!response.ok)throw new Error(result.error||'Eliminazione non riuscita (HTTP '+response.status+').');
-    return Boolean(result.adminAccessPreserved);
-   })();
-   const timeout=new Promise<never>((_,reject)=>{
-    timeoutId=window.setTimeout(()=>{
-     controller.abort();
-     setDeletingAccount(false);
-     setMessage('Timeout: il server non ha confermato l’eliminazione. Non riprovare ancora: verifica prima lo stato dell’account con l’assistenza.');
-     reject(new Error('Timeout durante l’eliminazione account.'));
-    },55000);
+   const sessionResult=await supabase.auth.getSession();
+   if(sessionResult.error||!sessionResult.data.session)throw new Error('Sessione non valida. Accedi di nuovo.');
+   const response=await fetch('/api/account/delete',{
+    method:'POST',
+    headers:{Authorization:'Bearer '+sessionResult.data.session.access_token}
    });
-   const adminAccessPreserved=await Promise.race([operation,timeout]);
+   const raw=await response.text();
+   let result:any={};
+   try{result=raw?JSON.parse(raw):{};}catch{throw new Error('Il server ha risposto in modo non valido (HTTP '+response.status+').');}
+   if(!response.ok)throw new Error(result.error||'Eliminazione non riuscita (HTTP '+response.status+').');
    setRestaurant(null);setItems([]);setCategories([]);setSubscription(null);
-   if(adminAccessPreserved){
+   if(result.adminAccessPreserved){
     setMessage('Dati Manager eliminati. Accesso ADMIN mantenuto.');
     window.location.replace('/admin');
     return;
@@ -206,10 +192,8 @@ setSubscription(sub as Subscription|null);
    setUser('');
    window.location.replace('/');
   }catch(err){
-   const detail=err instanceof Error&&err.name==='AbortError'?'Connessione interrotta per timeout. Il server non ha confermato l’eliminazione.':err instanceof Error?err.message:'Errore durante l’eliminazione account.';
+   const detail=err instanceof Error?err.message:'Errore durante l’eliminazione account.';
    setMessage(detail);
-  }finally{
-   if(timeoutId)window.clearTimeout(timeoutId);
    setDeletingAccount(false);
   }
  }
