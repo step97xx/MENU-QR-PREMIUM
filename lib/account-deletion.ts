@@ -118,8 +118,8 @@ export async function deleteUserAccount(userId: string, options: { preserveAuthU
   // Keep the shared Supabase identity when the Manager belongs to the protected ADMIN login.
   if (!options.preserveAuthUser) {
     const deleteResponse = await fetch(
-      \`${supabaseUrl}/auth/v1/admin/users/\${encodeURIComponent(userId)}\`,
-      { method: "DELETE", headers: { apikey: serviceKey, Authorization: \`Bearer \${serviceKey}\` }, cache: "no-store" }
+      supabaseUrl + "/auth/v1/admin/users/" + encodeURIComponent(userId),
+      { method: "DELETE", headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey }, cache: "no-store" }
     );
     if (!deleteResponse.ok) {
       const details = await deleteResponse.text();
