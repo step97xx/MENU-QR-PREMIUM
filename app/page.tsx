@@ -176,7 +176,11 @@ setSubscription(sub as Subscription|null);
    const response=await fetch('/api/account/delete',{method:'POST',headers:{Authorization:'Bearer '+data.session.access_token}});
    const result=await response.json();
    if(!response.ok)throw new Error(result.error||'Eliminazione account non riuscita.');
-   await supabase.auth.signOut();setRestaurant(null);setUser('');setItems([]);setCategories([]);setSubscription(null);setMessage('Account eliminato correttamente. L’abbonamento Stripe è stato annullato.');
+   // Clear the local session even if the deleted Auth user can no longer complete a remote sign-out.
+   await supabase.auth.signOut({scope:'local'});
+   setRestaurant(null);setUser('');setItems([]);setCategories([]);setSubscription(null);
+   setMessage('Account eliminato correttamente. Disconnessione in corso…');
+   window.location.replace('/');
   }catch(err){setMessage(err instanceof Error?err.message:'Errore durante l’eliminazione account.');}
   finally{setDeletingAccount(false);}
  }
