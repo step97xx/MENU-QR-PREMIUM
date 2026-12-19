@@ -272,7 +272,7 @@ export default function AdminPage() {
           {diagnostics && <div className="message" role="alert"><strong>Dettaglio tecnico:</strong><p>Ristoranti: {diagnostics.restaurants || "—"}</p><p>Abbonamenti: {diagnostics.subscriptions || "—"}</p></div>}
           {!loading && !error && <div className="admin-table-wrap">
             <table className="admin-table">
-              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Estendi</th><th>Riduci</th><th>Accesso cliente</th><th>Menu</th><th>QR Code</th><th>Elimina</th></tr></thead>
+              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Estendi</th><th>Riduci</th><th>Accesso cliente</th><th>QR Code</th><th>Elimina</th></tr></thead>
               <tbody>
                 {filtered.map((client) => <tr key={client.id}>
                   <td>{client.email}</td>
@@ -284,7 +284,7 @@ export default function AdminPage() {
                     <select aria-label={"Giorni da aggiungere per " + client.email} value={extensionDays[client.id] || 1} onChange={(event) => setExtensionDays((current) => ({ ...current, [client.id]: Number(event.target.value) }))}>
                       {Array.from({ length: 30 }, (_, index) => index + 1).map((days) => <option key={days} value={days}>{days} {days === 1 ? "giorno" : "giorni"}</option>)}
                     </select>
-                    <button type="button" disabled={updatingClient === client.id} onClick={async () => { const { data } = await supabase!.auth.getSession(); if (!data.session) { setNeedsLogin(true); setError("Sessione scaduta. Accedi di nuovo."); return; } await extendSubscription(client.id, data.session.access_token); }}>Aggiungi</button>
+                    <button type="button" disabled={updatingClient === client.id} className="ghost" onClick={async () => { const { data } = await supabase!.auth.getSession(); if (!data.session) { setNeedsLogin(true); setError("Sessione scaduta. Accedi di nuovo."); return; } await extendSubscription(client.id, data.session.access_token); }}>Aggiungi</button>
                   </td>
                   <td className="admin-extend-cell">
                     <select aria-label={"Giorni da ridurre per " + client.email} value={reductionDays[client.id] || 1} onChange={(event) => setReductionDays((current) => ({ ...current, [client.id]: Number(event.target.value) }))}>
@@ -293,11 +293,10 @@ export default function AdminPage() {
                     <button type="button" className="ghost" disabled={updatingClient === client.id || !client.subscription?.trial_ends_at} onClick={() => reduceSubscription(client.id)}>Riduci</button>
                   </td>
                   <td><button type="button" className={client.isBlocked ? "ghost" : "danger"} disabled={updatingClient === client.id} onClick={() => changeClientAccess(client.id, !client.isBlocked)}>{client.isBlocked ? "Sblocca" : "Blocca"}</button></td>
-                  <td>{client.restaurant ? <a href={"/menu/" + client.restaurant.slug} target="_blank" rel="noreferrer">Apri menu</a> : "—"}</td>
                   <td>{client.restaurant ? <button type="button" className="ghost admin-qr-button" disabled={qrLoading === client.id} onClick={() => showRestaurantQr(client)}>{qrLoading === client.id ? "Generazione…" : "Visualizza QR code"}</button> : "—"}</td>
                   <td>{client.email.toLowerCase() === "step.xx@hotmail.com" ? "Protetto" : <button type="button" className="delete" disabled={updatingClient === client.id} onClick={() => deleteClient(client)}>Elimina account</button>}</td>
                 </tr>)}
-                {filtered.length === 0 && <tr><td colSpan={11}>Nessun cliente trovato.</td></tr>}
+                {filtered.length === 0 && <tr><td colSpan={10}>Nessun cliente trovato.</td></tr>}
               </tbody>
             </table>
           </div>}
