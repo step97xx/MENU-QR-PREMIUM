@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import PasswordTools from "../../components/PasswordTools";
+import QRCode from "qrcode";
 
 type Client = {
   id: string;
@@ -43,6 +44,22 @@ export default function AdminPage() {
   const [reductionDays, setReductionDays] = useState<Record<string, number>>({});
   const [updatingClient, setUpdatingClient] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState("");
+  const [qrPreview, setQrPreview] = useState<{ name: string; slug: string; dataUrl: string } | null>(null);
+  const [qrLoading, setQrLoading] = useState<string | null>(null);
+
+  async function showRestaurantQr(client: Client) {
+    if (!client.restaurant) return;
+    setQrLoading(client.id);
+    try {
+      const menuUrl = `${window.location.origin}/menu/${client.restaurant.slug}`;
+      const dataUrl = await QRCode.toDataURL(menuUrl, { width: 420, margin: 2, errorCorrectionLevel: "H" });
+      setQrPreview({ name: client.restaurant.name, slug: client.restaurant.slug, dataUrl });
+    } catch {
+      setActionMessage("Non è stato possibile generare il QR code del ristorante.");
+    } finally {
+      setQrLoading(null);
+    }
+  }
 
   async function loadClients(accessToken: string) {
     setLoading(true);
@@ -255,7 +272,7 @@ export default function AdminPage() {
           {diagnostics && <div className="message" role="alert"><strong>Dettaglio tecnico:</strong><p>Ristoranti: {diagnostics.restaurants || "—"}</p><p>Abbonamenti: {diagnostics.subscriptions || "—"}</p></div>}
           {!loading && !error && <div className="admin-table-wrap">
             <table className="admin-table">
-              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Estendi</th><th>Riduci</th><th>Accesso cliente</th><th>Menu</th><th>Elimina</th></tr></thead>
+              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Estendi</th><th>Riduci</th><th>Accesso cliente</th><th>Menu</th><th>QR Code</th><th>Elimina</th></tr></thead>
               <tbody>
                 {filtered.map((client) => <tr key={client.id}>
                   <td>{client.email}</td>
@@ -277,13 +294,27 @@ export default function AdminPage() {
                   </td>
                   <td><button type="button" className={client.isBlocked ? "ghost" : "danger"} disabled={updatingClient === client.id} onClick={() => changeClientAccess(client.id, !client.isBlocked)}>{client.isBlocked ? "Sblocca" : "Blocca"}</button></td>
                   <td>{client.restaurant ? <a href={"/menu/" + client.restaurant.slug} target="_blank" rel="noreferrer">Apri menu</a> : "—"}</td>
+                  <td>{client.restaurant ? <button type="button" className="ghost admin-qr-button" disabled={qrLoading === client.id} onClick={() => showRestaurantQr(client)}>{qrLoading === client.id ? "Generazione…" : "Visualizza QR code"}</button> : "—"}</td>
                   <td>{client.email.toLowerCase() === "step.xx@hotmail.com" ? "Protetto" : <button type="button" className="delete" disabled={updatingClient === client.id} onClick={() => deleteClient(client)}>Elimina account</button>}</td>
                 </tr>)}
-                {filtered.length === 0 && <tr><td colSpan={10}>Nessun cliente trovato.</td></tr>}
+                {filtered.length === 0 && <tr><td colSpan={11}>Nessun cliente trovato.</td></tr>}
               </tbody>
             </table>
           </div>}
           {actionMessage && <p className="message" role="status">{actionMessage}</p>}
+          {qrPreview && <div className="admin-qr-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setQrPreview(null); }}>
+            <section className="admin-qr-modal" role="dialog" aria-modal="true" aria-labelledby="admin-qr-title">
+              <button type="button" className="admin-qr-close" aria-label="Chiudi" onClick={() => setQrPreview(null)}>×</button>
+              <span className="eyebrow">QR CODE RISTORANTE</span>
+              <h2 id="admin-qr-title">{qrPreview.name}</h2>
+              <img src={qrPreview.dataUrl} alt={"QR code del menu di " + qrPreview.name} />
+              <p className="muted">Scansiona il codice per aprire il menu pubblico.</p>
+              <div className="admin-qr-actions">
+                <a className="ghost link" href={qrPreview.dataUrl} download={"qr-" + qrPreview.slug + ".png"}>Scarica QR code</a>
+                <a className="ghost link" href={"/menu/" + qrPreview.slug} target="_blank" rel="noreferrer">Apri menu</a>
+              </div>
+            </section>
+          </div>}
           <p className="muted admin-note">Aggiungi o riduci fino a 30 giorni dalla scadenza. Blocca impedisce nuovi accessi e rinnovi di sessione; non cancella i dati del cliente.</p>
           <button type="button" className="ghost" onClick={async () => { await supabase?.auth.signOut(); setClients([]); setNeedsLogin(true); setError(""); }}>Esci da ADMIN</button>
         </>}
