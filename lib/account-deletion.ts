@@ -33,7 +33,7 @@ export async function deleteUserAccount(userId: string) {
 
   // Cancel every Stripe subscription first. If Stripe refuses, keep the account and its data.
   const subResponse = await serviceRequest(
-    `${supabaseUrl}/rest/v1/subscriptions?user_id=eq.${encodeURIComponent(userId)}&select=stripe_customer_id`,
+    `${supabaseUrl}/rest/v1/subscriptions?user_id=eq.${encodeURIComponent(userId)}&select=stripe_customer_id,status`,
     serviceKey
   );
   const subRows = await subResponse.json() as Array<{ stripe_customer_id?: string | null; status?: string | null }>;
