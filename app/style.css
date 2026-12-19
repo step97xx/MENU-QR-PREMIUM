@@ -553,3 +553,5 @@ footer{color:#b8b2a7}
 .admin-wrap .admin-extend-button:disabled{opacity:.55;cursor:wait}
 .admin-wrap .admin-action-message{padding:12px 15px;border:1px solid #c9ad75;border-radius:10px;background:#f7f0df;color:#493718;font-weight:600}
 @media(max-width:700px){.admin-wrap .panel{padding:14px}.admin-wrap .card{padding:20px}}
+
+.topline-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
