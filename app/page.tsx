@@ -171,7 +171,7 @@ setSubscription(sub as Subscription|null);
   if(confirmation!=='ELIMINA'){setMessage('Eliminazione annullata.');return;}
   setDeletingAccount(true);setMessage('Avvio eliminazione account…');
   const controller=new AbortController();
-  let timeoutId:ReturnType<typeof window.setTimeout>|undefined;
+  let timeoutId:number|undefined;
   try{
    const operation=(async()=>{
     setMessage('Verifica della sessione…');
