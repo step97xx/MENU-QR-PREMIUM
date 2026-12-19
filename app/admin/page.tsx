@@ -150,6 +150,33 @@ export default function AdminPage() {
     } finally { setUpdatingClient(null); }
   }
 
+  async function deleteClient(client: Client) {
+    if (client.email.toLowerCase() === "step.xx@hotmail.com") {
+      setActionMessage("L'account amministratore principale è protetto.");
+      return;
+    }
+    if (!window.confirm("Vuoi eliminare definitivamente l'account di " + client.email + "? Verranno annullati gli abbonamenti e cancellati i dati del ristorante.")) return;
+    const confirmation = window.prompt("Per confermare, scrivi ELIMINA in maiuscolo.");
+    if (confirmation !== "ELIMINA") { setActionMessage("Eliminazione annullata."); return; }
+    const { data } = await supabase!.auth.getSession();
+    if (!data.session) { setNeedsLogin(true); setError("Sessione scaduta. Accedi di nuovo."); return; }
+    setUpdatingClient(client.id);
+    setActionMessage("Eliminazione account in corso…");
+    try {
+      const response = await fetch("/api/admin/delete-client", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + data.session.access_token },
+        body: JSON.stringify({ userId: client.id }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Eliminazione non riuscita.");
+      setActionMessage("Account " + client.email + " eliminato e abbonamenti annullati.");
+      await loadClients(data.session.access_token);
+    } catch (err) {
+      setActionMessage(err instanceof Error ? err.message : "Errore durante l'eliminazione.");
+    } finally { setUpdatingClient(null); }
+  }
+
   async function reduceSubscription(clientId: string) {
     const days = reductionDays[clientId] || 1;
     if (!Number.isInteger(days) || days < 1 || days > 30) { setActionMessage("Scegli da 1 a 30 giorni da ridurre."); return; }
@@ -224,7 +251,7 @@ export default function AdminPage() {
           {diagnostics && <div className="message" role="alert"><strong>Dettaglio tecnico:</strong><p>Ristoranti: {diagnostics.restaurants || "—"}</p><p>Abbonamenti: {diagnostics.subscriptions || "—"}</p></div>}
           {!loading && !error && <div className="admin-table-wrap">
             <table className="admin-table">
-              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Estendi</th><th>Riduci</th><th>Accesso cliente</th><th>Menu</th></tr></thead>
+              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Estendi</th><th>Riduci</th><th>Accesso cliente</th><th>Menu</th><th>Elimina</th></tr></thead>
               <tbody>
                 {filtered.map((client) => <tr key={client.id}>
                   <td>{client.email}</td>
@@ -245,9 +272,9 @@ export default function AdminPage() {
                     <button type="button" className="ghost" disabled={updatingClient === client.id || !client.subscription?.trial_ends_at} onClick={() => reduceSubscription(client.id)}>Riduci</button>
                   </td>
                   <td><button type="button" className={client.isBlocked ? "ghost" : "danger"} disabled={updatingClient === client.id} onClick={() => changeClientAccess(client.id, !client.isBlocked)}>{client.isBlocked ? "Sblocca" : "Blocca"}</button></td>
-                  <td>{client.restaurant ? <a href={"/menu/" + client.restaurant.slug} target="_blank" rel="noreferrer">Apri menu</a> : "—"}</td>
+                  <td>{client.restaurant ? <a href={"/menu/" + client.restaurant.slug} target="_blank" rel="noreferrer">Apri menu</a> : "—"}</td>\n                  <td>{client.email.toLowerCase() === "step.xx@hotmail.com" ? "Protetto" : <button type="button" className="delete" disabled={updatingClient === client.id} onClick={() => deleteClient(client)}>Elimina account</button>}</td>
                 </tr>)}
-                {filtered.length === 0 && <tr><td colSpan={9}>Nessun cliente trovato.</td></tr>}
+                {filtered.length === 0 && <tr><td colSpan={10}>Nessun cliente trovato.</td></tr>}
               </tbody>
             </table>
           </div>}
