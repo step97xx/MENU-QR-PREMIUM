@@ -555,3 +555,8 @@ footer{color:#b8b2a7}
 @media(max-width:700px){.admin-wrap .panel{padding:14px}.admin-wrap .card{padding:20px}}
 
 .topline-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+
+/* Rinomina categorie nel Manager */
+.category-rename-input{width:min(220px,100%);min-width:120px;padding:8px 10px;margin:4px 5px 4px 0;border:1px solid #c9ad75;border-radius:7px;background:#fffdf8;color:#211f19;font:inherit}
+.category-rename-button{margin:4px 5px 4px 0;padding:7px 10px;font-size:11px}
