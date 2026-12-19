@@ -18,7 +18,7 @@ async function serviceRequest(url: string, serviceKey: string, init: RequestInit
   return response;
 }
 
-export async function deleteUserAccount(userId: string) {
+export async function deleteUserAccount(userId: string, options: { preserveAuthUser?: boolean } = {}) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const stripeKey = process.env.STRIPE_SECRET_KEY;
@@ -115,14 +115,17 @@ export async function deleteUserAccount(userId: string) {
     { method: "DELETE" }
   );
 
-  const deleteResponse = await fetch(
-    `${supabaseUrl}/auth/v1/admin/users/${encodeURIComponent(userId)}`,
-    { method: "DELETE", headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` }, cache: "no-store" }
-  );
-  if (!deleteResponse.ok) {
-    const details = await deleteResponse.text();
-    console.error("Supabase auth user deletion failed", details);
-    throw new Error("Dati del ristorante rimossi, ma Supabase non ha completato l'eliminazione dell'account. Contatta l'assistenza.");
+  // Keep the shared Supabase identity when the Manager belongs to the protected ADMIN login.
+  if (!options.preserveAuthUser) {
+    const deleteResponse = await fetch(
+      \`${supabaseUrl}/auth/v1/admin/users/\${encodeURIComponent(userId)}\`,
+      { method: "DELETE", headers: { apikey: serviceKey, Authorization: \`Bearer \${serviceKey}\` }, cache: "no-store" }
+    );
+    if (!deleteResponse.ok) {
+      const details = await deleteResponse.text();
+      console.error("Supabase auth user deletion failed", details);
+      throw new Error("Dati del ristorante rimossi, ma Supabase non ha completato l'eliminazione dell'account. Contatta l'assistenza.");
+    }
   }
 }
 
