@@ -272,13 +272,12 @@ export default function AdminPage() {
           {diagnostics && <div className="message" role="alert"><strong>Dettaglio tecnico:</strong><p>Ristoranti: {diagnostics.restaurants || "—"}</p><p>Abbonamenti: {diagnostics.subscriptions || "—"}</p></div>}
           {!loading && !error && <div className="admin-table-wrap">
             <table className="admin-table">
-              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Abbonamento</th><th>Fine prova</th><th>Estendi</th><th>Riduci</th><th>Accesso cliente</th><th>QR Code</th><th>Elimina</th></tr></thead>
+              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Scadenza attivazioni</th><th>Estendi</th><th>Riduci</th><th>Accesso cliente</th><th>QR Code</th><th>Elimina</th></tr></thead>
               <tbody>
                 {filtered.map((client) => <tr key={client.id}>
                   <td>{client.email}</td>
                   <td>{client.restaurant?.name || "Non creato"}</td>
                   <td>{dateLabel(client.registeredAt)}</td>
-                  <td>{client.isBlocked ? "Bloccato" : statusLabel(client.subscription?.status)}</td>
                   <td>{dateLabel(client.subscription?.trial_ends_at)}</td>
                   <td className="admin-extend-cell">
                     <select aria-label={"Giorni da aggiungere per " + client.email} value={extensionDays[client.id] || 1} onChange={(event) => setExtensionDays((current) => ({ ...current, [client.id]: Number(event.target.value) }))}>
