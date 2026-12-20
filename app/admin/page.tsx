@@ -40,7 +40,6 @@ export default function AdminPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [signingIn, setSigningIn] = useState(false);
-  const [extensionDays, setExtensionDays] = useState<Record<string, number>>({});
   const [expiryDates, setExpiryDates] = useState<Record<string, string>>({});
   const [updatingClient, setUpdatingClient] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState("");
