@@ -5,7 +5,7 @@ import { supabase } from '../lib/supabase';
 import PasswordTools from '../components/PasswordTools';
 type Restaurant = { id:string; name:string; slug:string; description?:string|null; is_published:boolean; background_url?:string|null; logo_url?:string|null; menu_backgrounds?:Record<string,string>|null; menu_layout?:string|null; brand_text?:string|null };
 type Item = { id:string; name:string; name_en:string|null; description:string|null; description_en:string|null; price:number; category_id:string|null; is_available:boolean; image_url?:string|null; language:'it'|'en' };
-type Category = { id:string; name:string; name_en:string|null; parent_id:string|null; language:'it'|'en' };
+type Category = { id:string; name:string; name_en:string|null; parent_id:string|null; language:'it'|'en'; sort_order:number };
 type Subscription = { status:string; trial_ends_at:string; price_cents:number; currency:string; stripe_customer_id?:string|null };
 export default function Home(){
  const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [mode,setMode]=useState<'login'|'signup'>('login');
@@ -18,7 +18,7 @@ export default function Home(){
 setSubscription(sub as Subscription|null);
   const {data:r,error}=await supabase.from('restaurants').select('*').eq('owner_id',id).maybeSingle(); if(error){setMessage('Errore caricamento ristorante: '+error.message);return;}
   if(!r){setRestaurant(null);return;} setRestaurant(r as Restaurant); setMenuLayout(r.menu_layout==='luxury_custom'?'luxury':r.menu_layout==='gallery'?'bar':(r.menu_layout||'luxury')); setRName(r.name); setBrandText(r.brand_text||''); setRNameEn(r.name_en||''); setRDescriptionEn(r.description_en||'');
-  const [c,i]=await Promise.all([supabase.from('categories').select('id,name,name_en,parent_id,language').eq('restaurant_id',r.id).order('sort_order'),supabase.from('menu_items').select('id,name,name_en,description,description_en,price,category_id,is_available,image_url,language').eq('restaurant_id',r.id).order('sort_order')]);
+  const [c,i]=await Promise.all([supabase.from('categories').select('id,name,name_en,parent_id,language,sort_order').eq('restaurant_id',r.id).order('sort_order'),supabase.from('menu_items').select('id,name,name_en,description,description_en,price,category_id,is_available,image_url,language').eq('restaurant_id',r.id).order('sort_order')]);
   if(c.error||i.error){setMessage(c.error?.message||i.error?.message||'Errore caricamento menu');return;} setCategories((c.data||[]) as Category[]); setItems((i.data||[]) as Item[]);
   const origin=window.location.origin; setQr(await QRCode.toDataURL(`${origin}/menu/${r.slug}`,{width:240,margin:2}));
  }
