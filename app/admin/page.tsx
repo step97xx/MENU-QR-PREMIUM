@@ -236,7 +236,6 @@ export default function AdminPage() {
     return days >= 0 && days <= 30;
   }).length;
   const active = clients.filter((c) => c.subscription?.status === "active").length;
-  const trials = clients.filter((c) => c.subscription?.status === "trialing").length;
   const expired = clients.filter((c) => ["expired", "cancelled"].includes(c.subscription?.status || "")).length;
 
   return <main className="wrap admin-wrap">
@@ -261,7 +260,6 @@ export default function AdminPage() {
           <div className="admin-stats">
             <div><small>Clienti registrati</small><strong>{clients.length}</strong></div>
             <div><small>Abbonamenti attivi</small><strong>{active}</strong></div>
-            <div><small>In prova</small><strong>{trials}</strong></div>
             <div><small>Scadenze prova entro 30 giorni</small><strong>{soon}</strong></div>
             <div><small>Scaduti / annullati</small><strong>{expired}</strong></div>
           </div>
