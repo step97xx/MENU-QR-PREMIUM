@@ -89,7 +89,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b58a451b
 .dashboard-main .card{width:100%;max-width:none}
 .dashboard-main .subscription-card{background:linear-gradient(115deg,#242017,#171713);color:#f6f2e9;border-color:#55442b}
 .subscription-card h2,.subscription-card .eyebrow{color:#e5c783}.subscription-card p{color:#d0c8b8}
-.dashboard-main .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.dashboard-main .grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .dashboard-main .qr{display:flex;flex-direction:column;align-items:center}
 @media(max-width:900px){.dash{grid-template-columns:1fr}.sidebar{min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:14px}.sidebar-brand{grid-column:1/-1;padding:5px 8px 12px}.sidebar-label,.sidebar-bottom{display:none}.side-link{justify-content:center;padding:11px 6px;font-size:11px}.dashboard-main{padding:20px}}
 @media(max-width:600px){.dashboard-main{padding:14px}.dashboard-main .grid{grid-template-columns:1fr}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-main .topline{align-items:flex-start}.dash{border-radius:14px}}
@@ -108,7 +108,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b58a451b
 .dashboard-main .card{width:100%;max-width:none}
 .dashboard-main .subscription-card{background:linear-gradient(115deg,#242017,#171713);color:#f6f2e9;border-color:#55442b}
 .subscription-card h2,.subscription-card .eyebrow{color:#e5c783}.subscription-card p{color:#d0c8b8}
-.dashboard-main .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.dashboard-main .grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .dashboard-main .qr{display:flex;flex-direction:column;align-items:center}
 @media(max-width:760px){.topnav{align-items:flex-start;flex-direction:column;padding:17px 18px;gap:12px}.topnav-links{width:100%;gap:5px}.topnav-link{padding:9px 10px}.dashboard-main{padding:18px}.dashboard-main .grid{grid-template-columns:1fr}}
 @media(max-width:480px){.topnav-links{display:grid;grid-template-columns:1fr 1fr}.topnav-link{text-align:center}.dashboard-main{padding:12px}}
