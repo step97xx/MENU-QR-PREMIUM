@@ -33,7 +33,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Richiesta non valida." }, { status: 400 });
     }
     const { userId, date } = body;
-    if (!userId || typeof userId !== "string" || !date || typeof date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) {
+    if (!userId || typeof userId !== "string" || !date || typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       return NextResponse.json({ error: "Seleziona un cliente e una data valida." }, { status: 400 });
     }
 
