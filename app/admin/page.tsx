@@ -196,29 +196,6 @@ export default function AdminPage() {
     } finally { setUpdatingClient(null); }
   }
 
-  async function reduceSubscription(clientId: string) {
-    const days = reductionDays[clientId] || 1;
-    if (!Number.isInteger(days) || days < 1 || days > 30) { setActionMessage("Scegli da 1 a 30 giorni da ridurre."); return; }
-    if (!window.confirm("Confermi di ridurre la scadenza di " + days + " giorni?")) return;
-    const { data } = await supabase!.auth.getSession();
-    if (!data.session) { setNeedsLogin(true); setError("Sessione scaduta. Accedi di nuovo."); return; }
-    setUpdatingClient(clientId);
-    setActionMessage("");
-    try {
-      const response = await fetch("/api/admin/reduce-subscription", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: "Bearer " + data.session.access_token },
-        body: JSON.stringify({ userId: clientId, days }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Riduzione non riuscita.");
-      setActionMessage("Scadenza ridotta. Nuova data: " + dateLabel(result.trial_ends_at) + ".");
-      await loadClients(data.session.access_token);
-    } catch (err) {
-      setActionMessage(err instanceof Error ? err.message : "Errore durante la riduzione.");
-    } finally { setUpdatingClient(null); }
-  }
-
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
     const matching = !term ? clients : clients.filter((client) =>
