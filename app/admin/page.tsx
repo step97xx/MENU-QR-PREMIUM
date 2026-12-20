@@ -221,11 +221,17 @@ export default function AdminPage() {
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
-    if (!term) return clients;
-    return clients.filter((client) =>
+    const matching = !term ? clients : clients.filter((client) =>
       client.email.toLowerCase().includes(term) ||
       (client.restaurant?.name || "").toLowerCase().includes(term)
     );
+    return [...matching].sort((a, b) => {
+      const dateA = a.subscription?.trial_ends_at ? new Date(a.subscription.trial_ends_at).getTime() : Number.POSITIVE_INFINITY;
+      const dateB = b.subscription?.trial_ends_at ? new Date(b.subscription.trial_ends_at).getTime() : Number.POSITIVE_INFINITY;
+      const validA = Number.isFinite(dateA) ? dateA : Number.POSITIVE_INFINITY;
+      const validB = Number.isFinite(dateB) ? dateB : Number.POSITIVE_INFINITY;
+      return validA - validB;
+    });
   }, [clients, search]);
 
   const today = new Date();
