@@ -259,9 +259,6 @@ export default function AdminPage() {
           <PasswordTools authenticated initialEmail={email} />
           <div className="admin-stats">
             <div><small>Clienti registrati</small><strong>{clients.length}</strong></div>
-            <div><small>Abbonamenti attivi</small><strong>{active}</strong></div>
-            <div><small>Scadenze prova entro 30 giorni</small><strong>{soon}</strong></div>
-            <div><small>Scaduti / annullati</small><strong>{expired}</strong></div>
           </div>
           <label htmlFor="client-search">Cerca cliente o ristorante</label>
           <input id="client-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Email o nome attività..." />
