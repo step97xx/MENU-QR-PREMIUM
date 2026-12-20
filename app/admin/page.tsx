@@ -40,8 +40,7 @@ export default function AdminPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [signingIn, setSigningIn] = useState(false);
-  const [extensionDays, setExtensionDays] = useState<Record<string, number>>({});
-  const [reductionDays, setReductionDays] = useState<Record<string, number>>({});
+  const [expiryDates, setExpiryDates] = useState<Record<string, string>>({});
   const [updatingClient, setUpdatingClient] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState("");
   const [qrPreview, setQrPreview] = useState<{ name: string; slug: string; dataUrl: string } | null>(null);
@@ -122,23 +121,23 @@ export default function AdminPage() {
     setSigningIn(false);
   }
 
-  async function extendSubscription(clientId: string, accessToken: string) {
-    const days = extensionDays[clientId] || 1;
-    if (!Number.isInteger(days) || days < 1 || days > 30) {
-      setActionMessage("Scegli un numero di giorni da 1 a 30.");
+  async function saveExpiryDate(clientId: string, accessToken: string) {
+    const date = expiryDates[clientId];
+    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      setActionMessage("Seleziona una data di scadenza valida.");
       return;
     }
     setUpdatingClient(clientId);
     setActionMessage("");
     try {
-      const response = await fetch("/api/admin/extend-subscription", {
+      const response = await fetch("/api/admin/set-expiry-date", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + accessToken },
-        body: JSON.stringify({ userId: clientId, days }),
+        body: JSON.stringify({ userId: clientId, date }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Aggiornamento non riuscito.");
-      setActionMessage("Abbonamento aggiornato: nuova scadenza " + dateLabel(result.trial_ends_at) + ".");
+      setActionMessage("Scadenza aggiornata: " + dateLabel(result.trial_ends_at) + ".");
       await loadClients(accessToken);
     } catch (err) {
       setActionMessage(err instanceof Error ? err.message : "Errore durante l'aggiornamento.");
@@ -196,29 +195,6 @@ export default function AdminPage() {
     } finally { setUpdatingClient(null); }
   }
 
-  async function reduceSubscription(clientId: string) {
-    const days = reductionDays[clientId] || 1;
-    if (!Number.isInteger(days) || days < 1 || days > 30) { setActionMessage("Scegli da 1 a 30 giorni da ridurre."); return; }
-    if (!window.confirm("Confermi di ridurre la scadenza di " + days + " giorni?")) return;
-    const { data } = await supabase!.auth.getSession();
-    if (!data.session) { setNeedsLogin(true); setError("Sessione scaduta. Accedi di nuovo."); return; }
-    setUpdatingClient(clientId);
-    setActionMessage("");
-    try {
-      const response = await fetch("/api/admin/reduce-subscription", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: "Bearer " + data.session.access_token },
-        body: JSON.stringify({ userId: clientId, days }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Riduzione non riuscita.");
-      setActionMessage("Scadenza ridotta. Nuova data: " + dateLabel(result.trial_ends_at) + ".");
-      await loadClients(data.session.access_token);
-    } catch (err) {
-      setActionMessage(err instanceof Error ? err.message : "Errore durante la riduzione.");
-    } finally { setUpdatingClient(null); }
-  }
-
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
     const matching = !term ? clients : clients.filter((client) =>
@@ -273,7 +249,7 @@ export default function AdminPage() {
           {diagnostics && <div className="message" role="alert"><strong>Dettaglio tecnico:</strong><p>Ristoranti: {diagnostics.restaurants || "—"}</p><p>Abbonamenti: {diagnostics.subscriptions || "—"}</p></div>}
           {!loading && !error && <div className="admin-table-wrap">
             <table className="admin-table">
-              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Scadenza attivazioni</th><th>Estendi</th><th>Riduci</th><th>Accesso cliente</th><th>QR Code</th><th>Elimina</th></tr></thead>
+              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Scadenza attivazioni</th><th>Modifica scadenza</th><th>Accesso cliente</th><th>QR Code</th><th>Elimina</th></tr></thead>
               <tbody>
                 {filtered.map((client) => <tr key={client.id}>
                   <td>{client.email}</td>
@@ -281,16 +257,13 @@ export default function AdminPage() {
                   <td>{dateLabel(client.registeredAt)}</td>
                   <td>{dateLabel(client.subscription?.trial_ends_at)}</td>
                   <td className="admin-extend-cell">
-                    <select aria-label={"Giorni da aggiungere per " + client.email} value={extensionDays[client.id] || 1} onChange={(event) => setExtensionDays((current) => ({ ...current, [client.id]: Number(event.target.value) }))}>
-                      {Array.from({ length: 30 }, (_, index) => index + 1).map((days) => <option key={days} value={days}>{days} {days === 1 ? "giorno" : "giorni"}</option>)}
-                    </select>
-                    <button type="button" disabled={updatingClient === client.id} className="ghost" onClick={async () => { const { data } = await supabase!.auth.getSession(); if (!data.session) { setNeedsLogin(true); setError("Sessione scaduta. Accedi di nuovo."); return; } await extendSubscription(client.id, data.session.access_token); }}>Aggiungi</button>
-                  </td>
-                  <td className="admin-extend-cell">
-                    <select aria-label={"Giorni da ridurre per " + client.email} value={reductionDays[client.id] || 1} onChange={(event) => setReductionDays((current) => ({ ...current, [client.id]: Number(event.target.value) }))}>
-                      {Array.from({ length: 30 }, (_, index) => index + 1).map((days) => <option key={days} value={days}>{days} {days === 1 ? "giorno" : "giorni"}</option>)}
-                    </select>
-                    <button type="button" className="ghost" disabled={updatingClient === client.id || !client.subscription?.trial_ends_at} onClick={() => reduceSubscription(client.id)}>Riduci</button>
+                    <input
+                      type="date"
+                      aria-label={"Nuova scadenza per " + client.email}
+                      value={expiryDates[client.id] ?? (client.subscription?.trial_ends_at ? (() => { const d = new Date(client.subscription.trial_ends_at); return Number.isNaN(d.getTime()) ? "" : [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-"); })() : "")}
+                      onChange={(event) => setExpiryDates((current) => ({ ...current, [client.id]: event.target.value }))}
+                    />
+                    <button type="button" className="ghost" disabled={updatingClient === client.id || !(expiryDates[client.id] ?? client.subscription?.trial_ends_at)} onClick={async () => { const { data } = await supabase!.auth.getSession(); if (!data.session) { setNeedsLogin(true); setError("Sessione scaduta. Accedi di nuovo."); return; } await saveExpiryDate(client.id, data.session.access_token); }}>Salva</button>
                   </td>
                   <td><button type="button" className={client.isBlocked ? "ghost" : "danger"} disabled={updatingClient === client.id} onClick={() => changeClientAccess(client.id, !client.isBlocked)}>{client.isBlocked ? "Sblocca" : "Blocca"}</button></td>
                   <td>{client.restaurant ? <button type="button" className="ghost admin-qr-button" disabled={qrLoading === client.id} onClick={() => showRestaurantQr(client)}>{qrLoading === client.id ? "Generazione…" : "Visualizza QR code"}</button> : "—"}</td>
@@ -315,7 +288,7 @@ export default function AdminPage() {
               </div>
             </section>
           </div>}
-          <p className="muted admin-note">Aggiungi o riduci fino a 30 giorni dalla scadenza. Blocca impedisce nuovi accessi e rinnovi di sessione; non cancella i dati del cliente.</p>
+          <p className="muted admin-note">Modifica direttamente la data di scadenza. Blocca impedisce nuovi accessi e rinnovi di sessione; non cancella i dati del cliente.</p>
           <button type="button" className="ghost" onClick={async () => { await supabase?.auth.signOut(); setClients([]); setNeedsLogin(true); setError(""); }}>Esci da ADMIN</button>
         </>}
       </div>
