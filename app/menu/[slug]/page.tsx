@@ -185,7 +185,7 @@ export default function PublicMenu() {
           {r.background_url && <img className="premium-cover-image" src={r.background_url} alt={"Copertina " + r.name} />}
           <span className="eyebrow">{language === "en" ? "WELCOME" : "BENVENUTI"}</span>
           {(language === "it" ? r.name : r.name_en) && <h1>{language === "en" ? r.name_en : r.name}</h1>}
-          {(language === "en" ? r.menu_notice_text_en : r.menu_notice_text)?.trim() && <div className="premium-menu-notice-dropdown" style={{margin:'14px auto 0',maxWidth:620,border:'1px solid rgba(184,149,80,.55)',borderRadius:10,background:'rgba(184,149,80,.09)',color:(r.menu_notice_text_color || '#d8c49a'),textAlign:'center',padding:'12px 16px',fontSize:14,lineHeight:1.6,whiteSpace:'pre-line'}}>{language === "en" ? (r.menu_notice_text_en || "") : r.menu_notice_text}</div>}}
+          {(language === "en" ? r.menu_notice_text_en : r.menu_notice_text)?.trim() && <div className="premium-menu-notice-dropdown" style={{margin:'14px auto 0',maxWidth:620,border:'1px solid rgba(184,149,80,.55)',borderRadius:10,background:'rgba(184,149,80,.09)',color:(r.menu_notice_text_color || '#d8c49a'),textAlign:'center',padding:'12px 16px',fontSize:14,lineHeight:1.6,whiteSpace:'pre-line'}}>{language === "en" ? (r.menu_notice_text_en || "") : r.menu_notice_text}</div>}
           {(language === "en" ? r.description_en : r.description) && <p>{language === "en" ? r.description_en : r.description}</p>}
           <div className="premium-hero-rule"><span>✦</span></div>
           <div className="premium-hero-caption">{language === "en" ? "A SELECTION MADE FOR YOU" : "UNA SELEZIONE PENSATA PER VOI"}</div>
