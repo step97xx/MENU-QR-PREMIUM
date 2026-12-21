@@ -611,3 +611,11 @@ footer{color:#b8b2a7}
     margin-bottom:18px;
   }
 }
+
+
+/* MENU BAR: le schede senza foto non devono allungarsi all'altezza di quelle con foto */
+.layout-bar .premium-dish:not(.has-photo){
+  align-self:start;
+  height:fit-content;
+  min-height:0;
+}
