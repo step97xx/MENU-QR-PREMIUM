@@ -18,6 +18,17 @@ export default function PublicMenu() {
   const [language, setLanguage] = useState<"it" | "en">("it");
 
   useEffect(() => {
+    const savedLanguage = window.localStorage.getItem(`menu-language-${params.slug}`);
+    if (savedLanguage === "it" || savedLanguage === "en") setLanguage(savedLanguage);
+  }, [params.slug]);
+
+  function changeLanguage(nextLanguage: "it" | "en") {
+    if (nextLanguage === language) return;
+    window.localStorage.setItem(`menu-language-${params.slug}`, nextLanguage);
+    window.location.reload();
+  }
+
+  useEffect(() => {
     async function run() {
       if (!supabase) return;
       const { data: rest, error: e } = await supabase.from("restaurants").select("id,name,name_en,description,description_en,is_published,background_url,logo_url,brand_text,menu_notice_text,menu_notice_text_en,menu_backgrounds,menu_layout").eq("slug", params.slug).maybeSingle();
@@ -85,7 +96,7 @@ export default function PublicMenu() {
   return (
     <main className={`public premium-public layout-${visualLayout}`} style={activeBackground ? {backgroundImage:`linear-gradient(180deg,rgba(18,15,11,.70) 0%,rgba(18,15,11,.78) 38%,rgba(18,15,11,.88) 100%),url("${activeBackground}")`} : undefined}>
       {!r ? <p className="message">{error}</p> : <>
-        <header className="premium-brand"><div className="premium-language"><button type="button" className={language === "it" ? "active" : ""} onClick={() => setLanguage("it")}><span>IT</span><svg className="premium-language-flag" viewBox="0 0 30 20" role="img" aria-label="Bandiera italiana"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg></button><button type="button" className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")}><span>EN</span><svg className="premium-language-flag" viewBox="0 0 30 20" role="img" aria-label="Bandiera degli Stati Uniti"><rect width="30" height="20" fill="#fff"/><path fill="#b22234" d="M0 0h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30V7.7H0zm0 3.08h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30V20H0z"/><rect width="13" height="10.8" fill="#3c3b6e"/><g fill="#fff"><circle cx="2.2" cy="2" r=".55"/><circle cx="5" cy="2" r=".55"/><circle cx="7.8" cy="2" r=".55"/><circle cx="10.6" cy="2" r=".55"/><circle cx="3.6" cy="4.3" r=".55"/><circle cx="6.4" cy="4.3" r=".55"/><circle cx="9.2" cy="4.3" r=".55"/><circle cx="2.2" cy="6.6" r=".55"/><circle cx="5" cy="6.6" r=".55"/><circle cx="7.8" cy="6.6" r=".55"/><circle cx="10.6" cy="6.6" r=".55"/><circle cx="3.6" cy="8.9" r=".55"/><circle cx="6.4" cy="8.9" r=".55"/><circle cx="9.2" cy="8.9" r=".55"/></g></svg></button></div><div className="premium-crown">{r.logo_url ? <img src={r.logo_url} alt={"Logo " + r.name} className="premium-brand-logo" /> : "♛"}</div><div className="premium-brand-name">{r.brand_text?.trim() || r.name}</div><div className="premium-brand-line"></div></header>
+        <header className="premium-brand"><div className="premium-language"><button type="button" className={language === "it" ? "active" : ""} onClick={() => changeLanguage("it")}><span>IT</span><svg className="premium-language-flag" viewBox="0 0 30 20" role="img" aria-label="Bandiera italiana"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg></button><button type="button" className={language === "en" ? "active" : ""} onClick={() => changeLanguage("en")}><span>EN</span><svg className="premium-language-flag" viewBox="0 0 30 20" role="img" aria-label="Bandiera degli Stati Uniti"><rect width="30" height="20" fill="#fff"/><path fill="#b22234" d="M0 0h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30V7.7H0zm0 3.08h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30V20H0z"/><rect width="13" height="10.8" fill="#3c3b6e"/><g fill="#fff"><circle cx="2.2" cy="2" r=".55"/><circle cx="5" cy="2" r=".55"/><circle cx="7.8" cy="2" r=".55"/><circle cx="10.6" cy="2" r=".55"/><circle cx="3.6" cy="4.3" r=".55"/><circle cx="6.4" cy="4.3" r=".55"/><circle cx="9.2" cy="4.3" r=".55"/><circle cx="2.2" cy="6.6" r=".55"/><circle cx="5" cy="6.6" r=".55"/><circle cx="7.8" cy="6.6" r=".55"/><circle cx="10.6" cy="6.6" r=".55"/><circle cx="3.6" cy="8.9" r=".55"/><circle cx="6.4" cy="8.9" r=".55"/><circle cx="9.2" cy="8.9" r=".55"/></g></svg></button></div><div className="premium-crown">{r.logo_url ? <img src={r.logo_url} alt={"Logo " + r.name} className="premium-brand-logo" /> : "♛"}</div><div className="premium-brand-name">{r.brand_text?.trim() || r.name}</div><div className="premium-brand-line"></div></header>
         {visualLayout === "bar" && mainCats.length > 0 && <nav className="premium-category-nav premium-bar-category-nav" aria-label="Categorie del menu">
           {mainCats.map(c => <a key={c.id} href={"#cat-" + c.id}>{language === "en" ? (c.language === "en" ? c.name : c.name_en) : c.name}</a>)}
           {uncategorized.length > 0 && <a href="#cat-altri">{language === "en" ? "Other dishes" : "Altri piatti"}</a>}
