@@ -1188,3 +1188,89 @@ footer{color:#b8b2a7}
   .dashboard-main .layout-options{gap:7px}
 }
 
+/* Categorie e sottocategorie: azioni compatte sulla stessa riga da smartphone */
+@media(max-width:760px){
+  .dashboard-main .italian-manager .simple,
+  .dashboard-main .english-manager .simple{padding-left:0;margin:12px 0 0;list-style:none}
+  .dashboard-main .italian-manager .simple>li,
+  .dashboard-main .english-manager .simple>li,
+  .dashboard-main .italian-manager .simple>li>ul>li,
+  .dashboard-main .english-manager .simple>li>ul>li{
+    display:flex;
+    flex-wrap:nowrap;
+    align-items:center;
+    gap:6px;
+    min-width:0;
+    width:100%;
+    padding:9px 0;
+    margin:0;
+    border-bottom:1px solid #e7dfd0;
+    font-size:13px;
+  }
+  .dashboard-main .italian-manager .simple>li>input[type="number"],
+  .dashboard-main .english-manager .simple>li>input[type="number"]{
+    flex:0 0 38px!important;
+    width:38px!important;
+    min-width:38px;
+    height:34px;
+    margin:0 2px 0 0!important;
+    padding:5px 2px!important;
+    font-size:13px;
+  }
+  .dashboard-main .italian-manager .simple>li>strong,
+  .dashboard-main .english-manager .simple>li>strong{
+    flex:1 1 auto;
+    min-width:0;
+    overflow-wrap:anywhere;
+    line-height:1.25;
+  }
+  .dashboard-main .italian-manager .simple .category-rename-button,
+  .dashboard-main .english-manager .simple .category-rename-button,
+  .dashboard-main .italian-manager .simple>li>button.delete,
+  .dashboard-main .english-manager .simple>li>button.delete{
+    flex:0 0 auto;
+    min-height:32px;
+    height:32px;
+    margin:0;
+    padding:6px 8px;
+    border-radius:7px;
+    font-size:9px;
+    line-height:1;
+    letter-spacing:0;
+    white-space:nowrap;
+  }
+  .dashboard-main .italian-manager .simple>li>ul,
+  .dashboard-main .english-manager .simple>li>ul{
+    flex:0 0 100%;
+    width:100%;
+    min-width:0;
+    margin:8px 0 0;
+    padding:0 0 0 9px;
+    list-style:none;
+    border-left:2px solid #b58a45;
+  }
+  .dashboard-main .italian-manager .simple>li,
+  .dashboard-main .english-manager .simple>li{flex-wrap:wrap}
+  .dashboard-main .italian-manager .simple>li>ul>li,
+  .dashboard-main .english-manager .simple>li>ul>li{flex-wrap:nowrap}
+  .dashboard-main .italian-manager .simple .category-rename-input,
+  .dashboard-main .english-manager .simple .category-rename-input{
+    flex:1 1 90px;
+    width:auto;
+    min-width:70px;
+    height:34px;
+    min-height:34px;
+    padding:6px 8px;
+    font-size:14px;
+  }
+}
+@media(max-width:380px){
+  .dashboard-main .italian-manager .simple .category-rename-button,
+  .dashboard-main .english-manager .simple .category-rename-button,
+  .dashboard-main .italian-manager .simple>li>button.delete,
+  .dashboard-main .english-manager .simple>li>button.delete{
+    padding:5px 6px;
+    font-size:8px;
+  }
+}
+
