@@ -12,7 +12,7 @@ type Client = {
   lastSignInAt: string | null;
   isBlocked: boolean;
   restaurant: { id: string; name: string; slug: string; is_published: boolean } | null;
-  subscription: { status: string; activated_at: string | null; trial_ends_at: string | null; price_cents: number | null; currency: string | null } | null;
+  subscription: { status: string; trial_ends_at: string | null; price_cents: number | null; currency: string | null } | null;
 };
 
 function dateLabel(value: string | null | undefined) {
@@ -42,7 +42,6 @@ export default function AdminPage() {
   const [signingIn, setSigningIn] = useState(false);
   const [extensionDays, setExtensionDays] = useState<Record<string, number>>({});
   const [reductionDays, setReductionDays] = useState<Record<string, number>>({});
-  const [activationDates, setActivationDates] = useState<Record<string, string>>({});
   const [updatingClient, setUpdatingClient] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState("");
   const [qrPreview, setQrPreview] = useState<{ name: string; slug: string; dataUrl: string } | null>(null);
@@ -146,31 +145,6 @@ export default function AdminPage() {
     } finally {
       setUpdatingClient(null);
     }
-  }
-
-  async function saveActivationDate(clientId: string) {
-    const date = activationDates[clientId];
-    if (!date || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) {
-      setActionMessage("Inserisci una data di attivazione valida.");
-      return;
-    }
-    const { data } = await supabase!.auth.getSession();
-    if (!data.session) { setNeedsLogin(true); setError("Sessione scaduta. Accedi di nuovo."); return; }
-    setUpdatingClient(clientId);
-    setActionMessage("");
-    try {
-      const response = await fetch("/api/admin/activation-date", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: "Bearer " + data.session.access_token },
-        body: JSON.stringify({ userId: clientId, date }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Modifica data non riuscita.");
-      setActionMessage("Data di attivazione aggiornata: " + dateLabel(result.activated_at) + ". Nessun pagamento Stripe è stato modificato.");
-      await loadClients(data.session.access_token);
-    } catch (err) {
-      setActionMessage(err instanceof Error ? err.message : "Errore durante il salvataggio.");
-    } finally { setUpdatingClient(null); }
   }
 
   async function changeClientAccess(clientId: string, block: boolean) {
@@ -299,21 +273,12 @@ export default function AdminPage() {
           {diagnostics && <div className="message" role="alert"><strong>Dettaglio tecnico:</strong><p>Ristoranti: {diagnostics.restaurants || "—"}</p><p>Abbonamenti: {diagnostics.subscriptions || "—"}</p></div>}
           {!loading && !error && <div className="admin-table-wrap">
             <table className="admin-table">
-              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Data attivazione</th><th>Scadenza abbonamento</th><th>Estendi</th><th>Riduci</th><th>Accesso cliente</th><th>QR Code</th><th>Elimina</th></tr></thead>
+              <thead><tr><th>Cliente</th><th>Ristorante</th><th>Registrazione</th><th>Scadenza abbonamento</th><th>Estendi</th><th>Riduci</th><th>Accesso cliente</th><th>QR Code</th><th>Elimina</th></tr></thead>
               <tbody>
                 {filtered.map((client) => <tr key={client.id}>
                   <td>{client.email}</td>
                   <td>{client.restaurant?.name || "Non creato"}</td>
                   <td>{dateLabel(client.registeredAt)}</td>
-                  <td className="admin-extend-cell">
-                    <input
-                      type="date"
-                      aria-label={"Data attivazione per " + client.email}
-                      value={activationDates[client.id] ?? (client.subscription?.activated_at ? new Date(client.subscription.activated_at).toISOString().slice(0, 10) : "")}
-                      onChange={(event) => setActivationDates((current) => ({ ...current, [client.id]: event.target.value }))}
-                    />
-                    <button type="button" className="ghost" disabled={updatingClient === client.id || !client.subscription} onClick={() => saveActivationDate(client.id)}>Salva data</button>
-                  </td>
                   <td>{dateLabel(client.subscription?.trial_ends_at)}</td>
                   <td className="admin-extend-cell">
                     <select aria-label={"Giorni da aggiungere per " + client.email} value={extensionDays[client.id] || 1} onChange={(event) => setExtensionDays((current) => ({ ...current, [client.id]: Number(event.target.value) }))}>
@@ -331,7 +296,7 @@ export default function AdminPage() {
                   <td>{client.restaurant ? <button type="button" className="ghost admin-qr-button" disabled={qrLoading === client.id} onClick={() => showRestaurantQr(client)}>{qrLoading === client.id ? "Generazione…" : "Visualizza QR code"}</button> : "—"}</td>
                   <td>{client.email.toLowerCase() === "step.xx@hotmail.com" ? "Protetto" : <button type="button" className="delete" disabled={updatingClient === client.id} onClick={() => deleteClient(client)}>Elimina account</button>}</td>
                 </tr>)}
-                {filtered.length === 0 && <tr><td colSpan={10}>Nessun cliente trovato.</td></tr>}
+                {filtered.length === 0 && <tr><td colSpan={9}>Nessun cliente trovato.</td></tr>}
               </tbody>
             </table>
           </div>}
