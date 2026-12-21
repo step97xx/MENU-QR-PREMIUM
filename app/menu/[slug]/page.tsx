@@ -7,7 +7,7 @@ import { supabase } from "../../../lib/supabase";
 
 type Restaurant = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; is_published: boolean; background_url: string | null; logo_url?: string | null; brand_text?: string | null; menu_notice_text?: string | null; menu_backgrounds?: Record<string,string>|null; menu_layout?: string | null };
 type Category = { id: string; name: string; name_en: string | null; parent_id: string | null; sort_order: number; language: 'it'|'en' };
-type Item = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; price: number; category_id: string | null; is_available: boolean; sort_order: number; image_url?: string | null; language: 'it'|'en' };
+type Item = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; price: number; price_en?: number|null; category_id: string | null; is_available: boolean; sort_order: number; image_url?: string | null; language: 'it'|'en' };
 
 export default function PublicMenu() {
   const params = useParams<{ slug: string }>();
@@ -27,7 +27,7 @@ export default function PublicMenu() {
       setR(rest as Restaurant);
       const [c, i] = await Promise.all([
         supabase.from("categories").select("id,name,name_en,parent_id,sort_order,language").eq("restaurant_id", rest.id).eq("is_active", true).order("sort_order"),
-        supabase.from("menu_items").select("id,name,name_en,description,description_en,price,category_id,is_available,sort_order,image_url,language").eq("restaurant_id", rest.id).eq("is_available", true).order("sort_order")
+        supabase.from("menu_items").select("id,name,name_en,description,description_en,price,price_en,category_id,is_available,sort_order,image_url,language").eq("restaurant_id", rest.id).eq("is_available", true).order("sort_order")
       ]);
       if (c.error || i.error) { setR(null); setError("Impossibile caricare il menu."); return; }
       setCats(c.data || []); setItems(i.data || []); setError("");
@@ -53,7 +53,7 @@ export default function PublicMenu() {
         <article className={hasPhoto ? "premium-dish has-photo" : "premium-dish"} key={i.id}>
           {hasPhoto && <img className="premium-dish-photo" src={i.image_url!} alt={language === "en" && i.language === "it" ? (i.name_en || "") : i.name} loading="lazy" />}
           <div className="premium-dish-info">
-            <div className="premium-dish-title"><h4>{language === "en" ? (i.language === "en" ? i.name : i.name_en) : i.name}</h4><b>€ {Number(i.price).toFixed(2)}</b></div>
+            <div className="premium-dish-title"><h4>{language === "en" ? (i.language === "en" ? i.name : i.name_en) : i.name}</h4><b>€ {Number(language === "en" && i.language === "it" ? (i.price_en ?? i.price) : i.price).toFixed(2)}</b></div>
             {(language === "en" ? (i.language === "en" ? i.description : i.description_en) : i.description) && <p>{language === "en" ? (i.language === "en" ? i.description : i.description_en) : i.description}</p>}
           </div>
         </article>
