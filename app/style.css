@@ -1105,3 +1105,86 @@ footer{color:#b8b2a7}
   .print-empty{font-family:Arial,sans-serif;text-align:center;color:#686157!important}
   img{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+/* MOBILE MANAGER — ergonomia smartphone, senza alterare la versione desktop */
+@media(max-width:760px){
+  html{scroll-behavior:smooth}
+  .wrap{padding:12px 8px 20px;align-items:stretch}
+  .dash{width:100%;max-width:100%;border-radius:14px}
+  .topnav{padding:14px 14px 10px;gap:12px}
+  .topnav-brand{font-size:15px;letter-spacing:1.4px}
+  .topnav-links{
+    display:flex;
+    flex-wrap:nowrap;
+    width:calc(100% + 2px);
+    max-width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    gap:7px;
+    padding:2px 1px 9px;
+    scrollbar-width:thin;
+    -webkit-overflow-scrolling:touch;
+  }
+  .topnav-link{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 auto;
+    min-height:42px;
+    padding:10px 12px;
+    white-space:nowrap;
+    font-size:11px;
+    border:1px solid #55442b;
+  }
+  .dashboard-main{padding:14px 12px;gap:13px}
+  .dashboard-main .topline{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:2px 2px 14px}
+  .dashboard-main .topline h1{font-size:27px;line-height:1.2}
+  .topline-actions{display:flex;gap:9px;width:100%}
+  .topline-actions button{flex:1;min-height:44px}
+  .dashboard-main .card{padding:16px!important;border-radius:14px}
+  .dashboard-main .grid{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+  .dashboard-main .card h2{font-size:21px;line-height:1.25}
+  .dashboard-main label{font-size:13px;margin-top:12px}
+  .dashboard-main input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+  .dashboard-main select,
+  .dashboard-main textarea{font-size:16px;min-height:46px;padding:12px}
+  .dashboard-main textarea{min-height:88px}
+  .dashboard-main button,.dashboard-main .photo-upload-label{min-height:42px}
+  .dashboard-main .inline{align-items:stretch;flex-direction:column;gap:8px}
+  .dashboard-main .inline>.grow{width:100%}
+  .dashboard-main .menu-actions{display:grid;grid-template-columns:1fr;gap:9px}
+  .dashboard-main .menu-actions .action-button{width:100%;min-height:46px;font-size:12px}
+  .dashboard-main .layout-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .dashboard-main .layout-option{padding:8px}
+  .dashboard-main .menu-by-category .item{
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:9px 8px;
+    align-items:start;
+    padding:13px 0;
+  }
+  .dashboard-main .menu-by-category .item>div:first-child{grid-column:1/-1}
+  .dashboard-main .menu-by-category .item>b{grid-column:1;grid-row:2;text-align:left;align-self:center}
+  .dashboard-main .menu-by-category .item>button{grid-row:2;min-width:76px;min-height:42px;padding:9px 10px}
+  .dashboard-main .menu-by-category .item>button.ghost{grid-column:1;justify-self:start;margin-left:76px}
+  .dashboard-main .menu-by-category .item>button.delete{grid-column:2;justify-self:end}
+  .dashboard-main .menu-by-category .item>div:first-child .item-photo-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .dashboard-main .menu-by-category .item-photo-tools .manager-item-photo{width:64px;height:64px;object-fit:cover;border-radius:8px}
+  .dashboard-main .menu-by-category .item-photo-tools .photo-upload-label{display:inline-flex;align-items:center;justify-content:center;padding:9px 11px;font-size:11px}
+  .dashboard-main .simple{padding-left:18px}
+  .dashboard-main .simple li{padding:9px 0;overflow-wrap:anywhere}
+  .dashboard-main .simple li>button{margin:5px 4px 5px 0}
+  .dashboard-main .qr img{width:min(68vw,220px);height:auto;aspect-ratio:1}
+  .dashboard-main .subscription-card{padding:17px!important}
+  .dashboard-main .status{white-space:nowrap}
+  .dashboard-main [id]{scroll-margin-top:12px}
+}
+@media(max-width:380px){
+  .wrap{padding:6px 5px 14px}
+  .topnav{padding-left:11px;padding-right:11px}
+  .topnav-link{padding:9px 10px;font-size:10px}
+  .dashboard-main{padding:10px 8px}
+  .dashboard-main .card{padding:13px!important}
+  .dashboard-main .topline h1{font-size:24px}
+  .dashboard-main .layout-options{gap:7px}
+}
+
