@@ -136,7 +136,7 @@ async function addCategory(){if(!supabase||!restaurant||!newCat.trim())return;co
    };
    const categoryUpdates:{id:string;name_en:string}[]=[];
    const itemUpdates:{id:string;name_en:string;description_en:string|null}[]=[];
-   const translatedNotice=restaurant.menu_notice_text?.trim()?(restaurant.menu_notice_text_en?.trim()||await translate(restaurant.menu_notice_text)):null;
+   const translatedNotice=restaurant.menu_notice_text?.trim()?await translate(restaurant.menu_notice_text):null;
    let completed=0;const total=italianCategories.length+italianItems.length+(restaurant.menu_notice_text?.trim()?1:0);
    for(const category of italianCategories){
     const translatedName=category.name_en?.trim()||await translate(category.name);
