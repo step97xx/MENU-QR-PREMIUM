@@ -44,7 +44,7 @@ export async function GET(request: Request) {
 
   const [restaurantsResponse, subscriptionsResponse] = await Promise.all([
     fetch(`${supabaseUrl}/rest/v1/restaurants?select=id,name,slug,owner_id,is_published&order=name.asc`, { headers, cache: "no-store" }),
-    fetch(`${supabaseUrl}/rest/v1/subscriptions?select=user_id,status,activated_at,trial_ends_at,price_cents,currency`, { headers, cache: "no-store" }),
+    fetch(`${supabaseUrl}/rest/v1/subscriptions?select=user_id,status,trial_ends_at,price_cents,currency`, { headers, cache: "no-store" }),
   ]);
   if (!restaurantsResponse.ok || !subscriptionsResponse.ok) {
     const [restaurantsError, subscriptionsError] = await Promise.all([
