@@ -1274,3 +1274,21 @@ footer{color:#b8b2a7}
   }
 }
 
+
+
+/* Campi numerici per ordinare categorie e sottocategorie: casella bianca */
+@media(max-width:760px){
+  .dashboard-main .italian-manager .simple input[type="number"],
+  .dashboard-main .english-manager .simple input[type="number"]{
+    background:#fff!important;
+    background-color:#fff!important;
+    color:#24231e!important;
+    border:1px solid #dcd4c6!important;
+    color-scheme:light;
+  }
+  .dashboard-main .italian-manager .simple input[type="number"]:focus,
+  .dashboard-main .english-manager .simple input[type="number"]:focus{
+    background:#fff!important;
+    border-color:#b58a45!important;
+  }
+}
