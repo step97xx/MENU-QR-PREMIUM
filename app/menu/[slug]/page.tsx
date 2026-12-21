@@ -40,30 +40,6 @@ export default function PublicMenu() {
   const mainCats = visibleCats.filter(c => !c.parent_id);
   const uncategorized = visibleItems.filter(i => !i.category_id || !visibleCats.some(c => c.id === i.category_id));
 
-  function noticeInThreeLines(value: string) {
-    const words = value.trim().split(/\s+/);
-    if (words.length < 3) return value;
-    let best: [number, number] = [1, 2];
-    let bestDifference = Infinity;
-    for (let firstBreak = 1; firstBreak < words.length - 1; firstBreak++) {
-      for (let secondBreak = firstBreak + 1; secondBreak < words.length; secondBreak++) {
-        const lengths = [
-          words.slice(0, firstBreak).join(" ").length,
-          words.slice(firstBreak, secondBreak).join(" ").length,
-          words.slice(secondBreak).join(" ").length
-        ];
-        const difference = Math.max(...lengths) - Math.min(...lengths);
-        if (difference < bestDifference) {
-          bestDifference = difference;
-          best = [firstBreak, secondBreak];
-        }
-      }
-    }
-    return words.slice(0, best[0]).join(" ") + "\n" +
-      words.slice(best[0], best[1]).join(" ") + "\n" +
-      words.slice(best[1]).join(" ");
-  }
-
   function renderItems(list: Item[]) {
     // In ogni layout mostra prima i prodotti con foto, poi quelli senza.
     // L'ordinamento originale viene mantenuto all'interno di ciascun gruppo.
@@ -102,7 +78,7 @@ export default function PublicMenu() {
           {r.background_url && <img className="premium-cover-image" src={r.background_url} alt={"Copertina " + r.name} />}
           <span className="eyebrow">{language === "en" ? "WELCOME" : "BENVENUTI"}</span>
           {(language === "it" ? r.name : r.name_en) && <h1>{language === "en" ? r.name_en : r.name}</h1>}
-          {(language === "en" ? r.menu_notice_text_en : r.menu_notice_text)?.trim() && <div className="premium-menu-notice" style={{margin:'14px auto 0',maxWidth:620,padding:'12px 16px',border:'1px solid rgba(184,149,80,.55)',borderRadius:10,color:'var(--menu-text-color, #d8c49a)',background:'rgba(184,149,80,.09)',fontSize:14,lineHeight:1.6,whiteSpace:'pre-line',textAlign:'center'}}>{language === "en" ? noticeInThreeLines(r.menu_notice_text_en || "") : r.menu_notice_text}</div>}
+          {(language === "en" ? r.menu_notice_text_en : r.menu_notice_text)?.trim() && <div className="premium-menu-notice" style={{margin:'14px auto 0',maxWidth:620,padding:'12px 16px',border:'1px solid rgba(184,149,80,.55)',borderRadius:10,color:'var(--menu-text-color, #d8c49a)',background:'rgba(184,149,80,.09)',fontSize:14,lineHeight:1.6,whiteSpace:'pre-line',textAlign:'center'}}>{language === "en" ? (r.menu_notice_text_en || "") : r.menu_notice_text}</div>}
           {(language === "en" ? r.description_en : r.description) && <p>{language === "en" ? r.description_en : r.description}</p>}
           <div className="premium-hero-rule"><span>✦</span></div>
           <div className="premium-hero-caption">{language === "en" ? "A SELECTION MADE FOR YOU" : "UNA SELEZIONE PENSATA PER VOI"}</div>
