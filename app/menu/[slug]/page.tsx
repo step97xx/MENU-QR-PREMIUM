@@ -101,6 +101,7 @@ export default function PublicMenu() {
           {mainCats.map(c => <a key={c.id} href={"#cat-" + c.id}>{language === "en" ? (c.language === "en" ? c.name : c.name_en) : c.name}</a>)}
           {uncategorized.length > 0 && <a href="#cat-altri">{language === "en" ? "Other dishes" : "Altri piatti"}</a>}
         </nav>}
+        <div className="premium-print-actions"><button type="button" onClick={() => window.print()}>{language === "en" ? "DOWNLOAD PDF / PRINT MENU" : "SCARICA PDF / STAMPA MENU"}</button></div>
         <section className="premium-hero">
           {r.background_url && <img className="premium-cover-image" src={r.background_url} alt={"Copertina " + r.name} />}
           <span className="eyebrow">{language === "en" ? "WELCOME" : "BENVENUTI"}</span>
