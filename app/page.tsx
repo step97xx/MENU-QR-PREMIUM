@@ -72,6 +72,8 @@ async function addCategory(){if(!supabase||!restaurant||!newCat.trim())return;co
     if(translatedItemsError)throw translatedItemsError;
     const {error:translatedCategoriesError}=await supabase.from('categories').update({name_en:null}).eq('restaurant_id',restaurant.id).eq('language','it');
     if(translatedCategoriesError)throw translatedCategoriesError;
+    const {error:noticeError}=await supabase.from('restaurants').update({menu_notice_text_en:null}).eq('id',restaurant.id);
+    if(noticeError)throw noticeError;
     const {error:itemError}=await supabase.from('menu_items').delete().eq('restaurant_id',restaurant.id).eq('language','en');
     if(itemError)throw itemError;
     const childIds=targetCategories.filter(category=>!!category.parent_id).map(category=>category.id);
