@@ -1157,16 +1157,16 @@ footer{color:#b8b2a7}
   .dashboard-main .layout-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .dashboard-main .layout-option{padding:8px}
   .dashboard-main .menu-by-category .item{
-    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-columns:minmax(0,1fr) auto auto;
     gap:9px 8px;
     align-items:start;
     padding:13px 0;
   }
   .dashboard-main .menu-by-category .item>div:first-child{grid-column:1/-1}
   .dashboard-main .menu-by-category .item>b{grid-column:1;grid-row:2;text-align:left;align-self:center}
-  .dashboard-main .menu-by-category .item>button{grid-row:2;min-width:76px;min-height:42px;padding:9px 10px}
-  .dashboard-main .menu-by-category .item>button.ghost{grid-column:1;justify-self:start;margin-left:76px}
-  .dashboard-main .menu-by-category .item>button.delete{grid-column:2;justify-self:end}
+  .dashboard-main .menu-by-category .item>button{grid-row:2;min-width:72px;min-height:42px;padding:9px 10px}
+  .dashboard-main .menu-by-category .item>button.ghost{grid-column:2;justify-self:end}
+  .dashboard-main .menu-by-category .item>button.delete{grid-column:3;justify-self:end}
   .dashboard-main .menu-by-category .item>div:first-child .item-photo-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
   .dashboard-main .menu-by-category .item-photo-tools .manager-item-photo{width:64px;height:64px;object-fit:cover;border-radius:8px}
   .dashboard-main .menu-by-category .item-photo-tools .photo-upload-label{display:inline-flex;align-items:center;justify-content:center;padding:9px 11px;font-size:11px}
