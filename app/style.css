@@ -284,7 +284,7 @@ footer{color:#b8b2a7}
 
 
 /* Selettore dei cinque layout grafici */
-.layout-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0}
+.layout-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
 .layout-option{min-width:0;text-align:left;padding:10px;border:1px solid #d8cdbb;border-radius:13px;background:#fffdf8;color:#29251d;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color .18s,transform .18s,box-shadow .18s}
 .layout-option:hover{transform:translateY(-2px);border-color:#b58a45}
 .layout-option.selected{border:2px solid #b58a45;box-shadow:0 0 0 3px #b58a451c}
