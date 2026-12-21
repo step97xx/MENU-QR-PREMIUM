@@ -16,6 +16,7 @@ export default function PublicMenu() {
   const [items, setItems] = useState<Item[]>([]);
   const [error, setError] = useState("Caricamento menu…");
   const [language, setLanguage] = useState<"it" | "en">("it");
+  const [printMode, setPrintMode] = useState(false);
 
   useEffect(() => {
     const savedLanguage = window.localStorage.getItem(`menu-language-${params.slug}`);
@@ -47,12 +48,14 @@ export default function PublicMenu() {
   }, [params.slug]);
 
   useEffect(() => {
-    if (!r || typeof window === "undefined") return;
-    if (new URLSearchParams(window.location.search).get("print") === "1") {
-      const printWhenReady = window.setTimeout(() => window.print(), 1200);
-      return () => window.clearTimeout(printWhenReady);
-    }
-  }, [r]);
+    if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("print") === "1") setPrintMode(true);
+  }, []);
+
+  useEffect(() => {
+    if (!r || !printMode || typeof window === "undefined") return;
+    const printWhenReady = window.setTimeout(() => window.print(), 500);
+    return () => window.clearTimeout(printWhenReady);
+  }, [r, printMode]);
 
   const visibleCats = language === "en" ? cats.filter(c => c.language === "en" || !!c.name_en?.trim()) : cats.filter(c => c.language === "it");
   const visibleItems = language === "en" ? items.filter(i => (i.language === "en" || !!i.name_en?.trim()) && (!i.category_id || visibleCats.some(c => c.id === i.category_id))) : items.filter(i => i.language === "it");
@@ -103,6 +106,7 @@ export default function PublicMenu() {
 
   return (
     <main className={`public premium-public layout-${visualLayout}`} style={activeBackground ? {backgroundImage:`linear-gradient(180deg,rgba(18,15,11,.70) 0%,rgba(18,15,11,.78) 38%,rgba(18,15,11,.88) 100%),url("${activeBackground}")`} : undefined}>
+      {printMode && r && <section className="print-sheet"><div className="print-sheet-brand">{r.logo_url && <img src={r.logo_url} alt={"Logo " + r.name} />}</div><h1>{r.name}</h1>{r.brand_text?.trim() && <p className="print-brand-text">{r.brand_text}</p>}{r.description?.trim() && <p>{r.description}</p>}{r.menu_notice_text?.trim() && <p className="print-notice">{r.menu_notice_text}</p>}</section>}
       {!r ? <p className="message">{error}</p> : <>
         <header className="premium-brand"><div className="premium-language"><button type="button" className={language === "it" ? "active" : ""} onClick={() => changeLanguage("it")}><span>IT</span><svg className="premium-language-flag" viewBox="0 0 30 20" role="img" aria-label="Bandiera italiana"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg></button><button type="button" className={language === "en" ? "active" : ""} onClick={() => changeLanguage("en")}><span>EN</span><svg className="premium-language-flag" viewBox="0 0 30 20" role="img" aria-label="Bandiera degli Stati Uniti"><rect width="30" height="20" fill="#fff"/><path fill="#b22234" d="M0 0h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30V7.7H0zm0 3.08h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30V20H0z"/><rect width="13" height="10.8" fill="#3c3b6e"/><g fill="#fff"><circle cx="2.2" cy="2" r=".55"/><circle cx="5" cy="2" r=".55"/><circle cx="7.8" cy="2" r=".55"/><circle cx="10.6" cy="2" r=".55"/><circle cx="3.6" cy="4.3" r=".55"/><circle cx="6.4" cy="4.3" r=".55"/><circle cx="9.2" cy="4.3" r=".55"/><circle cx="2.2" cy="6.6" r=".55"/><circle cx="5" cy="6.6" r=".55"/><circle cx="7.8" cy="6.6" r=".55"/><circle cx="10.6" cy="6.6" r=".55"/><circle cx="3.6" cy="8.9" r=".55"/><circle cx="6.4" cy="8.9" r=".55"/><circle cx="9.2" cy="8.9" r=".55"/></g></svg></button></div><div className="premium-crown">{r.logo_url ? <img src={r.logo_url} alt={"Logo " + r.name} className="premium-brand-logo" /> : "♛"}</div><div className="premium-brand-name">{r.brand_text?.trim() || r.name}</div><div className="premium-brand-line"></div></header>
         {visualLayout === "bar" && mainCats.length > 0 && <nav className="premium-category-nav premium-bar-category-nav" aria-label="Categorie del menu">
