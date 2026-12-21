@@ -18,8 +18,8 @@ h2{font:400 23px Georgia,serif;color:#8b672f;margin:4px 0 16px}
 .eyebrow{font-size:10px;letter-spacing:2px;color:#98733b;font-weight:700}
 .muted{line-height:1.55;color:var(--muted)}
 label{display:block;color:#575349;font-size:13px;margin:14px 0 7px}
-input,select{width:100%;padding:13px 14px;border:1px solid #dcd4c6;border-radius:10px;background:#fff;color:#24231e;font-size:15px;min-width:0;outline:none;transition:border-color .18s,box-shadow .18s}
-input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b58a451b}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid #dcd4c6;border-radius:10px;background:#fff;color:#24231e;font-size:15px;min-width:0;outline:none;transition:border-color .18s,box-shadow .18s}\ntextarea{min-height:48px;line-height:1.5;resize:vertical;font-family:Arial,sans-serif}\ninput:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b58a451b}
+
 .tabs{display:flex;border-bottom:1px solid var(--line);margin:20px 0}
 .tabs button{flex:1;background:none;color:#777;border:0;padding:12px;cursor:pointer;font-weight:700;letter-spacing:.5px}
 .tabs button.active{color:#8b672f;border-bottom:2px solid var(--gold)}
