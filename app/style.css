@@ -1078,17 +1078,30 @@ footer{color:#b8b2a7}
   img{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 
-/* Scheda PDF del ristorante: stampa solo logo e testi identificativi. */
+/* PDF menu: impaginazione sobria, leggibile e adatta alla stampa A4. */
 .print-sheet{display:none}
 @media print{
-  @page{size:A4;margin:18mm}
-  body:has(.print-sheet) .public{background:#fff!important;color:#171717!important;min-height:0!important;padding:0!important}
+  @page{size:A4;margin:14mm 16mm}
+  html,body{background:#fff!important;color:#24211c!important}
+  body:has(.print-sheet) .public{background:#fff!important;color:#24211c!important;min-height:0!important;padding:0!important}
   body:has(.print-sheet) .public > *:not(.print-sheet){display:none!important}
-  body:has(.print-sheet) .print-sheet{display:flex!important;min-height:240mm;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#171717!important;background:#fff!important;break-inside:avoid}
-  .print-sheet-brand{display:flex;justify-content:center;align-items:center;margin-bottom:24px}
-  .print-sheet-brand img{display:block;max-width:180px;max-height:150px;object-fit:contain}
-  .print-sheet h1{margin:0 0 12px;font-size:30pt;line-height:1.2;color:#171717!important}
-  .print-sheet p{max-width:150mm;margin:8px auto;font-size:13pt;line-height:1.6;color:#333!important;white-space:pre-wrap}
-  .print-sheet .print-brand-text{font-weight:600}
-  .print-sheet .print-notice{margin-top:24px;font-size:11pt}
+  body:has(.print-sheet) .print-sheet{display:block!important;width:100%;max-width:none;margin:0 auto;padding:0;background:#fff!important;color:#24211c!important;font-family:Georgia,"Times New Roman",serif}
+  .print-sheet-header{text-align:center;padding:0 0 18px;margin:0 0 22px;border-bottom:1px solid #b89a62;break-inside:avoid}
+  .print-sheet-logo{display:block;max-width:115px;max-height:82px;object-fit:contain;margin:0 auto 12px}
+  .print-sheet-kicker{font-family:Arial,sans-serif;font-size:8pt;letter-spacing:2.5px;color:#987746;margin:0 0 8px}
+  .print-sheet-header h1{font-family:Georgia,"Times New Roman",serif;font-size:25pt;line-height:1.15;letter-spacing:.3px;margin:0 0 7px;color:#24211c!important}
+  .print-sheet-header p{font-size:10pt;line-height:1.45;margin:5px auto;color:#514b40!important;white-space:pre-wrap}
+  .print-sheet-header .print-brand-text{font-weight:bold;color:#8a6c3e!important}
+  .print-sheet-header .print-notice{display:inline-block;max-width:155mm;margin:10px auto 0;padding:7px 12px;border:1px solid #e4dac7;background:#faf8f3;color:#514b40!important;font-family:Arial,sans-serif;font-size:8.5pt}
+  .print-menu-category{margin:0 0 20px;break-inside:auto}
+  .print-menu-category>h2{font-family:Arial,sans-serif;font-size:13pt;letter-spacing:1.2px;text-transform:uppercase;color:#8a6c3e!important;margin:0 0 8px;padding:0 0 6px;border-bottom:1px solid #d8c8a9;break-after:avoid}
+  .print-menu-subcategory{margin:12px 0 8px 8px;break-inside:auto}
+  .print-menu-subcategory>h3{font-family:Arial,sans-serif;font-size:9.5pt;letter-spacing:.5px;color:#514b40!important;margin:0 0 5px;text-transform:uppercase;break-after:avoid}
+  .print-menu-item{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:7px 2px;border-bottom:1px dotted #ded8cd;break-inside:avoid}
+  .print-menu-item-main{flex:1;min-width:0}
+  .print-menu-item h3,.print-menu-item h4{font-family:Georgia,"Times New Roman",serif;font-size:10.5pt;font-weight:bold;line-height:1.25;color:#24211c!important;margin:0}
+  .print-menu-item p{font-family:Arial,sans-serif;font-size:8.5pt;line-height:1.35;color:#686157!important;margin:3px 0 0}
+  .print-menu-item>strong{font-family:Arial,sans-serif;font-size:9.5pt;white-space:nowrap;color:#8a6c3e!important;padding-top:1px}
+  .print-empty{font-family:Arial,sans-serif;text-align:center;color:#686157!important}
+  img{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
