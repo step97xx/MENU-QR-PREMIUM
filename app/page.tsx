@@ -108,7 +108,7 @@ async function addCategory(){if(!supabase||!restaurant||!newCat.trim())return;co
     if(!text?.trim())return '';
     const translateLine=async(line:string)=>{
      if(!line.trim())return '';
-     const words=line.trim().split(/\\s+/);const chunks:string[]=[];let chunk='';
+     const words=line.trim().split(/\s+/);const chunks:string[]=[];let chunk='';
      for(const word of words){
       const candidate=chunk?chunk+' '+word:word;
       if(new TextEncoder().encode(candidate).length>450&&chunk){chunks.push(chunk);chunk=word;}
@@ -132,7 +132,7 @@ async function addCategory(){if(!supabase||!restaurant||!newCat.trim())return;co
      }
      return translated.join(' ');
     };
-    return (await Promise.all(text.split(/\\r?\\n/).map(translateLine))).join('\\n');
+    return (await Promise.all(text.split(/\r?\n/).map(translateLine))).join('\n');
    };
    const categoryUpdates:{id:string;name_en:string}[]=[];
    const itemUpdates:{id:string;name_en:string;description_en:string|null}[]=[];
