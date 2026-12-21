@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
     const url = new URL('https://api.mymemory.translated.net/get');
     url.searchParams.set('q', text);
     url.searchParams.set('langpair', 'it|en');
-    const translationResponse = await fetch(url, { cache: 'no-store' });
+    const translationResponse = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(12000) });
     if (!translationResponse.ok) {
       return NextResponse.json({ error: 'Servizio di traduzione temporaneamente non disponibile.' }, { status: 502 });
     }
@@ -38,7 +38,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: result?.responseDetails || 'Traduzione non riuscita.' }, { status: 502 });
     }
     return NextResponse.json({ translation: translation.trim() });
-  } catch {
-    return NextResponse.json({ error: 'Errore durante la traduzione.' }, { status: 500 });
+  } catch (error) {
+    const message = error instanceof Error && error.name === 'TimeoutError'
+      ? 'Il servizio gratuito di traduzione non risponde. Riprova tra qualche minuto.'
+      : 'Errore durante la traduzione.';
+    return NextResponse.json({ error: message }, { status: 502 });
   }
 }
