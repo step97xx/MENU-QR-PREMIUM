@@ -676,3 +676,38 @@ footer{color:#b8b2a7}
 @media(max-width:620px){
   .premium-dishes-split{grid-template-columns:1fr !important;}
 }
+
+
+/* FIX DEFINITIVO: la regola specifica del layout BAR non deve sovrascrivere
+   la griglia speciale dei tre prodotti. */
+.layout-bar .premium-dishes-split{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  flex-direction:initial !important;
+  align-items:start !important;
+  gap:18px !important;
+}
+.layout-bar .premium-dishes-split .premium-dishes-left,
+.layout-bar .premium-dishes-split .premium-dishes-right{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  gap:18px !important;
+  min-width:0 !important;
+}
+.layout-bar .premium-dishes-split .premium-dishes-left .premium-dishes,
+.layout-bar .premium-dishes-split .premium-dishes-right .premium-dishes{
+  display:contents !important;
+}
+.layout-bar .premium-dishes-split .premium-dish{
+  width:100% !important;
+  align-self:start !important;
+  height:fit-content !important;
+  min-height:0 !important;
+}
+@media(max-width:620px){
+  .layout-bar .premium-dishes-split{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
