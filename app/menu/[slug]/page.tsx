@@ -46,6 +46,14 @@ export default function PublicMenu() {
     run();
   }, [params.slug]);
 
+  useEffect(() => {
+    if (!r || typeof window === "undefined") return;
+    if (new URLSearchParams(window.location.search).get("print") === "1") {
+      const printWhenReady = window.setTimeout(() => window.print(), 1200);
+      return () => window.clearTimeout(printWhenReady);
+    }
+  }, [r]);
+
   const visibleCats = language === "en" ? cats.filter(c => c.language === "en" || !!c.name_en?.trim()) : cats.filter(c => c.language === "it");
   const visibleItems = language === "en" ? items.filter(i => (i.language === "en" || !!i.name_en?.trim()) && (!i.category_id || visibleCats.some(c => c.id === i.category_id))) : items.filter(i => i.language === "it");
   const mainCats = visibleCats.filter(c => !c.parent_id);
@@ -101,7 +109,6 @@ export default function PublicMenu() {
           {mainCats.map(c => <a key={c.id} href={"#cat-" + c.id}>{language === "en" ? (c.language === "en" ? c.name : c.name_en) : c.name}</a>)}
           {uncategorized.length > 0 && <a href="#cat-altri">{language === "en" ? "Other dishes" : "Altri piatti"}</a>}
         </nav>}
-        <div className="premium-print-actions"><button type="button" onClick={() => window.print()}>{language === "en" ? "DOWNLOAD PDF / PRINT MENU" : "SCARICA PDF / STAMPA MENU"}</button></div>
         <section className="premium-hero">
           {r.background_url && <img className="premium-cover-image" src={r.background_url} alt={"Copertina " + r.name} />}
           <span className="eyebrow">{language === "en" ? "WELCOME" : "BENVENUTI"}</span>
