@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { supabase } from "../../../lib/supabase";
 
-type Restaurant = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; is_published: boolean; background_url: string | null; logo_url?: string | null; brand_text?: string | null; menu_notice_text?: string | null; menu_notice_text_en?: string | null; menu_backgrounds?: Record<string,string>|null; menu_layout?: string | null };
+type Restaurant = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; is_published: boolean; background_url: string | null; logo_url?: string | null; brand_text?: string | null; menu_notice_text?: string | null; menu_notice_text_en?: string | null; menu_notice_text_color?: string | null; menu_backgrounds?: Record<string,string>|null; menu_layout?: string | null };
 type Category = { id: string; name: string; name_en: string | null; parent_id: string | null; sort_order: number; language: 'it'|'en' };
 type Item = { id: string; name: string; name_en: string | null; description: string | null; description_en: string | null; price: number; price_en?: number|null; category_id: string | null; is_available: boolean; sort_order: number; image_url?: string | null; language: 'it'|'en' };
 
@@ -31,7 +31,7 @@ export default function PublicMenu() {
   useEffect(() => {
     async function run() {
       if (!supabase) return;
-      const { data: rest, error: e } = await supabase.from("restaurants").select("id,name,name_en,description,description_en,is_published,background_url,logo_url,brand_text,menu_notice_text,menu_notice_text_en,menu_backgrounds,menu_layout").eq("slug", params.slug).maybeSingle();
+      const { data: rest, error: e } = await supabase.from("restaurants").select("id,name,name_en,description,description_en,is_published,background_url,logo_url,brand_text,menu_notice_text,menu_notice_text_en,menu_notice_text_color,menu_backgrounds,menu_layout").eq("slug", params.slug).maybeSingle();
       if (e || !rest || !rest.is_published) { setError("Questo menu non è disponibile."); return; }
       const { data: allowed, error: accessError } = await supabase.rpc("can_show_menu", { p_restaurant_id: rest.id });
       if (accessError || allowed !== true) { setError("La prova gratuita è terminata. Contatta il ristorante."); return; }
@@ -105,7 +105,7 @@ export default function PublicMenu() {
           {r.background_url && <img className="premium-cover-image" src={r.background_url} alt={"Copertina " + r.name} />}
           <span className="eyebrow">{language === "en" ? "WELCOME" : "BENVENUTI"}</span>
           {(language === "it" ? r.name : r.name_en) && <h1>{language === "en" ? r.name_en : r.name}</h1>}
-          {(language === "en" ? r.menu_notice_text_en : r.menu_notice_text)?.trim() && <div className="premium-menu-notice" style={{margin:'14px auto 0',maxWidth:620,padding:'12px 16px',border:'1px solid rgba(184,149,80,.55)',borderRadius:10,color:'var(--menu-text-color, #d8c49a)',background:'rgba(184,149,80,.09)',fontSize:14,lineHeight:1.6,whiteSpace:'pre-line',textAlign:'center'}}>{language === "en" ? (r.menu_notice_text_en || "") : r.menu_notice_text}</div>}
+          {(language === "en" ? r.menu_notice_text_en : r.menu_notice_text)?.trim() && <div className="premium-menu-notice" style={{margin:'14px auto 0',maxWidth:620,padding:'12px 16px',border:'1px solid rgba(184,149,80,.55)',borderRadius:10,color:(r.menu_notice_text_color || '#d8c49a'),background:'rgba(184,149,80,.09)',fontSize:14,lineHeight:1.6,whiteSpace:'pre-line',textAlign:'center'}}>{language === "en" ? (r.menu_notice_text_en || "") : r.menu_notice_text}</div>}
           {(language === "en" ? r.description_en : r.description) && <p>{language === "en" ? r.description_en : r.description}</p>}
           <div className="premium-hero-rule"><span>✦</span></div>
           <div className="premium-hero-caption">{language === "en" ? "A SELECTION MADE FOR YOU" : "UNA SELEZIONE PENSATA PER VOI"}</div>
