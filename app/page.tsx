@@ -57,10 +57,21 @@ async function addCategory(){if(!supabase||!restaurant||!newCat.trim())return;co
    if(!token)throw new Error('Sessione scaduta. Accedi di nuovo.');
    const translate=async(text:string)=>{
     if(!text?.trim())return '';
-    const response=await fetch('/api/translate-menu',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({text})});
-    const result=await response.json();
-    if(!response.ok)throw new Error(result.error||'Traduzione non disponibile.');
-    return result.translation as string;
+    const words=text.trim().split(/\\s+/);const chunks:string[]=[];let chunk='';
+    for(const word of words){
+     const candidate=chunk?chunk+' '+word:word;
+     if(new TextEncoder().encode(candidate).length>450&&chunk){chunks.push(chunk);chunk=word;}
+     else chunk=candidate;
+    }
+    if(chunk)chunks.push(chunk);
+    const translated:string[]=[];
+    for(const part of chunks){
+     const response=await fetch('/api/translate-menu',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({text:part})});
+     const result=await response.json();
+     if(!response.ok)throw new Error(result.error||'Traduzione non disponibile.');
+     translated.push(result.translation as string);
+    }
+    return translated.join(' ');
    };
    const categoryUpdates=await Promise.all(italianCategories.map(async category=>({id:category.id,name_en:category.name_en?.trim()||await translate(category.name)})));
    const itemUpdates=await Promise.all(italianItems.map(async item=>({id:item.id,name_en:item.name_en?.trim()||await translate(item.name),description_en:item.description_en?.trim()||(item.description?.trim()?await translate(item.description):null)})));
