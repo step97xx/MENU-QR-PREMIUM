@@ -123,7 +123,7 @@ export default function AdminPage() {
 
   async function saveExpiryDate(clientId: string) {
     const date = expiryDates[clientId];
-    if (!date || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) {
+    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       setActionMessage("Inserisci una data di scadenza valida.");
       return;
     }
