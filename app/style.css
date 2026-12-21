@@ -882,3 +882,179 @@ footer{color:#b8b2a7}
  .layout-blue .premium-category,.layout-ocean .premium-category{margin:12px 9px;padding:18px 13px}
  .layout-blue .premium-dishes,.layout-ocean .premium-dishes{grid-template-columns:1fr}
 }
+
+
+/* NUOVI LAYOUT EXTRA: EMERALD GREEN, BLACK COPPER, MEDITERRANEO, ROYAL PURPLE, WHITE GOLD, JAPAN STYLE */
+.layout-swatch-emerald{background:#123c32;border:1px solid #c4a66a}
+.layout-swatch-emerald i{background:#d9c99e}
+.layout-emerald{background:#102d27!important;color:#18392f!important;background-image:linear-gradient(180deg,#102d27 0%,#071e19 100%)!important}
+.layout-emerald .premium-brand{background:#09231d!important;border-bottom:1px solid #b99a5c;color:#f5f2e8}
+.layout-emerald .premium-brand-name{color:#f5f2e8}
+.layout-emerald .premium-crown{color:#b99a5c}
+.layout-emerald .premium-brand-line{background:#b99a5c}
+.layout-emerald .premium-hero{background:linear-gradient(135deg,#28634e,#123c32 60%,#09231d)!important;border-bottom:1px solid #b99a5c}
+.layout-emerald .premium-hero .eyebrow,.layout-emerald .premium-hero-caption{color:#d9c99e}
+.layout-emerald .premium-hero h1{color:#f5f2e8;font-family:Georgia,serif}
+.layout-emerald .premium-hero p{color:#f5f2e8}
+.layout-emerald .premium-hero-rule{color:#b99a5c}
+.layout-emerald .premium-hero-rule:before,.layout-emerald .premium-hero-rule:after{background:#b99a5c}
+.layout-emerald .premium-category-nav{background:#09231df5;border-color:#b99a5c}
+.layout-emerald .premium-category-nav a{color:#f5f2e8;border-color:#b99a5c;background:#102d27}
+.layout-emerald .premium-category{background:#f5f2e8!important;color:#18392f;border:1px solid #d8d1bd;border-radius:12px;margin:18px auto;padding:28px clamp(15px,4vw,36px);max-width:1080px;box-shadow:0 9px 26px #0002}
+.layout-emerald .premium-section-heading h2{color:#20533f;font-family:Georgia,serif}
+.layout-emerald .premium-section-heading span{background:#b99a5c}
+.layout-emerald .premium-subcategory h3{color:#20533f;border-color:#d8d1bd}
+.layout-emerald .premium-dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.layout-emerald .premium-dish{display:flex;flex-direction:column;overflow:hidden;background:#fffdf7;border:1px solid #d8d1bd;border-radius:10px;box-shadow:0 5px 16px #0000000d}
+.layout-emerald .premium-dish-photo{width:100%;aspect-ratio:16/10;object-fit:cover}
+.layout-emerald .premium-dish-info{padding:14px}
+.layout-emerald .premium-dish-title h4{color:#18392f;font-family:Georgia,serif}
+.layout-emerald .premium-dish-title b{color:#9b7938}
+.layout-emerald .premium-dish-info p{color:#69786d}
+.layout-emerald .premium-footer{background:#09231d!important;color:#f5f2e8;border-top:1px solid #b99a5c}
+.layout-emerald .premium-footer p{color:#f5f2e8}
+.layout-swatch-copper{background:#211b19;border:1px solid #bd7950}
+.layout-swatch-copper i{background:#d8a17c}
+.layout-copper{background:#171311!important;color:#2d211b!important;background-image:linear-gradient(180deg,#171311 0%,#090807 100%)!important}
+.layout-copper .premium-brand{background:#0d0b0a!important;border-bottom:1px solid #b97850;color:#f4eee8}
+.layout-copper .premium-brand-name{color:#f4eee8}
+.layout-copper .premium-crown{color:#b97850}
+.layout-copper .premium-brand-line{background:#b97850}
+.layout-copper .premium-hero{background:linear-gradient(135deg,#493027,#211815 60%,#100d0b)!important;border-bottom:1px solid #b97850}
+.layout-copper .premium-hero .eyebrow,.layout-copper .premium-hero-caption{color:#d8a17c}
+.layout-copper .premium-hero h1{color:#f4eee8;font-family:Georgia,serif}
+.layout-copper .premium-hero p{color:#f4eee8}
+.layout-copper .premium-hero-rule{color:#b97850}
+.layout-copper .premium-hero-rule:before,.layout-copper .premium-hero-rule:after{background:#b97850}
+.layout-copper .premium-category-nav{background:#0d0b0af5;border-color:#b97850}
+.layout-copper .premium-category-nav a{color:#f4eee8;border-color:#b97850;background:#171311}
+.layout-copper .premium-category{background:#f4eee8!important;color:#2d211b;border:1px solid #d9c8bc;border-radius:12px;margin:18px auto;padding:28px clamp(15px,4vw,36px);max-width:1080px;box-shadow:0 9px 26px #0002}
+.layout-copper .premium-section-heading h2{color:#593725;font-family:Georgia,serif}
+.layout-copper .premium-section-heading span{background:#b97850}
+.layout-copper .premium-subcategory h3{color:#593725;border-color:#d9c8bc}
+.layout-copper .premium-dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.layout-copper .premium-dish{display:flex;flex-direction:column;overflow:hidden;background:#fffaf6;border:1px solid #d9c8bc;border-radius:10px;box-shadow:0 5px 16px #0000000d}
+.layout-copper .premium-dish-photo{width:100%;aspect-ratio:16/10;object-fit:cover}
+.layout-copper .premium-dish-info{padding:14px}
+.layout-copper .premium-dish-title h4{color:#2d211b;font-family:Georgia,serif}
+.layout-copper .premium-dish-title b{color:#ad6339}
+.layout-copper .premium-dish-info p{color:#78665d}
+.layout-copper .premium-footer{background:#0d0b0a!important;color:#f4eee8;border-top:1px solid #b97850}
+.layout-copper .premium-footer p{color:#f4eee8}
+.layout-swatch-mediterraneo{background:#b85f43;border:1px solid #e2b99b}
+.layout-swatch-mediterraneo i{background:#f2d9c5}
+.layout-mediterraneo{background:#f2e7d8!important;color:#503328!important;background-image:linear-gradient(180deg,#f2e7d8 0%,#e9d8c4 100%)!important}
+.layout-mediterraneo .premium-brand{background:#8d4936!important;border-bottom:1px solid #d7a47f;color:#fff8ef}
+.layout-mediterraneo .premium-brand-name{color:#fff8ef}
+.layout-mediterraneo .premium-crown{color:#d7a47f}
+.layout-mediterraneo .premium-brand-line{background:#d7a47f}
+.layout-mediterraneo .premium-hero{background:linear-gradient(135deg,#c77958,#a9563e 60%,#81412f)!important;border-bottom:1px solid #d7a47f}
+.layout-mediterraneo .premium-hero .eyebrow,.layout-mediterraneo .premium-hero-caption{color:#f2d9c5}
+.layout-mediterraneo .premium-hero h1{color:#fff8ef;font-family:Georgia,serif}
+.layout-mediterraneo .premium-hero p{color:#fff8ef}
+.layout-mediterraneo .premium-hero-rule{color:#d7a47f}
+.layout-mediterraneo .premium-hero-rule:before,.layout-mediterraneo .premium-hero-rule:after{background:#d7a47f}
+.layout-mediterraneo .premium-category-nav{background:#8d4936f5;border-color:#d7a47f}
+.layout-mediterraneo .premium-category-nav a{color:#fff8ef;border-color:#d7a47f;background:#f2e7d8}
+.layout-mediterraneo .premium-category{background:#fff8ef!important;color:#503328;border:1px solid #e4cbb7;border-radius:12px;margin:18px auto;padding:28px clamp(15px,4vw,36px);max-width:1080px;box-shadow:0 9px 26px #0002}
+.layout-mediterraneo .premium-section-heading h2{color:#96513b;font-family:Georgia,serif}
+.layout-mediterraneo .premium-section-heading span{background:#d7a47f}
+.layout-mediterraneo .premium-subcategory h3{color:#96513b;border-color:#e4cbb7}
+.layout-mediterraneo .premium-dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.layout-mediterraneo .premium-dish{display:flex;flex-direction:column;overflow:hidden;background:#fffdf8;border:1px solid #e4cbb7;border-radius:10px;box-shadow:0 5px 16px #0000000d}
+.layout-mediterraneo .premium-dish-photo{width:100%;aspect-ratio:16/10;object-fit:cover}
+.layout-mediterraneo .premium-dish-info{padding:14px}
+.layout-mediterraneo .premium-dish-title h4{color:#503328;font-family:Georgia,serif}
+.layout-mediterraneo .premium-dish-title b{color:#b45f3d}
+.layout-mediterraneo .premium-dish-info p{color:#80695b}
+.layout-mediterraneo .premium-footer{background:#82432f!important;color:#fff8ef;border-top:1px solid #d7a47f}
+.layout-mediterraneo .premium-footer p{color:#fff8ef}
+.layout-swatch-purple{background:#39234f;border:1px solid #b9a2d0}
+.layout-swatch-purple i{background:#ded2ec}
+.layout-purple{background:#21172e!important;color:#30213e!important;background-image:linear-gradient(180deg,#21172e 0%,#120d1b 100%)!important}
+.layout-purple .premium-brand{background:#160f20!important;border-bottom:1px solid #a88cc4;color:#f5f0f8}
+.layout-purple .premium-brand-name{color:#f5f0f8}
+.layout-purple .premium-crown{color:#a88cc4}
+.layout-purple .premium-brand-line{background:#a88cc4}
+.layout-purple .premium-hero{background:linear-gradient(135deg,#62447c,#39234f 60%,#1b1227)!important;border-bottom:1px solid #a88cc4}
+.layout-purple .premium-hero .eyebrow,.layout-purple .premium-hero-caption{color:#ded2ec}
+.layout-purple .premium-hero h1{color:#f5f0f8;font-family:Georgia,serif}
+.layout-purple .premium-hero p{color:#f5f0f8}
+.layout-purple .premium-hero-rule{color:#a88cc4}
+.layout-purple .premium-hero-rule:before,.layout-purple .premium-hero-rule:after{background:#a88cc4}
+.layout-purple .premium-category-nav{background:#160f20f5;border-color:#a88cc4}
+.layout-purple .premium-category-nav a{color:#f5f0f8;border-color:#a88cc4;background:#21172e}
+.layout-purple .premium-category{background:#f5f0f8!important;color:#30213e;border:1px solid #d9cce2;border-radius:12px;margin:18px auto;padding:28px clamp(15px,4vw,36px);max-width:1080px;box-shadow:0 9px 26px #0002}
+.layout-purple .premium-section-heading h2{color:#54366c;font-family:Georgia,serif}
+.layout-purple .premium-section-heading span{background:#a88cc4}
+.layout-purple .premium-subcategory h3{color:#54366c;border-color:#d9cce2}
+.layout-purple .premium-dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.layout-purple .premium-dish{display:flex;flex-direction:column;overflow:hidden;background:#fffaff;border:1px solid #d9cce2;border-radius:10px;box-shadow:0 5px 16px #0000000d}
+.layout-purple .premium-dish-photo{width:100%;aspect-ratio:16/10;object-fit:cover}
+.layout-purple .premium-dish-info{padding:14px}
+.layout-purple .premium-dish-title h4{color:#30213e;font-family:Georgia,serif}
+.layout-purple .premium-dish-title b{color:#8660a4}
+.layout-purple .premium-dish-info p{color:#75677f}
+.layout-purple .premium-footer{background:#160f20!important;color:#f5f0f8;border-top:1px solid #a88cc4}
+.layout-purple .premium-footer p{color:#f5f0f8}
+.layout-swatch-whitegold{background:#f4f0e5;border:1px solid #c4a66a}
+.layout-swatch-whitegold i{background:#ddc58f}
+.layout-whitegold{background:#f8f7f2!important;color:#39352d!important;background-image:linear-gradient(180deg,#f8f7f2 0%,#eeece4 100%)!important}
+.layout-whitegold .premium-brand{background:#fffdf8!important;border-bottom:1px solid #c2a15d;color:#fffefa}
+.layout-whitegold .premium-brand-name{color:#fffefa}
+.layout-whitegold .premium-crown{color:#c2a15d}
+.layout-whitegold .premium-brand-line{background:#c2a15d}
+.layout-whitegold .premium-hero{background:linear-gradient(135deg,#fffdf8,#eee9dc)!important;border-bottom:1px solid #c2a15d}
+.layout-whitegold .premium-hero .eyebrow,.layout-whitegold .premium-hero-caption{color:#ddc58f}
+.layout-whitegold .premium-hero h1{color:#fffefa;font-family:Georgia,serif}
+.layout-whitegold .premium-hero p{color:#fffefa}
+.layout-whitegold .premium-hero-rule{color:#c2a15d}
+.layout-whitegold .premium-hero-rule:before,.layout-whitegold .premium-hero-rule:after{background:#c2a15d}
+.layout-whitegold .premium-category-nav{background:#fffdf8f5;border-color:#c2a15d}
+.layout-whitegold .premium-category-nav a{color:#fffefa;border-color:#c2a15d;background:#f8f7f2}
+.layout-whitegold .premium-category{background:#fffefa!important;color:#39352d;border:1px solid #e2dac8;border-radius:12px;margin:18px auto;padding:28px clamp(15px,4vw,36px);max-width:1080px;box-shadow:0 9px 26px #0002}
+.layout-whitegold .premium-section-heading h2{color:#806633;font-family:Georgia,serif}
+.layout-whitegold .premium-section-heading span{background:#c2a15d}
+.layout-whitegold .premium-subcategory h3{color:#806633;border-color:#e2dac8}
+.layout-whitegold .premium-dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.layout-whitegold .premium-dish{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #e2dac8;border-radius:10px;box-shadow:0 5px 16px #0000000d}
+.layout-whitegold .premium-dish-photo{width:100%;aspect-ratio:16/10;object-fit:cover}
+.layout-whitegold .premium-dish-info{padding:14px}
+.layout-whitegold .premium-dish-title h4{color:#39352d;font-family:Georgia,serif}
+.layout-whitegold .premium-dish-title b{color:#a17b32}
+.layout-whitegold .premium-dish-info p{color:#777064}
+.layout-whitegold .premium-footer{background:#eee8d9!important;color:#fffefa;border-top:1px solid #c2a15d}
+.layout-whitegold .premium-footer p{color:#fffefa}
+.layout-swatch-japan{background:#211d1b;border:1px solid #b84a42}
+.layout-swatch-japan i{background:#e2c9b8}
+.layout-japan{background:#1b1918!important;color:#302321!important;background-image:linear-gradient(180deg,#1b1918 0%,#0d0c0b 100%)!important}
+.layout-japan .premium-brand{background:#0c0b0a!important;border-bottom:1px solid #b84a42;color:#f4eee5}
+.layout-japan .premium-brand-name{color:#f4eee5}
+.layout-japan .premium-crown{color:#b84a42}
+.layout-japan .premium-brand-line{background:#b84a42}
+.layout-japan .premium-hero{background:linear-gradient(135deg,#542b29,#241918 60%,#100e0d)!important;border-bottom:1px solid #b84a42}
+.layout-japan .premium-hero .eyebrow,.layout-japan .premium-hero-caption{color:#e2c9b8}
+.layout-japan .premium-hero h1{color:#f4eee5;font-family:Georgia,serif}
+.layout-japan .premium-hero p{color:#f4eee5}
+.layout-japan .premium-hero-rule{color:#b84a42}
+.layout-japan .premium-hero-rule:before,.layout-japan .premium-hero-rule:after{background:#b84a42}
+.layout-japan .premium-category-nav{background:#0c0b0af5;border-color:#b84a42}
+.layout-japan .premium-category-nav a{color:#f4eee5;border-color:#b84a42;background:#1b1918}
+.layout-japan .premium-category{background:#f4eee5!important;color:#302321;border:1px solid #d9c9bd;border-radius:12px;margin:18px auto;padding:28px clamp(15px,4vw,36px);max-width:1080px;box-shadow:0 9px 26px #0002}
+.layout-japan .premium-section-heading h2{color:#8c3732;font-family:Georgia,serif}
+.layout-japan .premium-section-heading span{background:#b84a42}
+.layout-japan .premium-subcategory h3{color:#8c3732;border-color:#d9c9bd}
+.layout-japan .premium-dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.layout-japan .premium-dish{display:flex;flex-direction:column;overflow:hidden;background:#fffaf3;border:1px solid #d9c9bd;border-radius:10px;box-shadow:0 5px 16px #0000000d}
+.layout-japan .premium-dish-photo{width:100%;aspect-ratio:16/10;object-fit:cover}
+.layout-japan .premium-dish-info{padding:14px}
+.layout-japan .premium-dish-title h4{color:#302321;font-family:Georgia,serif}
+.layout-japan .premium-dish-title b{color:#a33d36}
+.layout-japan .premium-dish-info p{color:#76665e}
+.layout-japan .premium-footer{background:#0c0b0a!important;color:#f4eee5;border-top:1px solid #b84a42}
+.layout-japan .premium-footer p{color:#f4eee5}
+
+@media(max-width:620px){
+ .layout-emerald .premium-category,.layout-copper .premium-category,.layout-mediterraneo .premium-category,.layout-purple .premium-category,.layout-whitegold .premium-category,.layout-japan .premium-category{margin:12px 9px;padding:18px 13px}
+ .layout-emerald .premium-dishes,.layout-copper .premium-dishes,.layout-mediterraneo .premium-dishes,.layout-purple .premium-dishes,.layout-whitegold .premium-dishes,.layout-japan .premium-dishes{grid-template-columns:1fr}
+}
