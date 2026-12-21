@@ -711,3 +711,42 @@ footer{color:#b8b2a7}
     grid-template-columns:repeat(2,minmax(0,1fr)) !important;
   }
 }
+
+
+/* REGOLA GENERALE PER TUTTI GLI STILI:
+   una scheda con foto a sinistra e due schede senza foto impilate a destra. */
+.premium-public .premium-category .premium-dishes-split{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  flex-direction:initial !important;
+  align-items:start !important;
+  gap:18px !important;
+}
+.premium-public .premium-category .premium-dishes-split > .premium-dishes-left,
+.premium-public .premium-category .premium-dishes-split > .premium-dishes-right{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:flex-start !important;
+  gap:18px !important;
+  min-width:0 !important;
+  width:100% !important;
+}
+.premium-public .premium-category .premium-dishes-split > .premium-dishes-left > .premium-dishes,
+.premium-public .premium-category .premium-dishes-split > .premium-dishes-right > .premium-dishes{
+  display:contents !important;
+  grid-template-columns:none !important;
+  gap:0 !important;
+}
+.premium-public .premium-category .premium-dishes-split .premium-dish{
+  display:flex !important;
+  width:100% !important;
+  align-self:start !important;
+  height:fit-content !important;
+  min-height:0 !important;
+}
+@media(max-width:620px){
+  .premium-public .premium-category .premium-dishes-split{
+    grid-template-columns:1fr !important;
+  }
+}
