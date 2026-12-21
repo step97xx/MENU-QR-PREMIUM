@@ -619,3 +619,11 @@ footer{color:#b8b2a7}
   height:fit-content;
   min-height:0;
 }
+
+
+/* FIX GENERALE: le schede senza foto mantengono la propria altezza in tutti i layout a griglia */
+.premium-dish:not(.has-photo){
+  align-self:start !important;
+  height:fit-content !important;
+  min-height:0 !important;
+}
