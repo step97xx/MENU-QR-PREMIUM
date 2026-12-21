@@ -1058,3 +1058,22 @@ footer{color:#b8b2a7}
  .layout-emerald .premium-category,.layout-copper .premium-category,.layout-mediterraneo .premium-category,.layout-purple .premium-category,.layout-whitegold .premium-category,.layout-japan .premium-category{margin:12px 9px;padding:18px 13px}
  .layout-emerald .premium-dishes,.layout-copper .premium-dishes,.layout-mediterraneo .premium-dishes,.layout-purple .premium-dishes,.layout-whitegold .premium-dishes,.layout-japan .premium-dishes{grid-template-columns:1fr}
 }
+
+
+/* Stampa menu: il browser permette di salvare il menu come PDF o stamparlo. */
+.premium-print-actions{display:flex;justify-content:center;padding:18px 16px 4px}
+.premium-print-actions button{border:1px solid #b58a45;border-radius:999px;padding:12px 22px;background:#b58a45;color:#171713;font-size:12px;font-weight:800;letter-spacing:1px;cursor:pointer}
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .premium-public{width:100%!important;min-height:0!important;padding:0!important;background:#fff!important;color:#171713!important}
+  .premium-print-actions,.premium-language,.premium-category-nav{display:none!important}
+  .premium-brand,.premium-hero,.premium-category,.premium-footer{break-inside:avoid;box-shadow:none!important}
+  .premium-category{break-inside:auto!important;page-break-inside:auto!important;margin:10px auto!important}
+  .premium-dish{break-inside:avoid;page-break-inside:avoid}
+  .premium-dish-photo{max-width:100%;object-fit:cover}
+  .premium-menu-notice-dropdown{display:block!important}
+  .premium-menu-notice-dropdown>summary{display:none!important}
+  .premium-menu-notice-dropdown>div{display:block!important;padding:8px 12px!important}
+  img{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
