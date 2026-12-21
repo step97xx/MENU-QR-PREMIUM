@@ -106,29 +106,33 @@ async function addCategory(){if(!supabase||!restaurant||!newCat.trim())return;co
    if(!token)throw new Error('Sessione scaduta. Accedi di nuovo.');
    const translate=async(text:string)=>{
     if(!text?.trim())return '';
-    const words=text.trim().split(/\s+/);const chunks:string[]=[];let chunk='';
-    for(const word of words){
-     const candidate=chunk?chunk+' '+word:word;
-     if(new TextEncoder().encode(candidate).length>450&&chunk){chunks.push(chunk);chunk=word;}
-     else chunk=candidate;
-    }
-    if(chunk)chunks.push(chunk);
-    const translated:string[]=[];
-    for(const part of chunks){
-     const controller=new AbortController();
-     const timeout=setTimeout(()=>controller.abort(),20000);
-     try{
-      const response=await fetch('/api/translate-menu',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({text:part}),signal:controller.signal});
-      const result=await response.json();
-      if(!response.ok)throw new Error(result.error||'Servizio di traduzione non disponibile.');
-      if(typeof result.translation!=='string')throw new Error('Il servizio non ha restituito una traduzione valida.');
-      translated.push(result.translation);
-     }catch(error){
-      if(error instanceof Error&&error.name==='AbortError')throw new Error('Il servizio di traduzione sta impiegando troppo tempo. Riprova tra qualche minuto.');
-      throw error;
-     }finally{clearTimeout(timeout);}
-    }
-    return translated.join(' ');
+    const translateLine=async(line:string)=>{
+     if(!line.trim())return '';
+     const words=line.trim().split(/\\s+/);const chunks:string[]=[];let chunk='';
+     for(const word of words){
+      const candidate=chunk?chunk+' '+word:word;
+      if(new TextEncoder().encode(candidate).length>450&&chunk){chunks.push(chunk);chunk=word;}
+      else chunk=candidate;
+     }
+     if(chunk)chunks.push(chunk);
+     const translated:string[]=[];
+     for(const part of chunks){
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),20000);
+      try{
+       const response=await fetch('/api/translate-menu',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({text:part}),signal:controller.signal});
+       const result=await response.json();
+       if(!response.ok)throw new Error(result.error||'Servizio di traduzione non disponibile.');
+       if(typeof result.translation!=='string')throw new Error('Il servizio non ha restituito una traduzione valida.');
+       translated.push(result.translation);
+      }catch(error){
+       if(error instanceof Error&&error.name==='AbortError')throw new Error('Il servizio di traduzione sta impiegando troppo tempo. Riprova tra qualche minuto.');
+       throw error;
+      }finally{clearTimeout(timeout);}
+     }
+     return translated.join(' ');
+    };
+    return (await Promise.all(text.split(/\\r?\\n/).map(translateLine))).join('\\n');
    };
    const categoryUpdates:{id:string;name_en:string}[]=[];
    const itemUpdates:{id:string;name_en:string;description_en:string|null}[]=[];
