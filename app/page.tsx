@@ -50,14 +50,14 @@ async function addCategory(){if(!supabase||!restaurant||!newCat.trim())return;co
   const italianCategories=categories.filter(c=>c.language==='it');
   const italianItems=items.filter(i=>i.language==='it');
   if(!italianCategories.length&&!italianItems.length){setMessage('Il menu italiano è vuoto.');return;}
-  setTranslationBusy(true);setMessage('Traduzione in corso…');
+  setTranslationBusy(true);setMessage('Preparazione traduzione…');
   try{
    const sessionResult=await supabase.auth.getSession();
    const token=sessionResult.data.session?.access_token;
    if(!token)throw new Error('Sessione scaduta. Accedi di nuovo.');
    const translate=async(text:string)=>{
     if(!text?.trim())return '';
-    const words=text.trim().split(/\\s+/);const chunks:string[]=[];let chunk='';
+    const words=text.trim().split(/\s+/);const chunks:string[]=[];let chunk='';
     for(const word of words){
      const candidate=chunk?chunk+' '+word:word;
      if(new TextEncoder().encode(candidate).length>450&&chunk){chunks.push(chunk);chunk=word;}
@@ -66,17 +66,43 @@ async function addCategory(){if(!supabase||!restaurant||!newCat.trim())return;co
     if(chunk)chunks.push(chunk);
     const translated:string[]=[];
     for(const part of chunks){
-     const response=await fetch('/api/translate-menu',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({text:part})});
-     const result=await response.json();
-     if(!response.ok)throw new Error(result.error||'Traduzione non disponibile.');
-     translated.push(result.translation as string);
+     const controller=new AbortController();
+     const timeout=setTimeout(()=>controller.abort(),20000);
+     try{
+      const response=await fetch('/api/translate-menu',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({text:part}),signal:controller.signal});
+      const result=await response.json();
+      if(!response.ok)throw new Error(result.error||'Servizio di traduzione non disponibile.');
+      if(typeof result.translation!=='string')throw new Error('Il servizio non ha restituito una traduzione valida.');
+      translated.push(result.translation);
+     }catch(error){
+      if(error instanceof Error&&error.name==='AbortError')throw new Error('Il servizio di traduzione sta impiegando troppo tempo. Riprova tra qualche minuto.');
+      throw error;
+     }finally{clearTimeout(timeout);}
     }
     return translated.join(' ');
    };
-   const categoryUpdates=await Promise.all(italianCategories.map(async category=>({id:category.id,name_en:category.name_en?.trim()||await translate(category.name)})));
-   const itemUpdates=await Promise.all(italianItems.map(async item=>({id:item.id,name_en:item.name_en?.trim()||await translate(item.name),description_en:item.description_en?.trim()||(item.description?.trim()?await translate(item.description):null)})));
-   for(const update of categoryUpdates){const {error}=await supabase.from('categories').update({name_en:update.name_en}).eq('id',update.id).eq('language','it');if(error)throw error;}
-   for(const update of itemUpdates){const {error}=await supabase.from('menu_items').update({name_en:update.name_en,description_en:update.description_en}).eq('id',update.id).eq('language','it');if(error)throw error;}
+   const categoryUpdates:{id:string;name_en:string}[]=[];
+   const itemUpdates:{id:string;name_en:string;description_en:string|null}[]=[];
+   let completed=0;const total=italianCategories.length+italianItems.length;
+   for(const category of italianCategories){
+    const translatedName=category.name_en?.trim()||await translate(category.name);
+    categoryUpdates.push({id:category.id,name_en:translatedName});
+    completed++;setMessage('Traduzione in corso… '+completed+'/'+total);
+   }
+   for(const item of italianItems){
+    const translatedName=item.name_en?.trim()||await translate(item.name);
+    const translatedDescription=item.description_en?.trim()||(item.description?.trim()?await translate(item.description):null);
+    itemUpdates.push({id:item.id,name_en:translatedName,description_en:translatedDescription});
+    completed++;setMessage('Traduzione in corso… '+completed+'/'+total);
+   }
+   for(const update of categoryUpdates){
+    const {error}=await supabase.from('categories').update({name_en:update.name_en}).eq('id',update.id).eq('language','it');
+    if(error)throw new Error('Errore salvataggio categoria: '+error.message);
+   }
+   for(const update of itemUpdates){
+    const {error}=await supabase.from('menu_items').update({name_en:update.name_en,description_en:update.description_en}).eq('id',update.id).eq('language','it');
+    if(error)throw new Error('Errore salvataggio piatto: '+error.message);
+   }
    setMessage('Traduzione completata. Il menu inglese è pronto; il menu italiano è rimasto invariato.');
    await load();
   }catch(error){setMessage('Traduzione non completata: '+(error instanceof Error?error.message:String(error)));}
