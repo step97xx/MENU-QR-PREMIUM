@@ -54,8 +54,29 @@ export default function PublicMenu() {
 
   useEffect(() => {
     if (!r || !printMode || !menuLoaded || typeof window === "undefined") return;
-    const printWhenReady = window.setTimeout(() => window.print(), 700);
-    return () => window.clearTimeout(printWhenReady);
+    let cancelled = false;
+    const preparePrint = async () => {
+      if (document.fonts?.ready) await document.fonts.ready;
+      const sheet = document.querySelector<HTMLElement>(".print-sheet");
+      if (!sheet || cancelled) return;
+      const images = Array.from(sheet.querySelectorAll("img"));
+      await Promise.all(images.map(img => img.complete ? Promise.resolve() : new Promise(resolve => {
+        img.addEventListener("load", resolve, { once: true });
+        img.addEventListener("error", resolve, { once: true });
+      })));
+      if (cancelled) return;
+      sheet.style.zoom = "1";
+      sheet.style.width = "100%";
+      const availableHeight = (297 - 16) * 96 / 25.4;
+      const contentHeight = sheet.scrollHeight;
+      const scale = Math.min(1, availableHeight / Math.max(contentHeight, 1));
+      sheet.style.setProperty("--print-zoom", String(scale));
+      sheet.style.zoom = String(scale);
+      sheet.style.width = `calc(100% / ${scale})`;
+      window.setTimeout(() => { if (!cancelled) window.print(); }, 250);
+    };
+    preparePrint();
+    return () => { cancelled = true; };
   }, [r, printMode, menuLoaded]);
 
   const visibleCats = language === "en" ? cats.filter(c => c.language === "en" || !!c.name_en?.trim()) : cats.filter(c => c.language === "it");
