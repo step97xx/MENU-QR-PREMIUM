@@ -17,6 +17,13 @@ type Client = {
 
 function dateLabel(value: string | null | undefined) {
   if (!value) return "—";
+  // Le scadenze manuali sono salvate alle 23:59 UTC: usa il giorno ISO
+  // registrato, evitando che il fuso orario italiano le mostri al giorno dopo.
+  const isoDate = value.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+  if (isoDate) {
+    const [year, month, day] = isoDate.split("-");
+    return `${day}/${month}/${year}`;
+  }
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString("it-IT");
 }
