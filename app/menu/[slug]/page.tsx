@@ -41,7 +41,7 @@ export default function PublicMenu() {
   const uncategorized = visibleItems.filter(i => !i.category_id || !visibleCats.some(c => c.id === i.category_id));
 
   function noticeInThreeLines(value: string) {
-    const words = value.trim().split(/\\s+/);
+    const words = value.trim().split(/\s+/);
     if (words.length < 3) return value;
     let best: [number, number] = [1, 2];
     let bestDifference = Infinity;
@@ -59,8 +59,8 @@ export default function PublicMenu() {
         }
       }
     }
-    return words.slice(0, best[0]).join(" ") + "\\n" +
-      words.slice(best[0], best[1]).join(" ") + "\\n" +
+    return words.slice(0, best[0]).join(" ") + "\n" +
+      words.slice(best[0], best[1]).join(" ") + "\n" +
       words.slice(best[1]).join(" ");
   }
 
