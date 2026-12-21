@@ -629,5 +629,6 @@ footer{color:#b8b2a7}
 }
 
 
-/* I prodotti senza foto occupano tutta la riga: si impilano senza lasciare colonne vuote. */
-.premium-dishes > .premium-dish:not(.has-photo){grid-column:1 / -1;}
+/* Con tre prodotti: il terzo va nella colonna destra, sotto il secondo. */
+.premium-dishes:has(> .premium-dish:nth-child(3):last-child) > .premium-dish:nth-child(3){grid-column:2;}
+@media(max-width:620px){.premium-dishes:has(> .premium-dish:nth-child(3):last-child) > .premium-dish:nth-child(3){grid-column:auto;}}
