@@ -34,16 +34,21 @@ setSubscription(sub as Subscription|null);
   if(from===to){await load();return;}
   const reordered=[...siblings],moved=reordered.splice(from,1)[0];reordered.splice(to,0,moved);
   setMessage('Salvataggio nuovo ordine…');
-  // Prima assegna posizioni temporanee univoche, poi i numeri definitivi.
+  // Verifica che il database abbia davvero modificato ogni riga: RLS può restituire zero righe senza errore.
   for(let index=0;index<reordered.length;index++){
-   const {error}=await supabase.from('categories').update({sort_order:-(index+1)}).eq('id',reordered[index].id).eq('restaurant_id',restaurant.id);
-   if(error){setMessage('Ordine non salvato: '+error.message);await load();return;}
+   const {data,error}=await supabase.from('categories').update({sort_order:-(index+1)}).eq('id',reordered[index].id).eq('restaurant_id',restaurant.id).select('id').maybeSingle();
+   if(error||!data){setMessage('Ordine non salvato: il database non ha modificato la categoria "'+reordered[index].name+'". Controllare i permessi UPDATE delle categorie (RLS).');await load();return;}
   }
   for(let index=0;index<reordered.length;index++){
-   const {error}=await supabase.from('categories').update({sort_order:index+1}).eq('id',reordered[index].id).eq('restaurant_id',restaurant.id);
-   if(error){setMessage('Ordine non salvato: '+error.message);await load();return;}
+   const {data,error}=await supabase.from('categories').update({sort_order:index+1}).eq('id',reordered[index].id).eq('restaurant_id',restaurant.id).select('id').maybeSingle();
+   if(error||!data){setMessage('Ordine non salvato: il database non ha confermato la nuova posizione di "'+reordered[index].name+'". Controllare i permessi UPDATE delle categorie (RLS).');await load();return;}
   }
-  setMessage('Ordine categorie aggiornato: posizioni uniche senza numeri doppi.');
+  const {data:verified,error:verifyError}=await supabase.from('categories').select('id,sort_order').eq('restaurant_id',restaurant.id).in('id',reordered.map(c=>c.id)).order('sort_order');
+  if(verifyError||!verified||verified.length!==reordered.length||verified.some((row,index)=>row.id!==reordered[index].id||row.sort_order!==index+1)){
+   setMessage('Il database non ha mantenuto il nuovo ordine. Verifica delle posizioni non riuscita.');
+   await load();return;
+  }
+  setMessage('Ordine categorie salvato e verificato.');
   await load();
  }
 async function addCategory(){if(!supabase||!restaurant||!newCat.trim())return;const {error}=await supabase.from('categories').insert({restaurant_id:restaurant.id,name:newCat.trim(),name_en:newCatEn.trim()||null,parent_id:newParentCat||null,sort_order:categories.filter(c=>c.language==='it').length,language:'it'});if(error){setMessage(error.message);return;}setNewCat('');setNewCatEn('');setNewParentCat('');await load();}
