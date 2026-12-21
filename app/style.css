@@ -627,3 +627,7 @@ footer{color:#b8b2a7}
   height:fit-content !important;
   min-height:0 !important;
 }
+
+
+/* I prodotti senza foto occupano tutta la riga: si impilano senza lasciare colonne vuote. */
+.premium-dishes > .premium-dish:not(.has-photo){grid-column:1 / -1;}
