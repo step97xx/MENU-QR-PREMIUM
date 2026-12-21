@@ -41,24 +41,40 @@ export default function PublicMenu() {
   const uncategorized = visibleItems.filter(i => !i.category_id || !visibleCats.some(c => c.id === i.category_id));
 
   function renderItems(list: Item[]) {
-    // In ogni layout mostra prima i prodotti con foto, poi quelli senza.
-    // L'ordinamento originale viene mantenuto all'interno di ciascun gruppo.
+    // Prima i prodotti con foto; l'ordine originale resta invariato nei rispettivi gruppi.
     const orderedItems = [...list].sort((a, b) =>
       Number(Boolean(b.image_url?.trim())) - Number(Boolean(a.image_url?.trim()))
     );
 
-    return <div className="premium-dishes">{orderedItems.map(i => {
-      const hasPhoto = Boolean(i.image_url?.trim());
+    const renderDish = (i: Item[]) => i.map(item => {
+      const hasPhoto = Boolean(item.image_url?.trim());
       return (
-        <article className={hasPhoto ? "premium-dish has-photo" : "premium-dish"} key={i.id}>
-          {hasPhoto && <img className="premium-dish-photo" src={i.image_url!} alt={language === "en" && i.language === "it" ? (i.name_en || "") : i.name} loading="lazy" />}
+        <article className={hasPhoto ? "premium-dish has-photo" : "premium-dish"} key={item.id}>
+          {hasPhoto && <img className="premium-dish-photo" src={item.image_url!} alt={language === "en" && item.language === "it" ? (item.name_en || "") : item.name} loading="lazy" />}
           <div className="premium-dish-info">
-            <div className="premium-dish-title"><h4>{language === "en" ? (i.language === "en" ? i.name : i.name_en) : i.name}</h4><b>€ {Number(language === "en" && i.language === "it" ? (i.price_en ?? i.price) : i.price).toFixed(2)}</b></div>
-            {(language === "en" ? (i.language === "en" ? i.description : i.description_en) : i.description) && <p>{language === "en" ? (i.language === "en" ? i.description : i.description_en) : i.description}</p>}
+            <div className="premium-dish-title"><h4>{language === "en" ? (item.language === "en" ? item.name : item.name_en) : item.name}</h4><b>€ {Number(language === "en" && item.language === "it" ? (item.price_en ?? item.price) : item.price).toFixed(2)}</b></div>
+            {(language === "en" ? (item.language === "en" ? item.description : item.description_en) : item.description) && <p>{language === "en" ? (item.language === "en" ? item.description : item.description_en) : item.description}</p>}
           </div>
         </article>
       );
-    })}</div>;
+    });
+
+    // Caso richiesto: una scheda con foto a sinistra e due senza foto impilate a destra.
+    const exactPhotoAndTwoTextOnly = orderedItems.length === 3 &&
+      Boolean(orderedItems[0].image_url?.trim()) &&
+      !orderedItems[1].image_url?.trim() &&
+      !orderedItems[2].image_url?.trim();
+
+    if (exactPhotoAndTwoTextOnly) {
+      return (
+        <div className="premium-dishes premium-dishes-split">
+          <div className="premium-dishes-left">{renderDish([orderedItems[0]])}</div>
+          <div className="premium-dishes-right">{renderDish(orderedItems.slice(1))}</div>
+        </div>
+      );
+    }
+
+    return <div className="premium-dishes">{renderDish(orderedItems)}</div>;
   }
 
   const storedLayout = r?.menu_layout || "luxury";
