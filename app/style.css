@@ -747,6 +747,6 @@ footer{color:#b8b2a7}
 }
 @media(max-width:620px){
   .premium-public .premium-category .premium-dishes-split{
-    grid-template-columns:1fr !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
   }
 }
