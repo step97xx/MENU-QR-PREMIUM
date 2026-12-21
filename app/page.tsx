@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { supabase } from '../lib/supabase';
 import PasswordTools from '../components/PasswordTools';
-type Restaurant = { id:string; name:string; slug:string; description?:string|null; is_published:boolean; background_url?:string|null; logo_url?:string|null; menu_backgrounds?:Record<string,string>|null; menu_layout?:string|null; brand_text?:string|null; menu_notice_text?:string|null };
+type Restaurant = { id:string; name:string; slug:string; description?:string|null; is_published:boolean; background_url?:string|null; logo_url?:string|null; menu_backgrounds?:Record<string,string>|null; menu_layout?:string|null; brand_text?:string|null; menu_notice_text?:string|null; menu_notice_text_en?:string|null };
 type Item = { id:string; name:string; name_en:string|null; description:string|null; description_en:string|null; price:number; price_en?:number|null; category_id:string|null; is_available:boolean; image_url?:string|null; language:'it'|'en' };
 type Category = { id:string; name:string; name_en:string|null; parent_id:string|null; language:'it'|'en' };
 type Subscription = { status:string; trial_ends_at:string; price_cents:number; currency:string; stripe_customer_id?:string|null };
@@ -130,7 +130,8 @@ async function addCategory(){if(!supabase||!restaurant||!newCat.trim())return;co
    };
    const categoryUpdates:{id:string;name_en:string}[]=[];
    const itemUpdates:{id:string;name_en:string;description_en:string|null}[]=[];
-   let completed=0;const total=italianCategories.length+italianItems.length;
+   const translatedNotice=restaurant.menu_notice_text?.trim()?(restaurant.menu_notice_text_en?.trim()||await translate(restaurant.menu_notice_text)):null;
+   let completed=0;const total=italianCategories.length+italianItems.length+(restaurant.menu_notice_text?.trim()?1:0);
    for(const category of italianCategories){
     const translatedName=category.name_en?.trim()||await translate(category.name);
     categoryUpdates.push({id:category.id,name_en:translatedName});
@@ -142,6 +143,7 @@ async function addCategory(){if(!supabase||!restaurant||!newCat.trim())return;co
     itemUpdates.push({id:item.id,name_en:translatedName,description_en:translatedDescription});
     completed++;setMessage('Traduzione in corso… '+completed+'/'+total);
    }
+   if(translatedNotice){const {error}=await supabase.from('restaurants').update({menu_notice_text_en:translatedNotice}).eq('id',restaurant.id);if(error)throw new Error('Errore salvataggio riquadro informativo inglese: '+error.message);}
    for(const update of categoryUpdates){
     const {error}=await supabase.from('categories').update({name_en:update.name_en}).eq('id',update.id).eq('language','it');
     if(error)throw new Error('Errore salvataggio categoria: '+error.message);
@@ -150,7 +152,7 @@ async function addCategory(){if(!supabase||!restaurant||!newCat.trim())return;co
     const {error}=await supabase.from('menu_items').update({name_en:update.name_en,description_en:update.description_en}).eq('id',update.id).eq('language','it');
     if(error)throw new Error('Errore salvataggio piatto: '+error.message);
    }
-   setMessage('Traduzione completata. Il menu inglese è pronto; il menu italiano è rimasto invariato.');
+   setMessage('Traduzione completata, incluso il riquadro informativo. Il menu italiano è rimasto invariato.');
    await load();
   }catch(error){setMessage('Traduzione non completata: '+(error instanceof Error?error.message:String(error)));}
   finally{setTranslationBusy(false);}
