@@ -20,14 +20,16 @@ export default function PublicMenu() {
   const [menuLoaded, setMenuLoaded] = useState(false);
 
   useEffect(() => {
-    const savedLanguage = window.localStorage.getItem(`menu-language-${params.slug}`);
-    if (savedLanguage === "it" || savedLanguage === "en") setLanguage(savedLanguage);
+    const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+    setLanguage(requestedLanguage === "en" ? "en" : "it");
   }, [params.slug]);
 
   function changeLanguage(nextLanguage: "it" | "en") {
     if (nextLanguage === language) return;
-    window.localStorage.setItem(`menu-language-${params.slug}`, nextLanguage);
-    window.location.reload();
+    const url = new URL(window.location.href);
+    if (nextLanguage === "it") url.searchParams.delete("lang");
+    else url.searchParams.set("lang", "en");
+    window.location.href = url.toString();
   }
 
   useEffect(() => {
